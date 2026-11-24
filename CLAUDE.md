@@ -81,10 +81,19 @@ Verfahren, falls sie erneuert werden müssen:
    Ohne Power-Bridge fällt die App automatisch auf `local-mock`, Badge oben rechts sagt
    „Demo data". **Nur mit diesen Beispieldaten aufnehmen, nie mit Kundendaten.**
 2. Beim ersten Start blockiert der Environment-Setup-Assistent. Sechs Mal Next, dann
-   „Create configuration". Danach zeigt Validate 10 Einträge statt 9 (Dual-Write erscheint).
+   „Create configuration". Danach zeigt Validate 12 Einträge (mit Dual-Write).
 3. Aufnehmen bei Viewport 1600 breit, `deviceScaleFactor: 2`, geclippt auf `main.content`.
 4. Auf 1600px Breite herunterrechnen und als WebP mit Qualität 0.92 speichern. Das spart
    gegenüber PNG rund zwei Drittel (516 kB statt 1,4 MB für sieben Bilder).
+
+Stand der Bilder: 24.11.2026, helles Design der App (seit 1.0.0.33). Zustände: Workbench mit
+aufgeklappter „Customer onboarding wizard", Merge mit zwei Quellen nach „Deployment Sprint 12",
+Readiness mit *Validate import* gegen PROD (Aktionsplan), Import History mit Filter Failed und
+erster Zeile offen, Analyze für Sprint 12, Role Analyzer *User rights* für Marie Curie (auf
+900 CSS-Pixel Höhe gekappt), Data Transfer mit „Base configuration data", Automation Map auf
+`pro_project` / Update (bis vor „Internal stage"), Column Retirement auf `pro_project.pro_legacycode`
+(bis vor „Breaks silently"). Analyze in einer frischen Sitzung aufnehmen, sonst liegt der Toast
+eines vorherigen Validate-import-Laufs im Bild.
 
 Karten mit Screenshot müssen `feat wide` sein, in der halben Spalte ist das Bild unlesbar.
 
@@ -177,7 +186,7 @@ Dreierreihen, kein Produktton. Die Produktseiten bleiben als Funktionskatalog be
 werden aus den Beiträgen verlinkt.
 
 ## Produktseite Solution Administration Console
-`solution-admin-console.html` beschreibt alle 21 Arbeitsbereiche der Code App. Quelle ist
+`solution-admin-console.html` beschreibt alle 23 Arbeitsbereiche der Code App (seit 24.11.2026 mit Automation Map und Column Retirement unter Validate). Quelle ist
 `CodeApps/apps/solution-forge/README.md` im Repo `aschwarzdynpro/CodeApps`; bei Änderungen
 an der App dort abgleichen. **ALM Detective und Job Monitor stehen bewusst nicht drauf** —
 beide sind aus dem Menü der App entfernt. Verlinkt ist die Seite aus der Referenzkarte
@@ -199,7 +208,7 @@ Kopie von CSS und Skript.
 - Blog (`blog/index.html` und die Beiträge): wie die Angebotsseiten **kein Panel und kein
   Inhaltsverzeichnis**, nur Kopfleiste mit Marke, Rückweg („Alle Beiträge" bzw. „Zurück zur
   Startseite") und Kontakt-Knopf. Ein Beitrag ist eine Lesespalte, die man scrollt.
-- `solution-admin-console.html`: mitlaufende Spalte links mit allen 27 Sprungzielen,
+- `solution-admin-console.html`: mitlaufende Spalte links mit allen 29 Sprungzielen,
   offen ist immer genau eine Gruppe. Unter 1100px Panel über den Knopf „Inhalt",
   dort stehen alle Gruppen offen.
 - `translation-studio.html`: dieselbe Spalte mit 19 Sprungzielen in fünf Gruppen
@@ -357,7 +366,7 @@ liefert 200 und entspricht dem Stand auf `main`. Offen bleibt:
       und Aufbewahrungsfristen, bevor die Seite live geht. Das ist der letzte Punkt vor dem
       Merge, die Buchungsseite selbst ist fertig und geprüft (`content/bookings.md`).
 - [x] Eigene OG-Karte: `assets/og-health-check.png`, siehe Erscheinungsbild.
-- [ ] Einen belegbaren Satz zum Analyse-Toolset ergänzen, sobald einer ohne Kundenbezug formulierbar ist.
+- [x] Belegbare Sätze zum Analyse-Toolset (119 Indikatoren, Zugriffsnachweis, Wiederholungslauf) unter Ablauf und „Warum“, dazu ein Bild des Wizards aus dem Übungs-Workspace, bewusst ohne Score (24.11.2026). Aufnahme: `python scripts\Start-Wizard.py --root <leerer Ordner> --no-browser` im Repo `Healthcheck`, „Übungs-Workspace anlegen“, Übersicht bei 1600x1000, `deviceScaleFactor: 2`, oberste 800 Pixel, Toast abwarten.
 - [ ] Nach den ersten zwei, drei Durchläufen eine belastbare Kennzahl in den Hero nehmen, etwa die
       Zahl der Befunde je Umgebung und wie viele davon ein Ausfallrisiko tragen. Bis dahin steht
       dort nichts Messbares, und erfunden wird nichts.

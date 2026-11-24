@@ -105,7 +105,8 @@ Unterzeile: Vier Termine über fünf Tage, dazwischen die toolgestützte Analyse
 danach ist optional.
 
 1. Kickoff (90 Minuten) — Ist-Situation, Schmerzpunkte, Ziele, Zugriffe klären
-2. Toolgestützte Analyse mit Lesezugriff — Auswertung der Umgebungen mit eigenem Analyse-Toolset
+2. Toolgestützte Analyse mit Lesezugriff — Ein eigenes Werkzeug liest Ihre Umgebungen und bewertet
+   sie anhand eines Katalogs von 119 Indikatoren. Jeder Aufruf wird protokolliert.
 3. Zwei bis drei Kurzinterviews — mit Entwicklung, Makern und Betrieb, je 45 Minuten
 4. Ergebnispräsentation (1 Stunde) — Scorecard, Risiken und Maßnahmenplan im Gespräch durchgehen
 5. Workshop nach Bedarf, gekennzeichnet als **optional** — Die Handlungsempfehlungen
@@ -155,7 +156,19 @@ Ihrem Partner oder mit mir um.
 | --- | --- |
 | Über 16 Jahre Dynamics 365 und Power Platform | Vom Entwickler zum Solution Architect, ohne den Code aus der Hand zu geben. |
 | Unabhängig | Kein Lizenzvertrieb, keine Bindung an einen Implementierungspartner. |
-| Eigenes Analyse-Toolset statt Bauchgefühl | Befunde sind gemessen und belegt, nicht geschätzt. |
+| Eigenes Analyse-Toolset statt Bauchgefühl | Befunde sind gemessen und belegt, nicht geschätzt. Ein Zugriffsnachweis listet jeden Aufruf und belegt, dass nichts geschrieben wurde. Ein späterer Wiederholungslauf zeigt, was sich seitdem verändert hat. |
+
+Belege im Werkzeug (Repo `Healthcheck`, README und Anleitung): 119 Indikatoren im Katalog
+`template\indicators.catalog.json`, Zugriffsnachweis seit 1.8.0 (jeder Aufruf, null schreibende
+Aufrufe), Wiederholungslauf mit `-PreviousRun`. Wer eine dieser Zahlen ändert, gleicht sie dort ab.
+
+Darunter eine Abbildung (`figure.shot`): `assets/screenshots/hc-wizard.webp`, die Übersicht des
+Wizards (seit 2.3.0) mit den elf Schritten und der Hilfe-Leiste „Vom Kunden“. Aufgenommen im
+Übungs-Workspace aus `demo\workspace` (erfundener Musterkunde), bewusst **ohne** die Seite
+Auswertung: Score und Befunde des Musterkunden wären eine erfundene Scorecard (siehe Manuelle
+Schritte). Bildunterschrift: Der Wizard, der durch den Health Check führt: elf Schritte von der
+Auftragsklärung bis zum Wiederholungslauf, rechts die Liste dessen, was von Ihnen gebraucht wird.
+Abgebildet ist ein Übungs-Workspace mit erfundenen Daten.
 
 Die Jahreszahl steht bewusst auf „über 16", passend zu Hero und OG-Beschreibung der
 Startseite. Siehe CLAUDE.md, Abschnitt Inhaltliche Quelle.

@@ -223,6 +223,11 @@
   .nav a.lang,.nav li.lang a{font-family:var(--display);font-weight:700;font-size:.78rem;letter-spacing:.12em;line-height:1;color:var(--ink);border:1px solid var(--ink);padding:.38rem .5rem;white-space:nowrap}
   .nav a.lang:hover,.nav li.lang a:hover{background:var(--ink);color:var(--bg,#fbfaf7)}
   @media (max-width:900px){.nav .main li.lang{display:list-item}}
+
+  /* Figure below "Why" (wizard, practice workspace) */
+  .shot{margin-top:2rem}
+  .shot img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:0;background:var(--bg-2)}
+  .shot figcaption{margin-top:.6rem;font-size:.86rem;color:var(--ink-3);line-height:1.5;max-width:72ch}
 </style>
 <script type="application/ld+json">
 {
@@ -435,7 +440,7 @@
       <li>
         <div>
           <h3>Tool-supported analysis with read access</h3>
-          <p>Review of your environments with my own analysis toolset</p>
+          <p>A tool of my own reads your environments and rates them against a catalog of 119 indicators. Every call is logged.</p>
         </div>
       </li>
       <li>
@@ -503,9 +508,13 @@
       </div>
       <div>
         <h3>My own analysis toolset, not gut feeling</h3>
-        <p>Findings are measured and documented, not estimated.</p>
+        <p>Findings are measured and documented, not estimated. An access record lists every call and shows that nothing was written. A later repeat run shows what has changed since.</p>
       </div>
     </div>
+    <figure class="shot">
+      <img src="../../assets/screenshots/hc-wizard.webp" width="1600" height="800" loading="lazy" decoding="async" alt="Screenshot: The health check wizard with its eleven steps from scoping the engagement to the repeat run, and the list of what is needed from the customer.">
+      <figcaption>The wizard that guides the health check: eleven steps from scoping the engagement to the repeat run, and on the right the list of what is needed from you. Shown is a practice workspace with made-up data; the wizard itself is in German.</figcaption>
+    </figure>
   </div>
 </section>
 

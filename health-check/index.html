@@ -235,6 +235,11 @@
   .nav a.lang,.nav li.lang a{font-family:var(--display);font-weight:700;font-size:.78rem;letter-spacing:.12em;line-height:1;color:var(--ink);border:1px solid var(--ink);padding:.38rem .5rem;white-space:nowrap}
   .nav a.lang:hover,.nav li.lang a:hover{background:var(--ink);color:var(--bg,#fbfaf7)}
   @media (max-width:900px){.nav .main li.lang{display:list-item}}
+
+  /* Abbildung unter „Warum“ (Wizard, Übungs-Workspace) */
+  .shot{margin-top:2rem}
+  .shot img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:0;background:var(--bg-2)}
+  .shot figcaption{margin-top:.6rem;font-size:.86rem;color:var(--ink-3);line-height:1.5;max-width:72ch}
 </style>
 <script type="application/ld+json">
 {
@@ -447,7 +452,7 @@
       <li>
         <div>
           <h3>Toolgestützte Analyse mit Lesezugriff</h3>
-          <p>Auswertung der Umgebungen mit eigenem Analyse-Toolset</p>
+          <p>Ein eigenes Werkzeug liest Ihre Umgebungen und bewertet sie anhand eines Katalogs von 119 Indikatoren. Jeder Aufruf wird protokolliert.</p>
         </div>
       </li>
       <li>
@@ -515,9 +520,13 @@
       </div>
       <div>
         <h3>Eigenes Analyse-Toolset statt Bauchgefühl</h3>
-        <p>Befunde sind gemessen und belegt, nicht geschätzt.</p>
+        <p>Befunde sind gemessen und belegt, nicht geschätzt. Ein Zugriffsnachweis listet jeden Aufruf und belegt, dass nichts geschrieben wurde. Ein späterer Wiederholungslauf zeigt, was sich seitdem verändert hat.</p>
       </div>
     </div>
+    <figure class="shot">
+      <img src="../assets/screenshots/hc-wizard.webp" width="1600" height="800" loading="lazy" decoding="async" alt="Bildschirmfoto: Der Wizard des Health Checks mit den elf Schritten von der Auftragsklärung bis zum Wiederholungslauf und der Liste dessen, was vom Kunden gebraucht wird.">
+      <figcaption>Der Wizard, der durch den Health Check führt: elf Schritte von der Auftragsklärung bis zum Wiederholungslauf, rechts die Liste dessen, was von Ihnen gebraucht wird. Abgebildet ist ein Übungs-Workspace mit erfundenen Daten.</figcaption>
+    </figure>
   </div>
 </section>
 
