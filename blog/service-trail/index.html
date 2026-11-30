@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* Sprache vorbelegen: siehe CLAUDE.md, Abschnitt Zweisprachigkeit. Speichert nichts. */
+(function(){try{
+  var q=new URLSearchParams(location.search);
+  if(q.get('lang')==='de'){q.delete('lang');var s=q.toString();history.replaceState(null,'',location.pathname+(s?'?'+s:'')+location.hash);return}
+  if(navigator.webdriver||/bot|crawl|spider|slurp|preview|facebookexternalhit|lighthouse|headless/i.test(navigator.userAgent))return;
+  var r=document.referrer;if(r&&r.indexOf(location.origin+'/')===0)return;
+  var l=(navigator.languages&&navigator.languages[0])||navigator.language||'';
+  if(/^de(-|$)/i.test(l))return;
+  location.replace('/en'+location.pathname+location.search+location.hash);
+}catch(e){}})();
+</script>
+<link rel="alternate" hreflang="de" href="https://dynamicspro.de/blog/service-trail/">
+<link rel="alternate" hreflang="en" href="https://dynamicspro.de/en/blog/service-trail/">
+<link rel="alternate" hreflang="x-default" href="https://dynamicspro.de/blog/service-trail/">
+<title>Ein Case, ein Dutzend Tabellen und ein Job um ein Uhr nachts · DynamicsPro</title>
+<meta name="description" content="Welchen Weg ein Case durch ein Contact Center nimmt, schreibt Dynamics 365 in ein Dutzend Tabellen, aber nirgends an einem Stück auf. Service Trail setzt die Spuren zusammen. Gebaut an einem Sonntag und einem Montag, gegen echte Daten, die an fast jeder Annahme etwas auszusetzen hatten.">
+<link rel="canonical" href="https://dynamicspro.de/blog/service-trail/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#fbfaf7">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/favicon.svg">
+<link rel="alternate" type="application/rss+xml" title="DynamicsPro Blog" href="https://dynamicspro.de/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="DynamicsPro">
+<meta property="og:url" content="https://dynamicspro.de/blog/service-trail/">
+<meta property="og:title" content="Ein Case, ein Dutzend Tabellen und ein Job um ein Uhr nachts">
+<meta property="og:description" content="Welchen Weg ein Case durch ein Contact Center nimmt, schreibt Dynamics 365 in ein Dutzend Tabellen, aber nirgends an einem Stück auf. Service Trail setzt die Spuren zusammen. Gebaut an einem Sonntag und einem Montag, gegen echte Daten, die an fast jeder Annahme etwas auszusetzen hatten.">
+<meta property="og:image" content="https://dynamicspro.de/assets/og-blog.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-11-30">
+<meta property="article:author" content="Andy Schwarz">
+<link rel="preload" href="../../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/plex-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  /* Selbst gehostet (SIL Open Font License 1.1), kein Drittanbieter-Request */
+  @font-face{font-family:"Manrope";font-style:normal;font-weight:400 800;font-display:swap;src:url(../../assets/fonts/manrope-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  @font-face{font-family:"Manrope";font-style:normal;font-weight:400 800;font-display:swap;src:url(../../assets/fonts/manrope-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+  @font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:400 600;font-display:swap;src:url(../../assets/fonts/plex-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  @font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:400 600;font-display:swap;src:url(../../assets/fonts/plex-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+  @font-face{font-family:"IBM Plex Sans";font-style:italic;font-weight:400;font-display:swap;src:url(../../assets/fonts/plex-italic-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  @font-face{font-family:"IBM Plex Sans";font-style:italic;font-weight:400;font-display:swap;src:url(../../assets/fonts/plex-italic-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+  :root{
+    --paper:#fbfaf7;--paper-2:#f1efe9;--rule:#d8d4cc;--rule-2:#bdb7ac;
+    --ink:#1a1a1a;--ink-2:#444;--ink-3:#7a766f;--red:#b5342b;--red-soft:rgba(181,52,43,.08);
+    --display:"Manrope",system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;overflow-x:clip}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{font-family:var(--body);font-size:18px;line-height:1.7;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+  h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1.05;letter-spacing:-0.025em}
+  em{font-style:normal;font-weight:600;color:var(--ink)}
+  .wrap{width:min(1200px,100% - 3rem);margin-inline:auto}
+  .kicker{font-family:var(--display);font-weight:700;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+
+  /* Impressum-Leiste */
+  .nav{position:sticky;top:0;z-index:30;background:var(--paper);border-bottom:1px solid var(--ink)}
+  .nav .wrap{display:flex;align-items:center;gap:1rem;height:68px}
+  .mark{font-family:var(--display);font-weight:800;font-size:1.2rem;letter-spacing:-0.02em;display:inline-flex;align-items:center;gap:.5rem;margin-right:auto}
+  .mark svg{width:26px;height:26px}
+  .mark small{font-family:var(--body);font-weight:400;font-size:.8rem;color:var(--ink-3);margin-left:.6rem;letter-spacing:.08em;text-transform:uppercase}
+  .nav .back,.nav .cta{font-family:var(--display);font-weight:700;font-size:.85rem}
+  .nav .back{color:var(--ink-2)}
+  .nav .back:hover{color:var(--ink)}
+  .nav .cta{color:var(--paper);background:var(--ink);padding:.45rem .95rem}
+  .nav .cta:hover{background:var(--red)}
+  @media (max-width:640px){.nav .back,.mark small{display:none}}
+
+  /* Beitragskopf */
+  .head{padding:3.2rem 0 2.4rem;border-bottom:3px double var(--ink)}
+  .head h1{font-size:clamp(2.3rem,6vw,4.4rem);max-width:18ch;margin-top:1rem}
+  .head .deck{margin-top:1.4rem;font-size:clamp(1.15rem,2vw,1.4rem);line-height:1.45;color:var(--ink-2);max-width:48ch;font-weight:300}
+  .byline{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;margin-top:2rem;padding-top:.9rem;border-top:1px solid var(--ink);font-size:.9rem;color:var(--ink-2)}
+  .byline b{font-family:var(--display);font-weight:700;color:var(--ink)}
+
+  /* Text */
+  main{padding:3rem 0 4rem}
+  .post{width:min(68ch,100%);margin-inline:auto}
+  .post>p{margin-top:1.2rem;color:var(--ink-2)}
+  .post>p:first-child{margin-top:0}
+  .post>p:first-child::first-letter{font-family:var(--display);font-weight:800;font-size:3.9em;line-height:.8;float:left;padding:.08em .14em 0 0;color:var(--ink)}
+  .post h2{counter-increment:sec;margin-top:3.4rem;font-size:1.65rem;max-width:24ch}
+  .post h2::before{content:counter(sec,decimal-leading-zero);display:block;font-size:.85rem;letter-spacing:.14em;color:var(--red);margin-bottom:.6rem;font-weight:700}
+  .post h2.rev::before{content:"Nachtrag"}
+  .post h2.rev{padding-top:1.4rem;border-top:1px solid var(--ink)}
+  .post h2+p{margin-top:1rem}
+  .post{counter-reset:sec}
+  .post ul{margin:1rem 0 0 1.2rem;color:var(--ink-2)}
+  .post code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86em;background:var(--paper-2);padding:.05em .4em;border-radius:2px;color:var(--ink)}
+  .post a{box-shadow:inset 0 -1px 0 var(--red);font-weight:500}
+  .post a:hover{background:var(--red-soft)}
+  .post .aside{margin:1.8rem 0 0;padding:.2rem 0 .2rem 1.3rem;border-left:3px solid var(--red);color:var(--ink-2);font-size:1rem}
+  .post .aside p+p{margin-top:.7rem}
+  .pull{margin:2.8rem 0 2.4rem;padding:1.6rem 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);font-family:var(--display);font-weight:800;font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.2;letter-spacing:-0.02em;color:var(--ink);max-width:28ch}
+  .pull::before{content:"\201E";color:var(--red)}
+  .pull::after{content:"\201C";color:var(--red)}
+  /* Abbildungen breiter als der Text */
+  .shot{margin:2.2rem 0 0;width:min(100vw - 2.5rem,900px);margin-left:calc(50% - min(100vw - 2.5rem,900px)/2)}
+  .shot img{width:100%;height:auto;display:block;border:1px solid var(--rule)}
+  .shot figcaption{margin-top:.7rem;font-size:.86rem;color:var(--ink-3);line-height:1.5;border-left:2px solid var(--red);padding-left:.8rem;max-width:68ch}
+
+  /* Serie */
+  .series{width:min(68ch,100%);margin:3.6rem auto 0;border-top:3px double var(--ink);padding-top:1.2rem}
+  .series ol{list-style:none;margin-top:.8rem}
+  .series li{border-bottom:1px solid var(--rule);padding:.7rem 0}
+  .series li a{display:grid;grid-template-columns:2.8rem 1fr;gap:.6rem;align-items:baseline}
+  .series li a i{font-style:normal;font-family:var(--display);font-weight:800;color:var(--red);font-size:.9rem;letter-spacing:.1em}
+  .series li a b{font-family:var(--display);font-weight:700}
+  .series li a:hover b{box-shadow:inset 0 -2px 0 var(--red)}
+  .series li.now a b{color:var(--ink-3)}
+  .series li.now a b::after{content:" · diesen lesen Sie gerade";font-family:var(--body);font-weight:400;font-size:.85rem}
+
+  /* Übersicht */
+  .mast{padding:3.2rem 0 1.6rem;border-bottom:3px double var(--ink)}
+  .mast h1{font-size:clamp(3rem,9vw,6.5rem);letter-spacing:-0.04em;line-height:.95}
+  .mast .deck{margin-top:1.2rem;font-size:1.2rem;color:var(--ink-2);max-width:60ch;font-weight:300}
+  .lead{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;padding:2.4rem 0;border-bottom:1px solid var(--ink);align-items:center}
+  .lead h2{font-size:clamp(1.8rem,3.4vw,2.6rem);margin-top:.6rem;max-width:20ch}
+  .lead h2 a:hover{box-shadow:inset 0 -3px 0 var(--red)}
+  .lead p{margin-top:1rem;color:var(--ink-2)}
+  .lead img{width:100%;height:auto;display:block;border:1px solid var(--rule)}
+  .lead .meta{margin-top:1rem;font-size:.88rem;color:var(--ink-3)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:0 3rem}
+  .story{padding:1.6rem 0;border-bottom:1px solid var(--rule)}
+  .story h2{font-size:1.45rem;margin-top:.5rem;max-width:22ch}
+  .story h2 a:hover{box-shadow:inset 0 -2px 0 var(--red)}
+  .story p{margin-top:.7rem;color:var(--ink-2);font-size:.98rem}
+  .story .meta{margin-top:.8rem;font-size:.86rem;color:var(--ink-3)}
+  .note{padding:1.6rem 0 0;font-size:.95rem;color:var(--ink-2);max-width:68ch}
+  .note a{box-shadow:inset 0 -1px 0 var(--red)}
+  @media (max-width:820px){.lead{grid-template-columns:1fr;gap:1.4rem}.grid{grid-template-columns:1fr}}
+
+  .contact{border-top:3px double var(--ink);margin-top:1rem}
+  .contact .wrap{padding:3rem 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:3rem;align-items:start}
+  .contact h2{font-size:1.9rem;max-width:20ch;margin-top:.6rem}
+  .contact p{margin-top:.9rem;color:var(--ink-2);max-width:46ch}
+  .contact .card a{display:block;padding:.75rem 0;border-bottom:1px solid var(--rule);font-family:var(--display);font-weight:700}
+  .contact .card a:hover{color:var(--red)}
+  .contact .card small{display:block;font-family:var(--body);font-weight:400;font-size:.85rem;color:var(--ink-3)}
+  @media (max-width:820px){.contact .wrap{grid-template-columns:1fr;gap:1.6rem}}
+  footer{padding:1.6rem 0 2.6rem;font-size:.85rem;color:var(--ink-3)}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+  footer a:hover{color:var(--ink)}
+
+  /* Sprachumschalter in der Kopfleiste */
+  .nav .wrap{gap:1rem}
+  .nav .mark{margin-right:auto}
+  .nav a.lang,.nav li.lang a{font-family:var(--display);font-weight:700;font-size:.78rem;letter-spacing:.12em;line-height:1;color:var(--ink);border:1px solid var(--ink);padding:.38rem .5rem;white-space:nowrap}
+  .nav a.lang:hover,.nav li.lang a:hover{background:var(--ink);color:var(--bg,#fbfaf7)}
+  @media (max-width:900px){.nav .main li.lang{display:list-item}}
+</style>
+</head>
+
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="mark" href="/" aria-label="DynamicsPro, zur Startseite">
+      <svg viewBox="0 0 26 26" fill="none" aria-hidden="true"><rect x="3" y="3" width="8" height="8" fill="#b5342b"/><rect x="15" y="3" width="8" height="8" stroke="#1a1a1a" stroke-width="1.6"/><rect x="3" y="15" width="8" height="8" stroke="#1a1a1a" stroke-width="1.6"/><rect x="15" y="15" width="8" height="8" stroke="#1a1a1a" stroke-width="1.6"/></svg>
+      DynamicsPro<small>Werkstattnotizen</small>
+    </a>
+    <a class="back" href="../">Alle Beiträge</a>
+    <a class="lang" href="/en/blog/service-trail/" hreflang="en" lang="en" aria-label="English version">EN</a>
+    <a class="cta" href="#kontakt">Kontakt</a>
+  </div>
+</header>
+
+<section class="head">
+  <div class="wrap">
+    <span class="kicker">Service Trail</span>
+    <h1>Ein Case, ein Dutzend Tabellen und ein Job um ein Uhr nachts</h1>
+    <p class="deck">Welchen Weg ein Case durch ein Contact Center nimmt, schreibt Dynamics 365 in ein Dutzend Tabellen, aber nirgends an einem Stück auf. Service Trail setzt die Spuren zusammen. Gebaut an einem Sonntag und einem Montag, gegen echte Daten, die an fast jeder Annahme etwas auszusetzen hatten.</p>
+    <div class="byline"><span>Von <b>Andy Schwarz</b></span><span>30. November 2026</span><span>8 Minuten Lesezeit</span></div>
+  </div>
+</section>
+
+<main>
+  <div class="wrap">
+    <article class="post">
+<p>Die Frage, die im Contact-Center-Projekt bei einem Kunden aus der Reisebranche immer wieder kommt, ist nicht, wie das Routing konfiguriert ist. Sie lautet: Warum ist dieser Case in dieser Queue gelandet, und wo hat er zwei Tage gelegen? Die Antwort steht in Dataverse, verteilt auf E-Mails, Konversationen, Sitzungen, Teilnehmer, Queue-Einträge, SLA-Instanzen und Lösungen. Bisher hieß das: Admin Center für die Regeln, Erweiterte Suche und FetchXML Builder in der XrmToolBox für die Datensätze, die Routing-Diagnose für einen Lauf nach dem anderen, und die Zeitleiste setzt man im Kopf zusammen. Für einen Case geht das. Für die Frage, ob das ein Einzelfall ist, geht es nicht.</p>
+<p>Angefangen hat es am Sonntag, dem 29. November, mit einer anderen Frage: ob die Automation Map der <a href="../../solution-admin-console.html">Solution Administration Console</a> auch das Routing abdecken soll. Die Antwort im Konzept von 16:34 Uhr war nein. Routing ist ein Entscheidungsbaum und keine Ausführungsreihenfolge, die Nutzer sind andere, also eine eigene App. Die erste Fassung um 16:56 Uhr hieß Routing Studio und zeigte die Konfiguration: Kanal, Workstream, Routing-Schritte, Queues, jede Regel als Satz. Eine knappe Stunde später hatte sie einen neuen Namen und einen anderen Kern. Die Konfiguration erklärt, warum ein Case seinen Weg genommen hat. Gefragt wird im Projekt aber nach dem Weg eines bestimmten Cases.</p>
+<figure class="shot">
+  <img src="../../assets/screenshots/st-verlauf.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Bildschirmfoto: Service Trail mit Navigation links. Im Case-Verlauf ein Case mit Kennzahlen wie E-Mail bis Case und erste Antwort, darunter Befunde wie verletzte SLA und Wiedereröffnung, dann die Zeitleiste nach Tagen mit E-Mail-Eingang, Anlage, Queue-Eintrag und SLA-Warnung, dazwischen die Pausen.">
+  <figcaption>Der Case-Verlauf: jede Station mit Uhrzeit, dazwischen die Pausen, darüber Kennzahlen und Befunde. Beispieldaten, ein erfundener Kundenservice, keine Kundendaten.</figcaption>
+</figure>
+
+<h2>Zwölf Tabellen und keine Verknüpfung zum Flow</h2>
+<p>Für den Case-Verlauf habe ich vorher in der Testumgebung des Kunden nur lesend nachgesehen, welche Tabelle welche Station festhält und woran sie hängt. Die E-Mail hängt über den Bezug am Case, die Konversation über das routbare Objekt, die Sitzungen an der Konversation und tragen einen Grund wie Weitergabe an eine Queue oder abgelehnte Einladung, die Teilnehmer an der Sitzung. Dazu Queue-Eintrag, SLA-Instanzen und die Lösung. An einem echten Case mit vier Weitergaben ergaben sieben Sitzungen und sechs Teilnehmer die vollständige Folge, bis der Case automatisch geschlossen wurde. Inhalte von E-Mails und Konversationen liest die App nicht, sie braucht sie nicht.</p>
+<p>Eine Station hat keine Verknüpfung: der Flow-Lauf, der den Case aus der E-Mail angelegt hat. Dataverse speichert Läufe, aber nicht, für welchen Datensatz sie liefen. Die App sucht deshalb Läufe von zwei Minuten vor bis drei Minuten nach der Anlage und schreibt „zeitlich zugeordnet“ daneben. Der erste Lauf gegen echte Daten um 18:10 Uhr zeigte, was das heißt. Sitzungen standen vor ihrer Konversation, weil beide Sekunden auseinander liegen. Eine Stunde später tauchte ein Flow namens „Set SLA Status on Case“ am Case auf, der gar nicht am Case auslöst, sondern an der SLA-Instanz, und davor Läufe von Schaltflächen aus einer Custom Page. Seit 19:47 Uhr liest die App den Auslöser aus der Definition jedes Flows und zeigt nur Flows, die auf Case oder E-Mail reagieren. Die Suche über die ID einer Konversation fand ihren Case nicht, weil an dieser Konversation das routbare Objekt leer war; das steht jetzt als Grenze in der Dokumentation, nicht als Fehler der Suche.</p>
+
+<blockquote class="pull">Ein Agent, der jede Nacht um ein Uhr einen Case zurückgibt, ist kein Agent.</blockquote>
+<h2>Der Job um ein Uhr nachts</h2>
+<p>In derselben Runde fiel ein Case auf, der jede Nacht um 01:00 Uhr an die Queue zurückging. Im Verlauf sah das aus wie ein Agent, der seine Arbeit abgibt. Ein Agent, der jede Nacht um ein Uhr einen Case zurückgibt, ist kein Agent. Es ist ein zeitgesteuerter Job, und der Verlauf meldet seitdem Rückgaben, die an mehreren Tagen zur selben Uhrzeit passieren, als eigenen Befund.</p>
+<p>Richtig wichtig wurde das um 19:19 Uhr mit den Engpässen, der Auswertung über alle Cases eines Zeitraums. Rückgaben zählen dort als Weitergaben und verlängern die Wartezeit, und ein nächtlicher Job verfälscht beides. Die App erkennt ihn jetzt an der Minute, zu der die Rückgaben an mindestens drei Tagen geschehen, und rechnet ihn heraus. Die Minute wird in UTC verglichen. Live lief der Job um 23:00 UTC, also um 01:00 Uhr im Oktober und um 00:00 Uhr seit dem Ende der Sommerzeit. Mit der Ortszeit wäre derselbe Job in zwei Uhrzeiten zerfallen, und keine der beiden hätte die Schwelle erreicht. Was die Engpässe bewusst nicht zeigen, ist eine Auswertung je Agent. Die Daten gäben sie her, aber das wäre Leistungskontrolle einzelner Personen, und darum ging es in keiner der Fragen.</p>
+<figure class="shot">
+  <img src="../../assets/screenshots/st-engpaesse.webp" width="1600" height="994" loading="lazy" decoding="async" alt="Bildschirmfoto: Die Engpässe über 30 Tage mit Filtern nach Ursprung und Workstream, Kennzahlen, vier kleinen Diagrammen der Entwicklung je Woche, einem gelben Hinweis auf einen erkannten nächtlichen Job und der Tabelle je Queue, sortiert nach Wartezeit.">
+  <figcaption>Die Engpässe mit dem erkannten Job im gelben Kasten: Seine Rückgaben zählen weder als Weitergabe noch als Wartezeit.</figcaption>
+</figure>
+<p>Zwei weitere Zahlen aus diesem Abend stimmten zuerst nicht. Die Befunde meldeten 16 Warnungen, die meisten für Standard-Workstreams, die beim Kunden nie eingerichtet wurden; als „nicht eingerichtet“ zusammengefasst blieben zwei. Und der Vergleich zwischen Test und Produktion zeigte 103 Unterschiede, weil der Benutzer in Produktion die Optionswerte auf Deutsch sieht und der in Test auf Englisch. Seit 18:36 Uhr vergleicht die App die Werte statt der Beschriftungen, übrig blieben 66, und die sind echte Abweichungen.</p>
+<p>Um 19:44 Uhr kam die Simulation dazu: Die App rechnet Record-Routing selbst nach, mit den heutigen Werten der Cases, und vergleicht das Ergebnis mit der Queue, in die der Case wirklich ging. Jede Bedingung ist dabei wahr, falsch oder unbestimmt; was die App nicht wissen kann, etwa den Zustand der Agenten, rät sie nicht. In Test stimmten 93 von 100 Cases, in Produktion 92 Prozent von 1.000, nachgerechnet in unter zehn Sekunden. Die Abweichungen sind keine Fehler der Simulation, sondern die interessanten Fälle: von Hand verschoben, oder Betreff und Regel haben sich seitdem geändert.</p>
+
+<h2>65 Prozent ohne Case</h2>
+<p>Gegen 21:47 Uhr bekam die App einen E-Mail-Eingang: alle eingehenden Mails der Queue-Postfächer, je Postfach gezählt nach mit Case, anderem Bezug und ohne Bezug. In Test waren es über 30 Tage 539 Mails, davon 349 ohne jeden Bezug. 65 Prozent der Post kam an und wurde nie ein Case. Gelesen werden dafür nur Betreff und Bezug, nie Inhalt oder Absender, und persönliche Postfächer gar nicht.</p>
+<p>Die erste Stelle, an der eine Mail verloren geht, ist die Regel zur automatischen Case-Anlage, und die war in der App bis Montagvormittag eine Zeile mit Name und Status. Seit 10:51 Uhr hat sie ein Detail: die Schalter der Regel als Sätze, etwa dass unbekannte Absender keinen Case erzeugen, die Bedingung jedes Schritts lesbar statt als FetchXML, der Flow mit Status und Link nach Power Automate, der Zustand des Postfachs und was aus seinen Mails wurde. Beim Prüfen in Produktion fiel dreierlei auf. Die Flows dieser Regeln speichern ihre Läufe nicht in der Tabelle der Flow-Läufe, die App zeigte also „0 Läufe“ für Flows, aus denen täglich Cases entstehen; jetzt steht dort ein Hinweis statt einer Null. Das Gruppieren nach Bezugstyp lieferte über den Konnektor für jede Mail „ohne Bezug“; jetzt sind es drei getrennte Zählungen. Und die Hauptregel überwacht 14 Queues, führt aber keine davon in ihrem Feld für die Queue. Bei Regeln für mehrere Queues stehen die Queues in einer eigenen Zuordnungstabelle. Bis 15:52 Uhr zeigte das Detail deshalb „ohne Eingangs-Queue“ und der E-Mail-Eingang bei ihren Postfächern „keine ARC-Regel“, beides falsch.</p>
+<figure class="shot">
+  <img src="../../assets/screenshots/st-arc.webp" width="1600" height="1047" loading="lazy" decoding="async" alt="Bildschirmfoto: Das Detail einer Regel zur automatischen Case-Anlage mit einem Hinweis, dass sie unbekannte Absender nicht zulässt, dem Abschnitt Was die Regel tut als Sätze, dem Zustand des Postfachs und dem Schritt mit lesbarer Bedingung und den Flow-Läufen der letzten sieben Tage.">
+  <figcaption>Das Detail einer ARC-Regel: Schalter als Sätze, Postfach, Bedingung und Flow-Läufe an einer Stelle.</figcaption>
+</figure>
+
+<h2>130 Wartende am Sonntagabend</h2>
+<p>Um 20:40 Uhr am Sonntag ging die Live-Lage an den Start: was je Queue gerade wartet und ob jemand verfügbar ist, nur als Zahlen, ohne Namen von Agenten. Der erste Blick in Test zeigte 130 wartende Konversationen, keine in Bearbeitung, einen angemeldeten Agenten, die älteste Wartezeit 30 Tage. Ein Contact Center im Ausnahmezustand, an einem Sonntagabend in einer Testumgebung. Gegengeprüft waren alle 130 Konversationen an aktiven Cases. Beim Routing von Datensätzen bleibt die Konversation offen, bis der Case geschlossen ist, sie wartet also nicht im Sinne eines Chats, sie existiert nur.</p>
+<p>Die App trennt beides erst seit Montag um 16:23 Uhr; in Produktion stand an dem Tag ein einziger wartender Chat neben mehr als zweitausend offenen Cases. Echtzeit-Kanäle und Datensätze stehen seitdem in getrennten Tabellen, Datensätze heißen „ohne Bearbeiter“ und lösen nie „niemand verfügbar“ aus. Dazu kamen Öffnungszeiten aus dem Kalender der Queue, damit eine geschlossene Queue nicht als unbesetzt gilt, Overflow-Regeln, die gerade greifen, und Bots als eigene Spalte, denn ein Bot ist im System ein Benutzer und darf nie als Agent zählen.</p>
+<figure class="shot">
+  <img src="../../assets/screenshots/st-live.webp" width="1600" height="831" loading="lazy" decoding="async" alt="Bildschirmfoto: Die Live-Lage mit Summen oben, einem Hinweis auf eine Queue, in der jemand wartet und niemand verfügbar ist, der Tabelle der Echtzeit-Queues und darunter getrennt den Datensätzen aus dem Case-Routing.">
+  <figcaption>Echtzeit oben, Datensätze darunter. Zusammengezählt sähe ein normaler Bestand an Cases aus wie ein Stau im Chat.</figcaption>
+</figure>
+
+<h2>Vom Werkzeug für einen Kunden zum Anhang der Konsole</h2>
+<p>Der Case-Verlauf hieß bis Montag um 08:30 Uhr „Follow the Rabbit“. Intern war das ein guter Name, vor einem Kunden klang er wie ein Witz. Wichtiger war die Frage, wie die App zu einem zweiten Kunden kommt, ohne dass ich für jeden einen eigenen Build mit seinen Umgebungen baue. Die Antwort lag schon im Tenant: Die Solution Administration Console führt eine Liste der Umgebungen und bringt eine Verbindung zu Dataverse mit. Service Trail liest seit 08:48 Uhr diese Liste und bindet seinen Konnektor über die Verbindungsreferenz der Konsole. Es ist damit eine eigene kleine Solution, die nach der Konsole installiert wird und keine neue Verbindung braucht.</p>
+<p>Dabei ging ein Push in den falschen Tenant. Das Deploy-Skript prüfte die Adresse der Organisation, aber eine parallele Sitzung hatte das Profil der Kommandozeile umgestellt. Seitdem prüft es vor jedem Push auch den Tenant. Und eine frisch übertragene Code App brauchte rund 14 Minuten, bis sie in der Umgebung als App auftauchte. Bis zum Montagnachmittag gingen sieben verwaltete Versionen, 1.0.0.1 bis 1.0.0.7, in die Entwicklungsumgebung des Kunden.</p>
+<p>Der Git-Log zählt 46 Commits, vom Konzept am Sonntag um 16:34 Uhr bis zur letzten Prüfung am Montag um 16:45 Uhr. Die Zahl sagt weniger über Tempo als darüber, wie viel ich ohne die echten Daten falsch gebaut hätte: Fast jede Korrektur in diesem Beitrag kam aus einem Blick in eine echte Umgebung, keine aus einem Test mit Beispieldaten. Offen ist, wie sich die App in Produktion schlägt, wenn dort nicht ich nachsehe, sondern das Team des Kunden. Alle Ansichten im Einzelnen beschreibt die <a href="../../service-trail.html">Produktseite</a>.</p>
+    </article>
+
+  </div>
+</main>
+
+<section id="kontakt" class="contact">
+  <div class="wrap">
+    <div>
+      <span class="kicker">Kontakt</span>
+      <h2>Wo bleiben Ihre Cases hängen?</h2>
+      <p>Wenn bei Ihnen niemand schnell sagen kann, warum ein Case in einer Queue gelandet ist oder warum E-Mails im Postfach liegen, ohne dass daraus ein Case wird, schreiben Sie mir kurz.</p>
+    </div>
+    <div class="card">
+      <a href="mailto:aschwarz@dynamicspro.de">aschwarz@dynamicspro.de<small>E-Mail, am zuverlässigsten</small></a>
+      <a href="tel:+491735274172">+49 173 5274172<small>Telefon</small></a>
+      <a href="../../">Zurück zum Profil<small>Referenzen, Skills, Werdegang</small></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Andy Schwarz &middot; DynamicsPro &middot; Stein bei Nürnberg</span>
+    <span><a href="../../impressum.html">Impressum</a> &nbsp;&middot;&nbsp; <a href="../../datenschutz.html">Datenschutz</a></span>
+  </div>
+</footer>
+</body>
+</html>

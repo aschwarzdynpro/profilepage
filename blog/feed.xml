@@ -7,6 +7,13 @@
   <description>Werkstattnotizen von Andy Schwarz zu Dynamics 365 und der Power Platform.</description>
   <language>de-DE</language>
   <item>
+    <title>Ein Case, ein Dutzend Tabellen und ein Job um ein Uhr nachts</title>
+    <link>https://dynamicspro.de/blog/service-trail/</link>
+    <guid isPermaLink="true">https://dynamicspro.de/blog/service-trail/</guid>
+    <pubDate>Mon, 30 Nov 2026 08:00:00 +0100</pubDate>
+    <description>Welchen Weg ein Case durch ein Contact Center nimmt, schreibt Dynamics 365 in ein Dutzend Tabellen, aber nirgends an einem Stück auf. Service Trail setzt die Spuren zusammen. Gebaut an einem Sonntag und einem Montag, gegen echte Daten, die an fast jeder Annahme etwas auszusetzen hatten.</description>
+  </item>
+  <item>
     <title>Der Kunde wollte das Formular sehen, nicht die Tabelle</title>
     <link>https://dynamicspro.de/blog/translation-studio-designer/</link>
     <guid isPermaLink="true">https://dynamicspro.de/blog/translation-studio-designer/</guid>

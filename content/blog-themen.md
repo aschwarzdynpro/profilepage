@@ -13,3 +13,4 @@ nur mit neuen Fakten erneut vorgeschlagen.
 - 05.10.2026 Translation Studio, Designer und erster Live-Lauf (`translation-studio-designer`), auf Zuruf statt aus der Routine
 - 01.10.2026 Schedule Board Manager Teil 1: Kopie, Editor, Filterlayout, Freigaben (`schedule-board-1-kopie-und-filter`), veröffentlicht 05.10. auf Zuruf
 - 02.10.2026 Schedule Board Manager Teil 2: Darstellung, Baukasten, Export/Import (`schedule-board-2-vorschau-und-transfer`), veröffentlicht 05.10. auf Zuruf
+- 30.11.2026 Service Trail: Case-Verlauf, Job-Erkennung, E-Mail-Eingang und ARC, Live-Lage, Anhang der Konsole (`service-trail`), auf Zuruf

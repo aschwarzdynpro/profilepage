@@ -145,7 +145,7 @@ exportieren und die Datei im Reiter „Importieren" einlesen.
 dem Muster der Schedule-Board-Seite: Hero mit Faktenleiste, Inhaltsverzeichnis, Gruppen Verfolgen,
 Konfiguration, Prüfen wie die Navigation der App, Panels „Quer durch die App", Kontakt. Quelle ist
 `CodeApps/apps/service-trail/README.md` und `src/help/helpContent.ts` im Repo `aschwarzdynpro/CodeApps`.
-Verlinkt aus der Werkzeuge-Karte der Startseite, noch ohne Blogbeitrag. Der Kunde heißt wie in der
+Verlinkt aus der Werkzeuge-Karte der Startseite und aus dem Blogbeitrag `blog/service-trail/`. Der Kunde heißt wie in der
 Referenzkarte „Travel Industry", im Text „Kunde aus der Reisebranche"; Queue-, Bot-, Postfach- und
 Feldnamen aus dessen Umgebung bleiben draußen, ebenso Fallzahlen aus dessen Produktion. Einzige Zahl
 von dort ist die Trefferquote der Simulation (92 Prozent bei 1.000 Cases). Die App läuft seit
@@ -197,7 +197,8 @@ Serie zur Konsole in vier Teilen, je eine Bauphase, **datiert auf das Ende der P
 Git-Log** (25.06. Workbench und Merge, 20.07. Validate, 10.08. Betrieb, 21.09. Transfer Hub
 und Produkt), dazu die Beiträge zum Translation Studio vom 03.10. und 05.10. und die zwei Teile
 zum Schedule Board Manager (01.10. Kopie, Editor, Filterlayout, Freigaben; 02.10. Darstellung,
-Baukasten, Export/Import). Ein Beitrag weiß nur, was
+Baukasten, Export/Import), dazu der Beitrag zum Service Trail vom 30.11. (gebaut am 29. und 30.11.,
+46 Commits). Ein Beitrag weiß nur, was
 an seinem Datum bekannt war; spätere Ereignisse stehen als „Nachtrag vom <Datum>" am Ende.
 Die Übersicht und der Feed sortieren neueste zuerst, die Serie liest man von Teil 1 aus. Der Kasten „alle Teile" am Ende jedes Teils listet die Serie;
 ein neuer Teil muss in jeden anderen Teil eingetragen werden. Ton: erste Person, Sie-Ansprache
