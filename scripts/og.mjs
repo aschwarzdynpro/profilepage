@@ -35,6 +35,12 @@ const CARDS = [
     sub: 'Schedule-Board-Tabs in Field Service und Project Operations kopieren, im Formular bearbeiten, mit Live-Vorschau gestalten, vergleichen und in andere Umgebungen übertragen.',
     tag: 'Code App',
   }],
+  ['og-trail.png', {
+    kicker: 'Eigenes Produkt',
+    title: 'Service Trail',
+    sub: 'Einen Case von der E-Mail über Routing, Queue und Agent bis zum Abschluss verfolgen, Engpässe finden und Routing-Regeln vorher nachrechnen.',
+    tag: 'Code App',
+  }],
   // Englische Fassung unter /en/
   ['og-en.png', {
     kicker: 'Freelance · Nuremberg and DACH region',
@@ -70,6 +76,12 @@ const CARDS = [
     kicker: 'Own product',
     title: 'Schedule Board Manager',
     sub: 'Copy schedule board tabs in Field Service and Project Operations, edit them in a form, design them with a live preview, compare them and transfer them to other environments.',
+    tag: 'Code App', who: 'Freelancer, Nuremberg',
+  }],
+  ['og-en-trail.png', {
+    kicker: 'Own product',
+    title: 'Service Trail',
+    sub: 'Follow a case from the email through routing, queue and agent to resolution, find bottlenecks and recalculate routing rules beforehand.',
     tag: 'Code App', who: 'Freelancer, Nuremberg',
   }],
 ];

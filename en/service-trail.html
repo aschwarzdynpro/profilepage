@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="alternate" hreflang="de" href="https://dynamicspro.de/service-trail.html">
+<link rel="alternate" hreflang="en" href="https://dynamicspro.de/en/service-trail.html">
+<link rel="alternate" hreflang="x-default" href="https://dynamicspro.de/service-trail.html">
+<title>Service Trail · DynamicsPro</title>
+<meta name="description" content="Power Apps Code App for Dynamics 365 Customer Service and Contact Center: follow a case from the email through routing, queue and agent to resolution, live status per queue, bottlenecks, email intake, simulation of routing rules, map, findings, layers and comparison. Read only.">
+<link rel="canonical" href="https://dynamicspro.de/en/service-trail.html">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#fbfaf7">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/favicon.svg">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="DynamicsPro">
+<meta property="og:url" content="https://dynamicspro.de/en/service-trail.html">
+<meta property="og:title" content="Service Trail">
+<meta property="og:description" content="Power Apps Code App for contact centers with unified routing: case trail from email to resolution, live status, bottlenecks, email intake, simulation of routing rules and the configuration as a map. Read only.">
+<meta property="og:image" content="https://dynamicspro.de/assets/og-en-trail.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/plex-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  /* Self-hosted (SIL Open Font License 1.1), no third-party request */
+  @font-face{font-family:"Manrope";font-style:normal;font-weight:400 800;font-display:swap;src:url(../assets/fonts/manrope-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  @font-face{font-family:"Manrope";font-style:normal;font-weight:400 800;font-display:swap;src:url(../assets/fonts/manrope-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+  @font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:400 600;font-display:swap;src:url(../assets/fonts/plex-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  @font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:400 600;font-display:swap;src:url(../assets/fonts/plex-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+  @font-face{font-family:"IBM Plex Sans";font-style:italic;font-weight:400;font-display:swap;src:url(../assets/fonts/plex-italic-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  @font-face{font-family:"IBM Plex Sans";font-style:italic;font-weight:400;font-display:swap;src:url(../assets/fonts/plex-italic-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+  :root{
+    --navy:#1a1a1a;--navy-2:#2a2a2a;--navy-line:#d8d4cc;
+    --sky:#b5342b;--sky-soft:rgba(181,52,43,.08);--red:#b5342b;--red-soft:rgba(181,52,43,.08);
+    --bg:#fbfaf7;--bg-2:#f1efe9;--line:#d8d4cc;--white:#ffffff;
+    --ink:#1a1a1a;--ink-2:#444444;--ink-3:#7a766f;
+    --display:"Manrope",system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{font-family:var(--body);font-size:17px;line-height:1.65;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  a:focus-visible{outline:2px solid var(--sky);outline-offset:3px}
+  h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.15;letter-spacing:-0.02em}
+  em{font-style:normal;color:var(--ink);font-weight:600}
+  .wrap{width:min(1200px,100% - 3rem);margin-inline:auto}
+  .kicker{font-size:.95rem;font-weight:600;color:var(--ink-3)}
+
+  .nav{position:sticky;top:0;z-index:30;background:var(--navy);border-bottom:1px solid var(--navy-line);color:#E6EDF7}
+  .nav .wrap{display:flex;align-items:center;gap:1rem;height:68px}
+  .mark{font-family:var(--display);font-weight:700;font-size:1.2rem;display:flex;align-items:center;gap:.6rem;letter-spacing:-0.02em;margin-right:auto}
+  .mark svg{width:26px;height:26px}
+  .nav .back{font-size:.95rem;color:#B9C7DA;font-weight:500}
+  .nav .back:hover{color:#fff}
+  .nav .cta{color:var(--navy);background:var(--sky);padding:.55rem 1.05rem;border-radius:4px;font-weight:600;font-size:.95rem;font-family:var(--display)}
+  .nav .cta:hover{background:#8CC6FF}
+  @media (max-width:640px){.nav .back{display:none}}
+
+  .head{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+  .head::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:40px 40px;mask-image:linear-gradient(90deg,transparent 35%,#000 100%);-webkit-mask-image:linear-gradient(90deg,transparent 35%,#000 100%)}
+  .head .wrap{position:relative;padding:4.5rem 0 3.5rem}
+  .head .kicker{color:var(--sky)}
+  .head h1{font-size:clamp(2.1rem,4.2vw,3.1rem);margin-top:.9rem;max-width:20ch}
+  .head .lead{margin-top:1.4rem;font-size:1.15rem;line-height:1.55;color:#B9C7DA;max-width:62ch}
+  .facts{margin-top:2.6rem;display:grid;grid-template-columns:repeat(4,1fr);gap:1.6rem;border-top:1px solid var(--navy-line);padding-top:1.6rem}
+  .facts dt{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:#7F98BC;font-weight:600}
+  .facts dd{margin-top:.35rem;font-size:.97rem;color:#E6EDF7}
+  @media (max-width:900px){.facts{grid-template-columns:repeat(2,1fr);gap:1.3rem}}
+  @media (max-width:480px){.facts{grid-template-columns:1fr}}
+
+  main{padding:4.5rem 0 5rem}
+  section+section{margin-top:4.5rem}
+  .intro{width:min(72ch,100%)}
+  .intro h2{font-size:clamp(1.6rem,3vw,2.1rem)}
+  .intro p{margin-top:1rem;color:var(--ink-2)}
+
+  .group>header{border-top:2px solid var(--navy);padding-top:1.1rem;margin-bottom:2rem;display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+  .group h2{font-size:1.7rem}
+  .group>header p{color:var(--ink-2);font-size:.98rem;max-width:56ch}
+  .feats{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem}
+  @media (max-width:900px){.feats{grid-template-columns:1fr}}
+  .feat{background:var(--white);border:1px solid var(--line);border-radius:6px;padding:1.5rem 1.6rem}
+  .feat h3{font-size:1.12rem;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+  .feat .gate{font-family:var(--body);font-size:.7rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3);border:1px solid var(--line);border-radius:3px;padding:.15rem .45rem}
+  .feat p{margin-top:.75rem;color:var(--ink-2);font-size:.97rem}
+  .feat ul{margin-top:.9rem;list-style:none;display:flex;flex-wrap:wrap;gap:.4rem}
+  .feat ul li{font-size:.82rem;color:var(--ink-2);background:var(--bg-2);border-radius:3px;padding:.25rem .55rem}
+  .feat.wide{grid-column:1 / -1}
+  .shot{margin-top:1.3rem}
+  .shot img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:5px;background:var(--bg-2)}
+  .shot figcaption{margin-top:.6rem;font-size:.86rem;color:var(--ink-3);line-height:1.5}
+  .subs{margin-top:1.4rem;border-top:1px solid var(--line);padding-top:1.3rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+  @media (max-width:900px){.subs{grid-template-columns:1fr;gap:1.2rem}}
+  .subs h4{font-family:var(--display);font-size:1rem;font-weight:700;letter-spacing:-0.01em}
+  .subs p{margin-top:.45rem;color:var(--ink-2);font-size:.94rem}
+
+  .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.4rem}
+  @media (max-width:900px){.split{grid-template-columns:1fr}}
+  .panel{background:var(--white);border:1px solid var(--line);border-radius:6px;padding:1.6rem 1.7rem}
+  .panel h3{font-size:1.12rem}
+  .panel p{margin-top:.75rem;color:var(--ink-2);font-size:.97rem}
+  .panel dl{margin-top:1.1rem;display:grid;grid-template-columns:auto 1fr;gap:.55rem 1.2rem;font-size:.94rem}
+  .panel dt{color:var(--ink-3);font-weight:600}
+  .panel dd{color:var(--ink-2)}
+
+  .contact{background:var(--navy);color:#fff;margin-top:4.5rem}
+  .contact .wrap{padding:4rem 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:3rem;align-items:center}
+  .contact h2{font-size:clamp(1.6rem,3vw,2.1rem);max-width:22ch}
+  .contact p{margin-top:1rem;color:#B9C7DA;max-width:48ch}
+  .contact .card{background:var(--navy-2);border:1px solid var(--navy-line);border-radius:6px;padding:.6rem}
+  .contact .card a{display:block;padding:.9rem 1rem;border-radius:4px;font-family:var(--display);font-weight:600}
+  .contact .card a:hover{background:rgba(255,255,255,.06)}
+  .contact .card small{display:block;font-family:var(--body);font-weight:400;font-size:.85rem;color:#8FA5C0;margin-top:.15rem}
+  @media (max-width:900px){.contact .wrap{grid-template-columns:1fr;gap:2rem}}
+
+  footer{padding:2rem 0;font-size:.88rem;color:var(--ink-2)}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+  footer a:hover{color:var(--ink)}
+  /* Floating table of contents: sticky column on desktop, panel on mobile */
+  section[id],article[id]{scroll-margin-top:96px}
+  main .wrap{position:relative;padding-left:18rem}
+  .toc-shell{position:absolute;left:0;top:0;bottom:0;width:15rem}
+  .toc{position:sticky;top:88px;max-height:calc(100vh - 112px);overflow:auto;overscroll-behavior:contain}
+  .toc-title{font-family:var(--display);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3);padding-left:.95rem;margin-bottom:.7rem}
+  .toc ul{list-style:none}
+  .toc-group+.toc-group{margin-top:.12rem}
+  .toc a{display:block;border-left:2px solid var(--line);padding:.3rem .4rem .3rem .95rem;color:var(--ink-2);font-size:.92rem;line-height:1.35}
+  .toc a:hover{color:var(--ink);border-left-color:var(--ink-3);background:var(--bg-2)}
+  .toc-head{font-family:var(--display);font-weight:700;font-size:.97rem;color:var(--ink);letter-spacing:-0.01em}
+  .toc-group.open>.toc-head{border-left-color:var(--navy)}
+  .toc-sub{margin-bottom:.35rem}
+  .toc-sub a{padding-left:1.7rem;padding-top:.22rem;padding-bottom:.22rem;font-size:.89rem}
+  .toc a.on{color:var(--navy);font-weight:600;border-left-color:var(--sky);background:var(--bg-2)}
+  .toc.js .toc-group:not(.open)>.toc-sub{display:none}
+  .toc-fab,.toc-backdrop,.toc-bar,.toc-close{display:none}
+
+  @media (max-width:1100px){
+    main .wrap{padding-left:0}
+    .toc-shell{position:fixed;left:0;right:0;bottom:0;top:auto;width:auto;z-index:60;display:flex;flex-direction:column;background:var(--white);border-top:1px solid var(--line);border-radius:6px 6px 0 0;box-shadow:0 -14px 34px rgba(15,30,51,.18);max-height:min(72vh,560px);overflow:hidden;transform:translateY(101%);visibility:hidden;transition:transform .22s ease,visibility .22s}
+    .toc-shell[data-open]{transform:none;visibility:visible}
+    .toc-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem .8rem .85rem 1.4rem;border-bottom:1px solid var(--line);font-family:var(--display);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3)}
+    .toc-close{display:flex;align-items:center;justify-content:center;width:2.2rem;height:2.2rem;border:0;background:none;color:var(--ink-2);cursor:pointer;border-radius:4px}
+    .toc-close:hover{background:var(--bg-2);color:var(--ink)}
+    .toc-close svg{width:16px;height:16px}
+    .toc{position:static;flex:1 1 auto;max-height:none;overflow:auto;overscroll-behavior:contain;padding:1rem 1.4rem calc(1.4rem + env(safe-area-inset-bottom))}
+    .toc-title{display:none}
+    /* In the panel all groups are open, otherwise only the active one would be reachable */
+    .toc.js .toc-group:not(.open)>.toc-sub{display:block}
+    .toc-backdrop:not([hidden]){display:block;position:fixed;inset:0;z-index:55;background:rgba(15,30,51,.4)}
+    .toc-fab{display:inline-flex;align-items:center;gap:.5rem;position:fixed;right:1.1rem;bottom:calc(1.1rem + env(safe-area-inset-bottom));z-index:65;border:0;cursor:pointer;font-family:var(--display);font-weight:600;font-size:.95rem;color:#fff;background:var(--navy);border-radius:999px;padding:.75rem 1.15rem;box-shadow:0 10px 24px rgba(15,30,51,.28)}
+    .toc-fab svg{width:17px;height:17px;flex:none}
+    .toc-fab[aria-expanded="true"]{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){.toc-shell{transition:none}}
+
+  /* Magazine theme, same look as the blog: light paper, black, red as the only accent,
+     double rules instead of dark areas. Overrides the rules above; anyone building a new
+     component builds it in this look right away. */
+  h1,h2,h3,h4{font-weight:800;letter-spacing:-0.025em}
+  a:focus-visible,button:focus-visible{outline-color:var(--red)}
+  .kicker{font-family:var(--display);font-weight:700;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+  .nav{background:var(--bg);border-bottom:1px solid var(--ink);color:var(--ink)}
+  .nav li a,.nav .back{color:var(--ink-2)}
+  .nav li a:hover,.nav .back:hover{color:var(--ink)}
+  .nav li.cta a,.nav .cta{background:var(--ink);color:var(--bg);border-radius:0}
+  .nav li.cta a:hover,.nav .cta:hover{background:var(--red)}
+  .nav .main li:not(.cta) a.on{color:var(--ink)}
+  .nav .main li:not(.cta) a.on::after{background:var(--red)}
+  .hero,section.head{background:var(--bg);color:var(--ink);border-bottom:3px double var(--ink)}
+  .hero::before,section.head::before{display:none}
+  .hero .kicker,section.head .kicker{color:var(--red)}
+  .hero .lead,section.head .lead{color:var(--ink-2);font-weight:300}
+  .hero h1,section.head h1{font-size:clamp(2.3rem,5.2vw,4rem)}
+  .avail{border-color:var(--line);color:var(--ink-2);background:none}
+  .btn{border-radius:0}
+  .btn.primary,.service.offer .btn{background:var(--ink);color:var(--bg)}
+  .btn.primary:hover,.service.offer .btn:hover{background:var(--red)}
+  .btn.outline{border-color:var(--ink);color:var(--ink)}
+  .btn.outline:hover{border-color:var(--red);color:var(--red)}
+  .facts{border-top-color:var(--ink)}
+  .facts dt{color:var(--ink-3)}
+  .facts dd{color:var(--ink)}
+  .band{background:var(--bg);border-bottom:1px solid var(--ink)}
+  .service.offer{background:var(--bg);color:var(--ink);border:1px solid var(--ink);border-top:3px double var(--ink)}
+  .service.offer p{color:var(--ink-2)}
+  .service.offer li{background:var(--bg-2);color:var(--ink)}
+  .sig.lead{background:var(--bg);color:var(--ink);border-color:var(--line);border-top:3px solid var(--red)}
+  .sig.lead p{color:var(--ink-2)}
+  .sig.lead .stack{color:var(--ink-3)}
+  .sig a.more,.sig.lead a.more{color:var(--ink)}
+  .case .story .result{border-left-color:var(--red)}
+  a.more{box-shadow:inset 0 -1px 0 var(--red)}
+  a.more:hover{background:var(--red-soft)}
+  .steps li::before{color:var(--red)}
+  .note{border-left-color:var(--red)}
+  .tl:first-child::before{background:var(--red);border-color:var(--red)}
+  .contact{background:var(--bg);color:var(--ink);border-top:3px double var(--ink)}
+  .contact p{color:var(--ink-2)}
+  .contact .fine{color:var(--ink-3)}
+  .contact .card{background:none;border:0;padding:0;border-radius:0}
+  .contact .card a{border-bottom:1px solid var(--line);border-radius:0;padding:.8rem 0}
+  .contact .card a:last-child{border-bottom:0}
+  .contact .card a:hover{background:none;color:var(--red)}
+  .contact .card small,.contact .card a small{color:var(--ink-3)}
+  .toc a.on{color:var(--ink);border-left-color:var(--red)}
+  .toc-fab{background:var(--ink);border-radius:0;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+  .toc-shell{border-radius:0}
+  footer{border-top:1px solid var(--line)}
+  .feat,.panel,.dim,.outcome,address,.service li,.feat ul li,.contact .card,.shot img,.portrait{border-radius:0}
+
+  /* Sprachumschalter in der Kopfleiste */
+  .nav .wrap{gap:1rem}
+  .nav .mark{margin-right:auto}
+  .nav a.lang,.nav li.lang a{font-family:var(--display);font-weight:700;font-size:.78rem;letter-spacing:.12em;line-height:1;color:var(--ink);border:1px solid var(--ink);padding:.38rem .5rem;white-space:nowrap}
+  .nav a.lang:hover,.nav li.lang a:hover{background:var(--ink);color:var(--bg,#fbfaf7)}
+  @media (max-width:900px){.nav .main li.lang{display:list-item}}
+</style>
+</head>
+
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="mark" href="/en/" aria-label="DynamicsPro, to the home page">
+      <svg viewBox="0 0 26 26" fill="none" aria-hidden="true"><rect x="3" y="3" width="8" height="8" fill="#b5342b"/><rect x="15" y="3" width="8" height="8" stroke="#1a1a1a" stroke-width="1.5"/><rect x="3" y="15" width="8" height="8" stroke="#1a1a1a" stroke-width="1.5"/><rect x="15" y="15" width="8" height="8" stroke="#1a1a1a" stroke-width="1.5"/><path d="M11 7h4M7 11v4M19 11v4M11 19h4" stroke="#1a1a1a" stroke-width="1.5"/></svg>
+      DynamicsPro
+    </a>
+    <a class="back" href="/en/">Back to home</a>
+    <a class="lang" data-i18n href="/service-trail.html?lang=de" hreflang="de" lang="de" aria-label="Deutsche Fassung">DE</a>
+    <a class="cta" href="#kontakt">Contact</a>
+  </div>
+</header>
+
+<section class="head">
+  <div class="wrap">
+    <div class="kicker">Own product, in use in a customer's test and development environments</div>
+    <h1>Service Trail</h1>
+    <p class="lead">A Power Apps Code App for Dynamics 365 Customer Service and Contact Center with unified routing. It follows a real case from the incoming email through automatic record creation, routing, queue and agent to resolution, shows what is waiting in each queue right now and where cases get stuck over weeks, and recalculates routing rules with the values of real cases. On top of that, the configuration behind it as a map, with findings, a layer check and a comparison between environments. The app only reads, it changes nothing.</p>
+    <dl class="facts">
+      <div><dt>Type</dt><dd>Power Apps Code App, add-on to the Solution Administration Console</dd></div>
+      <div><dt>Stack</dt><dd>React, TypeScript, Vite, Fluent UI v9, charts as inline SVG</dd></div>
+      <div><dt>Data</dt><dd>Read only, through the Dataverse connector with the user's own account</dd></div>
+      <div><dt>Scope</dt><dd>15 views in three groups: trace, configuration, check</dd></div>
+    </dl>
+  </div>
+</section>
+
+<main>
+  <div class="wrap">
+
+    <div class="toc-shell" id="toc-shell">
+      <div class="toc-bar">
+        <span>On this page</span>
+        <button class="toc-close" id="toc-close" type="button" aria-label="Close contents">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>
+        </button>
+      </div>
+      <nav class="toc" id="toc" aria-labelledby="toc-title">
+        <p class="toc-title" id="toc-title">On this page</p>
+        <ul>
+          <li class="toc-group"><a class="toc-head" href="#wofuer">What it's for</a></li>
+          <li class="toc-group">
+            <a class="toc-head" href="#verfolgen">Trace</a>
+            <ul class="toc-sub">
+              <li><a href="#verlauf">Case trail</a></li>
+              <li><a href="#link">Link to a trail</a></li>
+              <li><a href="#diagnose">Routing diagnostics</a></li>
+              <li><a href="#live">Live status</a></li>
+              <li><a href="#mail">Email intake</a></li>
+              <li><a href="#engpaesse">Bottlenecks</a></li>
+              <li><a href="#simulation">Simulation</a></li>
+            </ul>
+          </li>
+          <li class="toc-group">
+            <a class="toc-head" href="#konfiguration">Configuration</a>
+            <ul class="toc-sub">
+              <li><a href="#landkarte">Map</a></li>
+              <li><a href="#queues">Queues and where used</a></li>
+              <li><a href="#kapazitaet">Capacity and workstreams</a></li>
+              <li><a href="#arc">Records and ARC</a></li>
+            </ul>
+          </li>
+          <li class="toc-group">
+            <a class="toc-head" href="#pruefen">Check</a>
+            <ul class="toc-sub">
+              <li><a href="#befunde">Findings</a></li>
+              <li><a href="#layer">Layers</a></li>
+              <li><a href="#vergleich">Compare</a></li>
+              <li><a href="#export">Export and help</a></li>
+            </ul>
+          </li>
+          <li class="toc-group">
+            <a class="toc-head" href="#uebergreifend">Across the app</a>
+            <ul class="toc-sub">
+              <li><a href="#grenzen">Privacy and limits</a></li>
+              <li><a href="#einrichtung">Environments and setup</a></li>
+              <li><a href="#datenweg">Data path</a></li>
+              <li><a href="#bauweise">Architecture</a></li>
+            </ul>
+          </li>
+          <li class="toc-group"><a class="toc-head" href="#kontakt">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <section class="intro" id="wofuer">
+      <h2>What it's for</h2>
+      <p>Where did the case get stuck, why did it end up in this queue, who had it when, how often was it passed on? The traces sit in a dozen tables: email, flow run, conversation, sessions, participants, routing diagnostics, queue item, SLA, resolution. The rules behind them sit in a good twenty more. The admin center only ever shows a slice, and anyone who wants to answer a question from the business opens one form after another or writes FetchXML.</p>
+      <p>Service Trail puts the traces together: for one case as a timeline, for all queues as a live status, for many cases as figures per queue and workstream. The app reads the configuration as rules in sentences instead of JSON, checks it for gaps and compares it between environments. A simulation recalculates record routing itself, so a rule change shows beforehand which cases will end up somewhere else.</p>
+      <p>The app writes nothing to Dataverse. Agents only appear as a number, never by name, and there is no analysis per agent: that would be performance monitoring of individuals. The images on this page show the app with its built-in sample data, an invented customer service, not with customer data.</p>
+      <p>Service Trail was built in November 2026 in the contact center project of a customer in the travel industry and has been running there since November 29 in the test and development environments; from there it also reads production. It is installed as an add-on to the <a class="more" href="solution-admin-console.html">Solution Administration Console</a> and shares its connection and environment list.</p>
+    </section>
+
+    <section class="group" id="verfolgen">
+      <header>
+        <h2>Trace</h2>
+        <p>One case, all queues at this moment, many cases over weeks.</p>
+      </header>
+      <div class="feats">
+
+        <article class="feat wide" id="verlauf">
+          <h3>Case trail: one case from email to resolution</h3>
+          <p>Search by ticket number, title or the ID of a case, a conversation or an email. The trail shows every station with its time, grouped by day: incoming email, creation by ARC, routing run, queue, agent, transfer, escalation, first response, SLA, resolution, reopening. Between two stations sits the pause, highlighted from eight hours on, and every kind of station is a filter. Above it the figures of the case: email to case, case to routing, wait until agent, first response, time to resolution, transfers.</p>
+          <p>Findings sit above it, sorted by severity: rejected assignments, many transfers, breached SLAs, emails after resolution, no routing. Dataverse stores flow runs without a link to the case; the app assigns them through a time window around creation, labels them "assigned by time" and only shows flows whose trigger is on case or email. Merged, parent and child cases are links, the customer's own fields can be added per environment, and date fields become stations. Conversations without a case, from chat or WhatsApp for example, are traced the same way.</p>
+          <ul><li>A dozen tables in one timeline</li><li>Pauses between stations</li><li>Conversations without a case</li></ul>
+          <figure class="shot">
+            <img src="../assets/screenshots/st-verlauf.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Screenshot: The whole app with navigation on the left, in German. In the case trail a case with its figures, below that findings such as a breached SLA and a reopening, then the timeline by day with incoming email, creation, queue item and SLA warning, with the pauses in between.">
+            <figcaption>A case with incoming email, breached SLA, resolution and reopening. Top right the "Demo-Daten" badge: sample data of an invented customer service, no customer data. The app's interface is German.</figcaption>
+          </figure>
+        </article>
+
+        <article class="feat" id="link">
+          <h3>Link to a trail</h3>
+          <p>"Copy link" creates an address that opens the app in the player with environment and case. The ticket number may stand in for the ID; with a single hit the trail opens directly. That way a case can be handed on in a ticket or a chat, and whoever opens the link sees the same timeline. The case title leads to its form in Dynamics.</p>
+          <ul><li>Environment in the link</li><li>Ticket number instead of ID</li></ul>
+        </article>
+
+        <article class="feat" id="diagnose">
+          <h3>Routing diagnostics</h3>
+          <p>The platform's latest routing runs with their steps: which rule applied at which step. Intake runs are attached directly to the case and therefore also appear in the case trail; empty outputs are hidden.</p>
+          <ul><li>Runs with steps</li><li>Also in the case trail</li></ul>
+        </article>
+
+        <article class="feat wide" id="live">
+          <h3>Live status: what is waiting in each queue now</h3>
+          <p>What is waiting right now, for how long, and whether anyone from the queue is available, refreshed every minute. Real-time channels such as chat, messaging and phone are kept apart from records from case routing, because their conversations stay open until the case is closed; added together, a normal stock of cases would look like a jam in the chat. Per queue: operating hours from the calendar, inflow and outflow over the last 60 minutes, presence of the members as a bar, conversations with a bot and overflow rules that are applying or close to it.</p>
+          <p>At the top: where conversations are waiting, the queue is open and no member is available. A maximum wait can be set per queue, and a wallboard shows the queues as large tiles. Agents only count as a number, the live status shows no names.</p>
+          <ul><li>Real time separate from records</li><li>"Nobody available" first</li><li>Wallboard</li></ul>
+          <figure class="shot">
+            <img src="../assets/screenshots/st-live.webp" width="1600" height="831" loading="lazy" decoding="async" alt="Screenshot: The live status. At the top totals for waiting, in progress, with bot, signed in, available and without owner, below that a yellow note on a queue where someone is waiting and nobody is available. Then the table of real-time queues with opening, waiting, longest wait, inflow and outflow, presence bars and overflow, below that, separately, the records from case routing.">
+            <figcaption>Totals at the top, below them the real-time queues with opening, inflow and outflow and presence, separately the records from case routing.</figcaption>
+          </figure>
+        </article>
+
+        <article class="feat wide" id="mail">
+          <h3>Email intake: which emails did not become a case</h3>
+          <p>Incoming emails of the queue mailboxes over 7, 30 or 90 days, split per mailbox into with case, other regarding and no regarding. The app never reads personal mailboxes, and of an email only subject and regarding, never body or sender. Next to each mailbox stands the ARC rule that watches it, or the note that none does.</p>
+          <p>The app sorts emails without a case by kind: replies that lost their thread, repeated subjects such as newsletters, automatic emails, other. On top of that the time to case as median and 90th percentile, the replies that created a new case instead of being matched to the existing one, the history per day with the detection "almost everything without a case since day X", and the arrival times as a grid of weekday and hour, for staffing.</p>
+          <ul><li>Queue mailboxes only, subject and regarding only</li><li>Replies with a new case</li><li>Trend break per mailbox</li></ul>
+          <figure class="shot">
+            <img src="../assets/screenshots/st-mail.webp" width="1600" height="1052" loading="lazy" decoding="async" alt="Screenshot: The email intake over 30 days. Figures for received, with case, other regarding, no regarding and time to case, below that two notable points, a bar chart per day with and without case and the table of mailboxes with their ARC rule; one mailbox has none.">
+            <figcaption>Figures, notable points, history per day and the mailboxes with their ARC rule. No rule watches the second mailbox.</figcaption>
+          </figure>
+        </article>
+
+        <article class="feat wide" id="engpaesse">
+          <h3>Bottlenecks: where cases get stuck over weeks</h3>
+          <p>All cases of the last 7, 30 or 90 days in seven collected queries instead of one per case, calculated in the browser. Figures as median and 90th percentile: wait until agent, first response, time to resolution, transfers per case, share of breached SLAs. Per queue, sortable, with assignments, wait, items never accepted, rejections, transfers and returns, plus per workstream, the ten longest waits with a jump into the trail, the trend per week as small single charts and the disposition codes. Filters by origin and workstream apply to everything.</p>
+          <p>Returns to the queue that happen at the same UTC minute on at least three days are recognized as a scheduled job and taken out of transfers and waits. In local time the same job would have split into two times at the daylight saving change. "Before and after" compares two windows of equal length around a cut date, optionally the day of a routing change taken from the modification dates of the rulesets.</p>
+          <ul><li>No query per case</li><li>Job detection in UTC</li><li>Before and after a change</li></ul>
+          <figure class="shot">
+            <img src="../assets/screenshots/st-engpaesse.webp" width="1600" height="994" loading="lazy" decoding="async" alt="Screenshot: The bottlenecks over 30 days. At the top filters by origin and workstream, figures such as wait until agent and SLA breached, four small charts of the trend per week, a yellow note on a detected nightly job and the table per queue, sorted by wait.">
+            <figcaption>Filters, figures, trend per week, a detected job and the queues by wait.</figcaption>
+          </figure>
+        </article>
+
+        <article class="feat wide" id="simulation">
+          <h3>Simulation: try routing rules beforehand</h3>
+          <p>The app recalculates record routing itself: intake, workstream, classification, route to queue, with today's values of the cases and only the fields the rules ask for. Every condition is true, false or undetermined. Undetermined is what the app cannot know, the state of the agents for example; if a decision depends on it, the result is "undetermined", nothing is guessed.</p>
+          <p>The hit rate compares the result for up to 1,000 cases with the queue the case actually went to; in the customer's environment 92 percent of 1,000 cases matched. What-if changes values of a case and the result follows at once. "Test a rule change" rearranges rules in the browser and shows which cases would then land in another queue, as a Markdown report for the change request and as a CSV for Excel. Nothing is saved. Rules that point to fixed records such as a subject show names instead of GUIDs.</p>
+          <ul><li>Three-valued instead of guessed</li><li>Hit rate against real routing</li><li>Impact as a report</li></ul>
+          <figure class="shot">
+            <img src="../assets/screenshots/st-simulation.webp" width="1600" height="965" loading="lazy" decoding="async" alt="Screenshot: What-if for a case. On the left the values the rules ask for, some marked as unknown, on the right the result: the intake rule picks the workstream, in route to queue the first rule does not apply, the second sends the case to the queue Eskalation, although it actually landed in another queue.">
+            <figcaption>On the left the values the rules ask for, on the right the path through intake and route to queue, rule by rule. In reality the case went to another queue.</figcaption>
+          </figure>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="group" id="konfiguration">
+      <header>
+        <h2>Configuration</h2>
+        <p>The routing landscape of an environment, as rules in sentences instead of JSON.</p>
+      </header>
+      <div class="feats">
+
+        <article class="feat wide" id="landkarte">
+          <h3>Map: channel, workstream, queue</h3>
+          <p>Channel, workstream and queue as a graph, overflow transfers as dashed arcs, the queues ordered by the workstreams that feed them so that little crosses. A click holds the path of a node and lists the rules per edge: routing, intake, overflow. The search highlights all hits with their paths, a double click opens the detail.</p>
+          <p>Layers that can be switched on: the live figures per queue, the volume of conversations per path over 7 or 30 days with unused paths dashed, the properties of the queues such as assignment method, number of members, business hours and overflow, and the email route from the ARC rule through record routing to the workstream. Anyone who prefers reading switches to the table.</p>
+          <ul><li>Rules per edge</li><li>Live and volume as layers</li><li>Email route from ARC to workstream</li></ul>
+          <figure class="shot">
+            <img src="../assets/screenshots/st-landkarte.webp" width="1600" height="919" loading="lazy" decoding="async" alt="Screenshot: The map with three columns channel, workstream and queues. The path of the queue Support DE is held and highlighted, two workstreams lead into it, a dashed arc leads as overflow into the queue Nachtdienst. At the top the rules per edge, on the queues the live figures; one queue has a red border.">
+            <figcaption>The held path of a queue with live figures: two workstreams lead into it, an overflow leads to the night shift. The red border marks a queue where someone is waiting and nobody is available.</figcaption>
+          </figure>
+        </article>
+
+        <article class="feat" id="queues">
+          <h3>Queues and where used</h3>
+          <p>Omnichannel queues with type, assignment method, members, inflow and overflow. The detail shows who routes into the queue, its assignment rules and the overflow before entry and inside the queue. "Where used" finds every rule that points to a queue, a skill or an overflow action, before someone deletes or renames it for example.</p>
+          <ul><li>Who routes here</li><li>Usage before deleting</li></ul>
+        </article>
+
+        <article class="feat" id="kapazitaet">
+          <h3>Capacity and workstreams</h3>
+          <p>Capacity profiles with their workstreams and the number of agents who carry them. The workstream detail shows distribution, capacity, presences, channel instances and every routing step with its rules as sentences.</p>
+          <ul><li>Profiles without agents stand out</li><li>Routing steps as sentences</li></ul>
+        </article>
+
+        <article class="feat wide" id="arc">
+          <h3>Records and ARC: why an email did not become a case</h3>
+          <p>The intake rules of record routing per table and the rules for automatic record creation (ARC). The detail of an ARC rule spells out its switches as sentences, for example that unknown senders create no case, makes the condition of every step readable instead of FetchXML, shows the flow per step with status, runs and a link to Power Automate, the state of the mailbox and the result over 7 or 30 days with a jump into the email intake.</p>
+          <p>Rules that watch several queues do not keep their queues in the record itself but in a separate association table. The app reads them there; before that, such a rule showed as "without inbound queue" and its mailboxes as "no ARC rule".</p>
+          <ul><li>Switches and conditions as sentences</li><li>Flow, mailbox and result in one place</li></ul>
+          <figure class="shot">
+            <img src="../assets/screenshots/st-arc.webp" width="1600" height="1047" loading="lazy" decoding="async" alt="Screenshot: Records and ARC. At the top the intake rule for cases, below that the detail of an ARC rule with a note that it does not accept unknown senders, the section on what the rule does as sentences, the state of the inbound queue's mailbox and the step with a readable condition and the flow runs of the last seven days.">
+            <figcaption>The detail of an ARC rule: what it does, the state of its mailbox and its step with condition and flow runs.</figcaption>
+          </figure>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="group" id="pruefen">
+      <header>
+        <h2>Check</h2>
+        <p>Gaps, overlaid solutions and differences between environments.</p>
+      </header>
+      <div class="feats">
+
+        <article class="feat" id="befunde">
+          <h3>Findings</h3>
+          <p>Workstream without an active routing configuration or without route to queue, route to queue without a fallback rule, rule pointing to a missing queue, queue with inflow but no members, overflow without a target, skill that no agent has, capacity profile without agents, ARC rule inactive although its mailbox receives emails, ARC flow off, mailbox not approved. A finding only appears if all sources for it were readable.</p>
+          <ul><li>Only with complete data</li></ul>
+        </article>
+
+        <article class="feat" id="layer">
+          <h3>Layers</h3>
+          <p>Managed routing components with an unmanaged layer on top: it covers what the solution brings and is the most common reason why an import "doesn't arrive". For rulesets the app compares the solution's rules with the ones in effect, rule by rule. Removal happens in the maker portal, the app changes nothing.</p>
+          <ul><li>Rule diff per ruleset</li><li>Stacked solutions too</li></ul>
+        </article>
+
+        <article class="feat" id="vergleich">
+          <h3>Compare</h3>
+          <p>The same configuration in two or three environments, rule by rule as sentences, with a detail per object and export as Markdown. The app compares option values, not their labels: a user with a German interface sees other texts than one with an English interface, and otherwise every choice column would show as changed.</p>
+          <ul><li>Values instead of labels</li><li>Markdown export</li></ul>
+        </article>
+
+        <article class="feat" id="export">
+          <h3>Export and help</h3>
+          <p>The routing landscape as Markdown documentation and as a Mermaid flowchart, to download or copy. Every view carries a short info in its header, and the help panel explains it in full, including the tables it reads from.</p>
+          <ul><li>Markdown and Mermaid</li><li>Help per view</li></ul>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="group" id="uebergreifend">
+      <header>
+        <h2>Across the app</h2>
+        <p>What applies everywhere, regardless of the view.</p>
+      </header>
+      <div class="split">
+
+        <article class="panel" id="grenzen">
+          <h3>Privacy and limits</h3>
+          <p>The app only reads. It never reads the tables holding channel secrets, references to connection strings or the content of conversations; a separate layer rejects such queries and strips the columns on the way back. Of emails it reads subject and regarding, of mailboxes only status columns, never address or credentials. Agents only appear as a number.</p>
+          <p>Dataverse keeps flow runs for about 28 days, and ARC flows do not always store their runs; the app then says so instead of showing "0 runs". The bottlenecks read page by page, at most ten pages of 5,000 rows per source. The simulation covers record routing, but not the assignment to agents.</p>
+        </article>
+
+        <article class="panel" id="einrichtung">
+          <h3>Environments and setup</h3>
+          <p>Service Trail is installed after the Solution Administration Console, as a solution of its own that contains only the Code App. It binds the Dataverse connector through the console's connection reference, so the import needs no new connection. It reads the environments from the console's environment list: the host is the environment the app runs in, others such as test or production appear in the picker and can be read and compared. Without that list the app takes values from the build.</p>
+          <p>The build is neutral, with no environment in the package; a deploy script checks tenant and organization before every push.</p>
+        </article>
+
+        <article class="panel" id="datenweg">
+          <h3>Data path</h3>
+          <p>Everything goes through the Dataverse connector on a user connection: everyone reads with their own permissions, there is no service account. Queries are FetchXML, and every source is read on its own. If one fails for lack of permissions, only that one is "not readable", the rest of the view stands. The layers come from a virtual table, one query per component, because a filter across several components returns nothing there. The operating hours come from a read-only action, the only one the app calls.</p>
+          <p>The app reads large volumes in bundles: conversations, sessions and context variables for the simulation in blocks of up to 150 IDs, at most four queries at a time. That way 1,000 cases are recalculated in under ten seconds.</p>
+        </article>
+
+        <article class="panel" id="bauweise">
+          <h3>Architecture</h3>
+          <p>The interface depends on a service interface, not directly on Dataverse. Without a connection the app runs on sample data, and a note in the header shows the mode; inside the Power Apps host there is no silent fallback to it. Layout and handling follow the Solution Administration Console: header with environment and connection status, collapsible navigation in three groups, filters as chips.</p>
+          <p>Ruleset grammar, case trail, simulation, figures, job detection, map layout and exports are pure functions with tests, separate from data access. Charts and map are inline SVG without a library; every chart has its table as an accessible alternative.</p>
+        </article>
+
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<button class="toc-fab" id="toc-fab" type="button" aria-expanded="false" aria-controls="toc-shell">
+  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h8"/></svg>
+  Contents
+</button>
+<div class="toc-backdrop" id="toc-backdrop" hidden></div>
+
+<section id="kontakt" class="contact">
+  <div class="wrap">
+    <div>
+      <h2>Where do your cases get stuck?</h2>
+      <p>If nobody at your place can say why a case landed in a queue, emails sit in the mailbox without becoming a case, or a routing change only shows in production what it does, send me a short note. The app runs in the customer's tenant and reads with the user's permissions.</p>
+    </div>
+    <div class="card">
+      <a href="mailto:aschwarz@dynamicspro.de">aschwarz@dynamicspro.de<small>Email, most reliable</small></a>
+      <a href="tel:+491735274172">+49 173 5274172<small>Phone</small></a>
+      <a href="/en/">Back to the profile<small>References, skills, career</small></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Andy Schwarz &middot; DynamicsPro &middot; Stein near Nuremberg</span>
+    <span><a href="impressum.html">Legal notice</a> &nbsp;&middot;&nbsp; <a href="datenschutz.html">Privacy policy</a></span>
+  </div>
+</footer>
+
+<script>
+// Table of contents: the active entry follows the scroll position, exactly one
+// group is open at a time. Without JavaScript all entries are expanded.
+(function () {
+  var shell = document.getElementById('toc-shell');
+  var toc = document.getElementById('toc');
+  var fab = document.getElementById('toc-fab');
+  var backdrop = document.getElementById('toc-backdrop');
+  var close = document.getElementById('toc-close');
+  if (!shell || !toc || !fab || !backdrop || !close) return;
+  toc.classList.add('js');
+
+  var entries = [];
+  Array.prototype.forEach.call(toc.querySelectorAll('a[href^="#"]'), function (a) {
+    var el = document.getElementById(a.getAttribute('href').slice(1));
+    if (el) entries.push({ link: a, el: el, group: a.closest('.toc-group') });
+  });
+  var groups = Array.prototype.slice.call(toc.querySelectorAll('.toc-group'));
+  var current = null;
+
+  function keepVisible(a) {
+    var box = toc.scrollHeight > toc.clientHeight + 2 ? toc : shell;
+    if (box.scrollHeight <= box.clientHeight + 2) return;
+    var ar = a.getBoundingClientRect(), br = box.getBoundingClientRect();
+    if (ar.top < br.top + 8) box.scrollTop -= br.top + 8 - ar.top;
+    else if (ar.bottom > br.bottom - 8) box.scrollTop += ar.bottom - br.bottom + 8;
+  }
+
+  function open(group) {
+    groups.forEach(function (g) { g.classList.toggle('open', g === group); });
+  }
+
+  function spy() {
+    if (!entries.length) return;
+    var active = entries[0];
+    for (var i = 0; i < entries.length; i++) {
+      if (entries[i].el.getBoundingClientRect().top <= 120) active = entries[i];
+    }
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+      active = entries[entries.length - 1];
+    }
+    if (active === current) return;
+    current = active;
+    entries.forEach(function (e) { e.link.classList.remove('on'); e.link.removeAttribute('aria-current'); });
+    active.link.classList.add('on');
+    active.link.setAttribute('aria-current', 'location');
+    open(active.group);
+    keepVisible(active.link);
+  }
+
+  var pending = false;
+  function onScroll() {
+    // The page only scrolls when a jump has happened: close the panel.
+    if (shell.hasAttribute('data-open') && Math.abs(window.scrollY - openedAt) > 120) setOpen(false, false);
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(function () { pending = false; spy(); });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  spy();
+
+  var openedAt = 0;
+  function focus(el) {
+    try { el.focus({ preventScroll: true }); } catch (err) { el.focus(); }
+  }
+  function setOpen(state, moveFocus) {
+    if (state) shell.setAttribute('data-open', ''); else shell.removeAttribute('data-open');
+    backdrop.hidden = !state;
+    fab.setAttribute('aria-expanded', state ? 'true' : 'false');
+    if (state) {
+      if (current) keepVisible(current.link);
+      focus(close);
+      openedAt = window.scrollY;
+    } else if (moveFocus !== false && shell.contains(document.activeElement)) {
+      focus(fab);
+    }
+  }
+  fab.addEventListener('click', function () { setOpen(fab.getAttribute('aria-expanded') !== 'true'); });
+  close.addEventListener('click', function () { setOpen(false); });
+  backdrop.addEventListener('click', function () { setOpen(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+  // Three ways to close, so the panel never stays open after a jump:
+  // the click itself, the hash change and the scroll to the target.
+  shell.addEventListener('click', function (e) {
+    var node = e.target;
+    if (node && node.nodeType === 3) node = node.parentNode;
+    var a = node && node.closest ? node.closest('a[href^="#"]') : null;
+    if (!a) return;
+    var g = a.closest('.toc-group');
+    if (g) open(g);
+    setOpen(false, false);
+  });
+  window.addEventListener('hashchange', function () { setOpen(false, false); });
+  window.addEventListener('resize', function () { if (window.innerWidth > 1100) setOpen(false); });
+})();
+</script>
+</body>
+</html>

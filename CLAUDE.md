@@ -4,7 +4,7 @@ Statische Single-File-Site (`index.html`), kein Build, kein Framework. Ausgelief
 
 ## Regeln
 - Alles bleibt in `index.html` (CSS im `<style>`, keine externen JS-Bundles). Bilder nach `assets/`.
-- Ausnahme: `solution-admin-console.html`, `translation-studio.html`, `schedule-board-manager.html`, `impressum.html`, `datenschutz.html`,
+- Ausnahme: `solution-admin-console.html`, `translation-studio.html`, `schedule-board-manager.html`, `service-trail.html`, `impressum.html`, `datenschutz.html`,
   die Angebotsseiten unter `<slug>/index.html` und der Blog unter `blog/` sind eigene Seiten mit eigenem `<style>`. Anschrift, USt-IdNr. und Aufsichtsbehörde nur nach Rücksprache ändern.
 - Keine Frameworks, kein Tailwind, kein Build-Schritt einführen.
 - Deutsch, Sie-Ansprache, kein Marketing-Sprech (die englische Fassung unter `en/` siehe Zweisprachigkeit). Keine Emojis, keine Bindestrich-Gedankenstriche.
@@ -65,10 +65,10 @@ Komponente baut, baut sie gleich in diesem Bild und hängt nichts Dunkles mehr a
 
 - Tokens: `--bg`, `--bg-2 #f1efe9`, `--line #d8d4cc`, `--ink`, `--ink-2 #444`, `--ink-3 #7a766f`, `--red`
 - Schrift: Manrope (Überschriften), IBM Plex Sans (Fließtext), selbst gehostet als Variable Fonts in `assets/fonts/`
-- OG-Vorschaukarten: `node scripts/og.mjs` rendert aus `scripts/og-card.html` zwölf Karten nach
+- OG-Vorschaukarten: `node scripts/og.mjs` rendert aus `scripts/og-card.html` vierzehn Karten nach
   `assets/`: `og.png` (Startseite, Impressum, Datenschutz), `og-health-check.png`, `og-blog.png`
-  (Übersicht und alle Beiträge), `og-konsole.png`, `og-studio.png`, `og-boards.png`, dazu dieselben sechs englisch als
-  `og-en.png`, `og-en-health-check.png`, `og-en-blog.png`, `og-en-konsole.png`, `og-en-studio.png`, `og-en-boards.png`. Die Texte je Karte stehen in
+  (Übersicht und alle Beiträge), `og-konsole.png`, `og-studio.png`, `og-boards.png`, `og-trail.png`, dazu dieselben sieben englisch als
+  `og-en.png`, `og-en-health-check.png`, `og-en-blog.png`, `og-en-konsole.png`, `og-en-studio.png`, `og-en-boards.png`, `og-en-trail.png`. Die Texte je Karte stehen in
   `og.mjs`; die Karte liest sie als Query-Parameter. Wer Claim oder Titel einer Seite ändert, zieht
   die Karte nach und rendert neu.
 - Skills: Balkengruppen `.sg` (5 Segmente = Niveau, Zahl = Jahre), neben dem Werdegang. Das frühere Netzdiagramm ist bewusst weg, eine Selbsteinschätzung auf 1 bis 5 überzeugt niemanden.
@@ -139,6 +139,26 @@ sie bricht Vite beim Import ab. Für den Mock-Modus genügen leere Stubs mit den
 (nicht committen). Aufnahme bei 1600 Breite, `deviceScaleFactor: 2`, geclippt unterhalb von
 `header.topbar`, auf 1600px herunterrechnen, WebP 0,92. Für das Import-Bild vorher ein Board
 exportieren und die Datei im Reiter „Importieren" einlesen.
+
+## Produktseite Service Trail
+`service-trail.html` beschreibt die vierte Code App (Contact Center, Unified Routing, nur lesend) nach
+dem Muster der Schedule-Board-Seite: Hero mit Faktenleiste, Inhaltsverzeichnis, Gruppen Verfolgen,
+Konfiguration, Prüfen wie die Navigation der App, Panels „Quer durch die App", Kontakt. Quelle ist
+`CodeApps/apps/service-trail/README.md` und `src/help/helpContent.ts` im Repo `aschwarzdynpro/CodeApps`.
+Verlinkt aus der Werkzeuge-Karte der Startseite, noch ohne Blogbeitrag. Der Kunde heißt wie in der
+Referenzkarte „Travel Industry", im Text „Kunde aus der Reisebranche"; Queue-, Bot-, Postfach- und
+Feldnamen aus dessen Umgebung bleiben draußen, ebenso Fallzahlen aus dessen Produktion. Einzige Zahl
+von dort ist die Trefferquote der Simulation (92 Prozent bei 1.000 Cases). Die App läuft seit
+29.11.2026 in Test- und Entwicklungsumgebung des Kunden (Kicker, letzter Absatz unter „Wofür",
+Werkzeuge-Karte); sobald sie in Produktion installiert ist, diese drei Stellen nachziehen.
+
+Die Screenshots `assets/screenshots/st-*.webp` (Stand 30.11.2026) sind selbst aufgenommen, mit den
+Demo-Daten der App (erfundener Kundenservice): `apps/service-trail` mit `npx vite --mode neutral`
+starten, sonst stehen die Umgebungswerte aus `.env` in der Kopfleiste. Ohne Power-Host zeigt die App
+nach etwa acht Sekunden „Demo-Daten". Aufnahme bei 1600 Breite, `deviceScaleFactor: 2`; der Case-Verlauf
+(CAS-1002) als ganzer Viewport mit Kopfleiste, die übrigen geclippt auf `main` rechts der Navigation;
+auf 1600px herunterrechnen, WebP 0,92. Landkarte mit Ebene „Live" und festgehaltenem Weg von
+„Support DE", Simulation mit „Erklären" auf der ersten Zeile, ARC mit dem Detail „Service-Postfach → Case".
 
 ## Blog
 `blog/index.html` ist die Übersicht, jeder Beitrag liegt unter `blog/<slug>/index.html`, dazu
@@ -216,6 +236,8 @@ Kopie von CSS und Skript.
   eine Kopie der Konsolenseite.
 - `schedule-board-manager.html`: dieselbe Spalte mit 17 Sprungzielen in fünf Gruppen
   (Wofür, Ein Board, Mehrere Boards und Umgebungen, Quer durch die App, Kontakt).
+- `service-trail.html`: dieselbe Spalte mit 24 Sprungzielen in sechs Gruppen
+  (Wofür, Verfolgen, Konfiguration, Prüfen, Quer durch die App, Kontakt).
 - Angebotsseiten (`health-check/index.html` und was nach dem Muster folgt): **kein Panel
   und kein Inhaltsverzeichnis.** Nur Kopfleiste mit Marke, Rückweg zur Startseite und
   dem CTA-Knopf, der auch mobil stehen bleibt. Das ist Absicht: eine Angebotsseite hat

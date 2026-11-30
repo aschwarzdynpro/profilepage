@@ -50,12 +50,15 @@ CSS = '''
 '''
 
 
+MARK = '\0I18N-CSS\0'
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGES = [
     ('index.html', '/'),
     ('solution-admin-console.html', '/solution-admin-console.html'),
     ('translation-studio.html', '/translation-studio.html'),
     ('schedule-board-manager.html', '/schedule-board-manager.html'),
+    ('service-trail.html', '/service-trail.html'),
     ('health-check/index.html', '/health-check/'),
     ('impressum.html', '/impressum.html'),
     ('datenschutz.html', '/datenschutz.html'),
@@ -66,14 +69,21 @@ if __name__ == '__main__':
     assert LANG in ('de', 'en')
     for rel, path in PAGES:
         f = ROOT / (rel if LANG == 'de' else 'en/' + rel)
-        s = f.read_text(encoding='utf-8')
+        # Zeilenenden der Datei beibehalten, sonst schreibt Python unter Windows CRLF
+        raw = f.read_bytes()
+        eol = '\r\n' if b'\r\n' in raw else '\n'
+        s = raw.decode('utf-8').replace('\r\n', '\n')
         # Alles Vorhandene entfernen, damit der Lauf wiederholbar ist und eine aus der deutschen
         # Seite mitkopierte Fassung (falsche Sprache, Umleitung) nicht stehen bleibt.
         s = re.sub(r'<script>\n/\* Sprache vorbelegen.*?</script>\n', '', s, flags=re.S)
         s = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n', '', s)
         s = re.sub(r'\s*<li class="lang"[^>]*>.*?</li>', '', s, flags=re.S)
         s = re.sub(r'\s*<a class="lang"[^>]*>[A-Z]{2}</a>', '', s)
-        s = re.sub(r'\n  /\* Sprachumschalter in der Kopfleiste \*/.*?(?=</style>)', '', s, flags=re.S)
+        # Nur den eigenen Block entfernen (Kommentar plus seine Regeln) und die Stelle merken.
+        # Frueher lief das bis </style> und loeschte, was eine Seite dahinter angehaengt hatte.
+        s = re.sub(r'\n  /\* Sprachumschalter in der Kopfleiste \*/\n'
+                   r'(?:  (?:\.nav |@media \(max-width:900px\)\{\.nav \.main li\.lang)[^\n]*\n)*',
+                   MARK, s, count=1)
     
         # 1. Kopf: Umleitung (nur deutsch) und hreflang direkt nach dem Viewport-Meta
         m = re.search(r'<meta name="viewport"[^>]*>\n', s)
@@ -95,8 +105,12 @@ if __name__ == '__main__':
         s = s[:hs] + nav + s[he:]
     
         # 3. CSS fuer den Umschalter ans Ende des Stilblocks
+        # An die alte Stelle, sonst ans Ende des Stilblocks.
         assert s.count('</style>') == 1, f
-        s = s.replace('</style>', CSS + '</style>')
-    
-        f.write_text(s, encoding='utf-8')
+        if MARK in s:
+            s = s.replace(MARK, CSS, 1)
+        else:
+            s = s.replace('</style>', CSS + '</style>')
+
+        f.write_text(s, encoding='utf-8', newline=eol)
         print('ok', f.relative_to(ROOT))
