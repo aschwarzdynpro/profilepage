@@ -20,7 +20,7 @@ Headline: Dynamics 365 Health Check
 
 Frage: Sie möchten zuerst wissen, wo Ihre Dynamics-Plattform steht?
 
-Text: In einem strukturierten Health Check analysiere ich Kapazität und Lizenzen, Performance
+Text: Im Health Check analysiere ich Kapazität und Lizenzen, Performance
 und Betrieb, Sicherheit, ALM und Customizing, Automatisierung, Datenmodell und Datenqualität,
 Nutzung und Adoption, Umgebungen und Governance sowie Code und Erweiterungen. Sie erhalten
 eine Scorecard mit Ampel je
