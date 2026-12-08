@@ -339,8 +339,8 @@ Field Service bleiben als Stützsatz im Hero und in den Karten, nicht mehr als H
   geschnittenen Auftrag und verweist auf den Health Check.
 - `#ki` (`.pitch`): „AI-ready Dynamics Architecture" als Erweiterung der Architekturkompetenz,
   vier Voraussetzungen als Liste. KI ist Differenzierung, nicht Hauptidentität.
-- `#werkzeuge` (`.tools-section`): eigener Abschnitt mit H2 und Claim „Ich bringe nicht nur
-  Erfahrung mit. Ich bringe Werkzeuge mit." Die vierte Karte heißt „AI-gestützte
+- `#werkzeuge` (`.tools-section`): eigener Abschnitt mit H2 und Claim „Erfahrung und die
+  Werkzeuge, die daraus entstanden sind." Die vierte Karte heißt „AI-gestützte
   Engineering-Workflows" und nennt den Nutzen zuerst, die Technik (Claude Code, Coding Agents)
   in der Stack-Zeile.
 - Die Mandatsliste unter den Referenzkarten ist eine Zeile je Einsatz. Die Geschichten
