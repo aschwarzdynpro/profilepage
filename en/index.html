@@ -340,6 +340,111 @@
   .nav a.lang,.nav li.lang a{font-family:var(--display);font-weight:700;font-size:.78rem;letter-spacing:.12em;line-height:1;color:var(--ink);border:1px solid var(--ink);padding:.38rem .5rem;white-space:nowrap}
   .nav a.lang:hover,.nav li.lang a:hover{background:var(--ink);color:var(--bg,#fbfaf7)}
   @media (max-width:900px){.nav .main li.lang{display:list-item}}
+
+  /* Bewegung (Dezember 2026): kleine Animationen im Magazin-Bild. Keine Rundungen, keine
+     Schatten, Rot bleibt der einzige Akzent. Alles, was beim Scrollen einblendet, haengt an
+     html.motion; die Klasse setzt das Skript am Seitenende nur, wenn der Besucher keine
+     reduzierte Bewegung wuenscht und kein Automat (navigator.webdriver) die Seite liest.
+     Ohne JavaScript steht alles sofort da. */
+  :root{--ease:cubic-bezier(.2,.7,.2,1)}
+  html{interpolate-size:allow-keywords}
+
+  /* Lesefortschritt als rote Linie unter der Kopfleiste (scroll-driven, ohne Skript) */
+  .nav::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--red);transform-origin:0 50%;transform:scaleX(0)}
+  @supports (animation-timeline:scroll()){
+    .nav::after{animation:read-progress linear both;animation-timeline:scroll(root)}
+  }
+  @keyframes read-progress{to{transform:scaleX(1)}}
+
+  /* Kopfleiste wird nach dem Hero etwas flacher */
+  .nav .wrap{transition:height .3s var(--ease)}
+  .nav.slim .wrap{height:56px}
+
+  /* Navigation: Unterstrich waechst von links */
+  .nav .main li:not(.cta):not(.lang) a::after{content:"";position:absolute;left:0;right:0;bottom:-.5rem;height:2px;background:var(--red);transform:scaleX(0);transform-origin:0 50%;transition:transform .3s var(--ease)}
+  .nav .main li:not(.cta):not(.lang) a:hover::after,.nav .main li:not(.cta) a.on::after{transform:scaleX(1)}
+  .nav li a,.nav .back,.nav li.cta a,.nav a.lang{transition:color .2s,background-color .2s}
+
+  /* Knoepfe: Farbwechsel weich, ein kurzer Druck beim Klick */
+  .btn{transition:background-color .2s,color .2s,border-color .2s,transform .15s var(--ease)}
+  .btn:active,.nav li.cta a:active{transform:translateY(1px)}
+
+  /* Links im Text: rote Linie wird beim Hover zur Flaeche von unten */
+  a.more{box-shadow:none;background:linear-gradient(var(--red-soft),var(--red-soft)) 0 100%/100% 0 no-repeat,linear-gradient(var(--red),var(--red)) 0 100%/100% 1px no-repeat;transition:background-size .3s var(--ease)}
+  a.more:hover{background:linear-gradient(var(--red-soft),var(--red-soft)) 0 100%/100% 100% no-repeat,linear-gradient(var(--red),var(--red)) 0 100%/100% 1px no-repeat}
+
+  /* Verfuegbarkeit: der Punkt atmet */
+  .avail i{position:relative;box-shadow:none}
+  .avail i::after{content:"";position:absolute;inset:0;border-radius:50%;background:#4ADE80;animation:avail-pulse 2.4s ease-out infinite}
+  @keyframes avail-pulse{0%{transform:scale(1);opacity:.55}70%,100%{transform:scale(2.8);opacity:0}}
+
+  /* Karten: eine rote Linie laeuft beim Hover oben ueber die Kante */
+  .service,.sig,.principle{position:relative}
+  .service::before,.sig::before,.principle::before{content:"";position:absolute;left:0;right:0;height:2px;background:var(--red);transform:scaleX(0);transform-origin:0 50%;transition:transform .45s var(--ease);pointer-events:none}
+  .service::before{top:0}
+  .sig::before{top:-3px;height:3px}
+  .principle::before{top:-2px}
+  .service:hover::before,.sig:hover::before,.principle:hover::before{transform:scaleX(1)}
+  .service h3,.sig h3,.principle h3{transition:color .25s}
+  .service:hover h3,.sig:hover h3,.principle:hover h3{color:var(--red)}
+  .service li{transition:background-color .2s,color .2s}
+  .service li:hover{background:var(--ink);color:var(--bg)}
+
+  /* Referenzen: die Ergebnisspalte bekommt beim Hover mehr Gewicht */
+  .case .story .result{transition:border-left-width .25s var(--ease),padding-left .25s var(--ease)}
+  .case:hover .story .result{border-left-width:5px;padding-left:1.2rem}
+  .mandate{transition:background-color .2s}
+  .mandate:hover{background:var(--bg-2)}
+
+  /* Technische Umsetzung klappt weich auf (wo der Browser ::details-content kennt) */
+  .case .tech::details-content{height:0;overflow:clip;transition:height .35s var(--ease),content-visibility .35s allow-discrete}
+  .case .tech[open]::details-content{height:auto}
+  .case .tech summary::before{display:inline-block;transition:transform .25s var(--ease)}
+  .case .tech[open] summary::before{transform:rotate(180deg)}
+
+  /* Werdegang: Punkte fuellen sich beim Hover */
+  .tl::before{transition:background-color .2s,transform .25s var(--ease)}
+  .tl:hover::before{background:var(--red);border-color:var(--red);transform:scale(1.25)}
+
+  /* --- Ab hier nur mit html.motion --- */
+
+  /* Hero: Zeilen kommen nacheinander, der Kicker bekommt einen roten Strich */
+  .motion .hero .kicker::before{content:"";display:inline-block;vertical-align:middle;width:1.6rem;height:2px;background:var(--red);margin-right:.7rem;transform-origin:0 50%;animation:rule-in .8s var(--ease) .15s both}
+  .motion .hero .wrap>div>*{animation:rise .8s var(--ease) both}
+  .motion .hero .wrap>div>:nth-child(1){animation-delay:.05s}
+  .motion .hero .wrap>div>:nth-child(2){animation-delay:.15s}
+  .motion .hero .wrap>div>:nth-child(3){animation-delay:.28s}
+  .motion .hero .wrap>div>:nth-child(4){animation-delay:.38s}
+  .motion .hero .wrap>div>:nth-child(5){animation-delay:.48s}
+  .motion .hero .wrap>div>:nth-child(6){animation-delay:.56s}
+  @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  @keyframes rule-in{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+  /* Einblenden beim Scrollen; --i staffelt Geschwister */
+  .motion .rv{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:calc(var(--i,0) * 70ms)}
+  .motion .rv.in{opacity:1;transform:none}
+
+  /* Kennzahlen: Ziffern zaehlen hoch (Skript), die Trennlinien wachsen */
+  .band strong{font-variant-numeric:tabular-nums}
+
+  /* Skills: Segmente fuellen sich nacheinander */
+  .motion .sg .lvl i.on{background:var(--bg-2);transition:background-color .35s var(--ease);transition-delay:calc(var(--s,0) * 90ms + var(--r,0) * 40ms)}
+  .motion .sg.in .lvl i.on{background:var(--navy)}
+
+  /* Werdegang: die Linie zeichnet sich von oben */
+  .motion .timeline{border-left-color:transparent;position:relative}
+  .motion .timeline::before{content:"";position:absolute;left:-2px;top:0;bottom:0;width:2px;background:var(--line);transform:scaleY(0);transform-origin:50% 0;transition:transform 1.4s var(--ease)}
+  .motion .timeline.in::before{transform:scaleY(1)}
+
+  /* Nummern der Bausteine ruecken beim Hover nach rechts */
+  .chain li i{display:inline-block;transition:transform .5s var(--ease)}
+  .chain li:hover i{transform:translateX(4px)}
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .nav::after{display:none}
+  }
+  .motion .mandate.rv{transition:opacity .7s var(--ease),transform .7s var(--ease),background-color .2s}
 </style>
 <script type="application/ld+json">
 {
@@ -906,6 +1011,64 @@
   });
   window.addEventListener('hashchange', function () { setOpen(false, false); });
   window.addEventListener('resize', function () { if (window.innerWidth > 900) setOpen(false); });
+})();
+</script>
+
+<script>
+// Bewegung: siehe CLAUDE.md, Abschnitt Erscheinungsbild. Blendet Bloecke beim Scrollen ein,
+// zaehlt die Kennzahlen hoch und macht die Kopfleiste nach dem Hero flacher. Nichts davon
+// laeuft bei reduzierter Bewegung oder fuer Automaten; dann steht alles sofort da.
+(function () {
+  var nav = document.querySelector('.nav');
+  var hero = document.querySelector('.hero');
+  function slim() { if (nav && hero) nav.classList.toggle('slim', hero.getBoundingClientRect().bottom < 0); }
+  window.addEventListener('scroll', slim, { passive: true });
+  slim();
+
+  if (navigator.webdriver || !('IntersectionObserver' in window)) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.documentElement.classList.add('motion');
+
+  var sel = '.head, .service, .case, .mandates > h3, .mandates > p, .mandate, .sig, .principle, .tl, .sg,' +
+            ' .pitch .wrap > *, .chain li, .offer-section .wrap > *, .offer-facts li, .about > *,' +
+            ' .contact .wrap > *, .band .wrap > div';
+  var items = Array.prototype.slice.call(document.querySelectorAll(sel));
+  items.forEach(function (el) {
+    var sib = Array.prototype.filter.call(el.parentNode.children, function (c) { return items.indexOf(c) > -1; });
+    el.style.setProperty('--i', Math.min(sib.indexOf(el), 6));
+    el.classList.add('rv');
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.sg li'), function (li, r) {
+    li.style.setProperty('--r', r % 8);
+    Array.prototype.forEach.call(li.querySelectorAll('.lvl i'), function (i, s) { i.style.setProperty('--s', s); });
+  });
+
+  function count(el) {
+    var parts = el.textContent.split(/(\d+)/);
+    if (parts.length < 2) return;
+    var t0 = null, dur = 1100;
+    function frame(t) {
+      if (t0 === null) t0 = t;
+      var p = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = parts.map(function (s, k) { return k % 2 ? Math.round(+s * e) : s; }).join('');
+      if (p < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  var io = new IntersectionObserver(function (list) {
+    list.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      var el = en.target;
+      el.classList.add('in');
+      if (el.parentNode.parentNode && el.parentNode.parentNode.classList.contains('band')) {
+        var s = el.querySelector('strong'); if (s) count(s);
+      }
+      io.unobserve(el);
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+  items.forEach(function (el) { io.observe(el); });
+  Array.prototype.forEach.call(document.querySelectorAll('.timeline'), function (el) { io.observe(el); });
 })();
 </script>
 
