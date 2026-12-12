@@ -364,6 +364,15 @@
   .case:hover .story .result{padding-left:1.6rem}
   @media (max-width:960px){.case .story{grid-template-columns:1fr}}
 
+  /* Werkzeuge mit Bild (Dezember 2026): die vier Code-App-Karten zeigen oben einen
+     Ausschnitt aus den vorhandenen Screenshots, randlos bis an die Kartenkante. Ein
+     Anrisser, kein Beleg: lesbar ist das Bild erst auf der Produktseite, dorthin fuehrt es. */
+  .sig-shot{display:block;margin:-2rem -2rem 1.5rem;aspect-ratio:16/9;overflow:hidden;border-bottom:1px solid var(--line);background:var(--bg-2)}
+  .sig-shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:0 0;transform-origin:0 0;transition:transform .6s var(--ease)}
+  .sig:hover .sig-shot img{transform:scale(1.04)}
+  @media (max-width:820px){.sig-shot{margin:-2rem -2rem 1.25rem}}
+  @media (max-width:560px){.sig-shot{aspect-ratio:4/3}.sig-shot img{width:190%;max-width:none;height:auto}}
+
   /* Bewegung (Dezember 2026): kleine Animationen im Magazin-Bild. Keine Rundungen, keine
      Schatten, Rot bleibt der einzige Akzent. Alles, was beim Scrollen einblendet, haengt an
      html.motion; die Klasse setzt das Skript am Seitenende nur, wenn der Besucher keine
@@ -836,24 +845,28 @@
     <div class="tools">
       <div class="signature">
         <article class="sig lead">
+          <a class="sig-shot" href="solution-admin-console.html" tabindex="-1" aria-hidden="true"><img src="../assets/screenshots/workbench.webp" alt="Workbench of the Solution Admin Console with working solutions, DevOps links and components (sample data)" width="1600" height="900" loading="lazy" decoding="async"></a>
           <h3>Solution Admin Console and Code App tooling</h3>
           <p>For anyone who administers Dataverse: solution and environment management in one place. Around it, a Security Role Analyzer, a Plugin Trace Explorer, an Automation Map that shows what runs on a table and in which order, a check of what deleting a column would do, and a library of reusable PCF controls, including a polymorphic customer lookup as a flyout.</p>
           <div class="stack">Power Platform Code Apps, React, TypeScript, Vite, Fluent UI v9, PCF, Dataverse Web API</div>
           <p class="more-line"><a class="more" href="blog/admin-console-1-working-solutions/">The story on the blog</a> &nbsp;·&nbsp; <a class="more" href="solution-admin-console.html">All features in detail</a></p>
         </article>
         <article class="sig">
+          <a class="sig-shot" href="translation-studio.html" tabindex="-1" aria-hidden="true"><img src="../assets/screenshots/ts-matrix.webp" alt="Translation matrix of Translation Studio showing missing French labels (sample data)" width="1600" height="900" loading="lazy" decoding="async"></a>
           <h3>Translation Studio</h3>
           <p>For Dataverse environments with more than one language. Shows, per solution and language, which labels on tables, columns, choice values, forms and views are missing or were probably never translated, lets the business department fill them in a matrix or via CSV, and brings them back in through the standard Dataverse import. Fully built, the first client deployment is coming up.</p>
           <div class="stack">Power Platform Code Apps, React, TypeScript, Vite, Fluent UI v9, Dataverse translation export and import</div>
           <p class="more-line"><a class="more" href="blog/translation-studio/">The story on the blog</a> &nbsp;·&nbsp; <a class="more" href="translation-studio.html">All features in detail</a></p>
         </article>
         <article class="sig">
+          <a class="sig-shot" href="schedule-board-manager.html" tabindex="-1" aria-hidden="true"><img src="../assets/screenshots/sbm-darstellung.webp" alt="Schedule Board Manager with the booking tile builder and live preview (sample data)" width="1600" height="900" loading="lazy" decoding="async"></a>
           <h3>Schedule Board Manager</h3>
           <p>For Field Service and Project Operations with more than one team on the schedule board. Copies boards together with their three configurations, edits every setting in a form instead of in JSON, shows booking tile, resource cell and colors in a live preview, compares boards, transfers settings to several boards and brings a board with all its references into another environment. In use in a customer's test environment.</p>
           <div class="stack">Power Platform Code Apps, React, TypeScript, Vite, Fluent UI v9, Dataverse connector, Universal Resource Scheduling</div>
           <p class="more-line"><a class="more" href="blog/schedule-board-1-kopie-und-filter/">The story on the blog</a> &nbsp;·&nbsp; <a class="more" href="schedule-board-manager.html">All features in detail</a></p>
         </article>
         <article class="sig">
+          <a class="sig-shot" href="service-trail.html" tabindex="-1" aria-hidden="true"><img src="../assets/screenshots/st-landkarte.webp" alt="Routing map of Service Trail with channels, workstreams and queues (demo data)" width="1600" height="900" loading="lazy" decoding="async"></a>
           <h3>Service Trail</h3>
           <p>For contact centers with unified routing in Dynamics 365 Customer Service. Follows a real case from the incoming email through routing, queue and agent to resolution, shows the live status per queue, bottlenecks across many cases and emails that never became a case, and recalculates routing rules with real cases before anyone changes them. Read only. In use in a customer's test and development environments.</p>
           <div class="stack">Power Platform Code Apps, React, TypeScript, Vite, Fluent UI v9, Dataverse connector, unified routing, Omnichannel</div>

@@ -99,6 +99,9 @@ erster Zeile offen, Analyze für Sprint 12, Role Analyzer *User rights* für Mar
 eines vorherigen Validate-import-Laufs im Bild.
 
 Karten mit Screenshot müssen `feat wide` sein, in der halben Spalte ist das Bild unlesbar.
+Ausnahme Startseite: die vier Code-App-Karten unter „Werkzeuge" (`.sig`) tragen oben einen
+Ausschnitt (`.sig-shot`, Workbench, Matrix, Board-Darstellung, Landkarte) als Anrisser, der auf die
+Produktseite führt. Lesbar muss er dort nicht sein; mobil zeigt er die linke obere Ecke vergrößert.
 
 ## Produktseite Translation Studio
 `translation-studio.html` beschreibt die zweite Code App nach demselben Muster wie die
