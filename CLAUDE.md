@@ -71,6 +71,9 @@ Komponente baut, baut sie gleich in diesem Bild und hängt nichts Dunkles mehr a
   `og-en.png`, `og-en-health-check.png`, `og-en-blog.png`, `og-en-konsole.png`, `og-en-studio.png`, `og-en-boards.png`, `og-en-trail.png`. Die Texte je Karte stehen in
   `og.mjs`; die Karte liest sie als Query-Parameter. Wer Claim oder Titel einer Seite ändert, zieht
   die Karte nach und rendert neu.
+- Bewegung: Block „Bewegung" am Ende des `<style>` der Startseite plus Skript vor `</body>`, de und en gleich.
+  Einblenden hängt an `html.motion`, das nur ohne reduzierte Bewegung und ohne `navigator.webdriver` gesetzt wird;
+  `npm run shot` sieht deshalb die statische Seite.
 - Skills: Balkengruppen `.sg` (5 Segmente = Niveau, Zahl = Jahre), neben dem Werdegang. Das frühere Netzdiagramm ist bewusst weg, eine Selbsteinschätzung auf 1 bis 5 überzeugt niemanden.
 
 ## Screenshots der Konsole
@@ -348,7 +351,10 @@ Field Service bleiben als Stützsatz im Hero und in den Karten, nicht mehr als H
   Hat ein Mandat eine Karte, wiederholt die Zeile deren Lösung nicht: Stichwort plus Link
   „Fallbeispiel oben“ auf die `id` der Karte, und nur, was die Karte nicht schon sagt.
   Zeitraum steht in der Karte, Branche heisst in Karte und Zeile gleich.
-- „Wie ich arbeite" bündelt Foto, Kurzvorstellung, die vier Grundsätze und die Werkzeuge.
+- Das Porträt steht seit Dezember 2026 rechts im Hero (`.hero-photo`, unter 860px als kleine Zeile über dem Kicker),
+  nicht mehr unter „Wie ich arbeite". Referenzkarten: Ausgangslage und Lösung nebeneinander, das Ergebnis
+  darunter über die volle Breite auf `--bg-2`.
+- „Wie ich arbeite" bündelt Kurzvorstellung, die vier Grundsätze und die Werkzeuge.
   Es gibt keinen eigenen Abschnitt „Über mich" mehr, die Fakten (Standort, Verfügbarkeit,
   Zertifizierungen) stehen unter dem Werdegang.
 
