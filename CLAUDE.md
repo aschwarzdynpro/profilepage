@@ -330,7 +330,7 @@ Field Service bleiben als Stützsatz im Hero und in den Karten, nicht mehr als H
   Rahmenbedingungen (3 Tage pro Woche, remote, DACH) stehen im Kontaktblock (`.contact .fine`)
   und unter dem Werdegang. CTAs: „Projekt besprechen" (Kontakt) und „Dynamics 365 Health Check"
   (Angebotsseite).
-- `#profil` (`.pitch`): „Architektur, die bis in den Code reicht", ein Absatz und die fünf
+- `#profil` (`.pitch`): „Architekt, der selbst mitentwickelt" (bis Dezember 2026 „Architektur, die bis in den Code reicht", als zu werblich verworfen), ein Absatz und die fünf
   Bausteine als nummerierte Liste (`.chain`). Kompakt halten, kein Textblock.
 - Leistungskarten: erster Absatz das Problem des Kunden, zweiter Absatz (`p.detail`) die
   bisherige Technik, dann die Stichworte. Nichts löschen, nur hierarchisieren.
