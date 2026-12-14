@@ -43,9 +43,9 @@ const CARDS = [
   }],
   // Englische Fassung unter /en/
   ['og-en.png', {
-    kicker: 'Freelance · Nuremberg and DACH region',
-    title: 'Dynamics 365 Solution Architect for complex CE and Power Platform landscapes.',
-    sub: 'Architecture, ALM, integration and pro-code. 16 years in the Dynamics stack.',
+    kicker: 'Independent Senior Solution Architect',
+    title: 'Enterprise architecture for Dynamics 365 & Power Platform.',
+    sub: 'Solution architecture, enterprise ALM, Dataverse, Azure integration and pro-code. Working with Microsoft CRM since 2007.',
     tag: 'Profile', who: 'Freelancer, Nuremberg',
   }],
   ['og-en-health-check.png', {

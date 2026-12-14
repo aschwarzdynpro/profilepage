@@ -323,13 +323,24 @@ baut die Seite für Recruiter um, und das ist nicht die Zielgruppe.
 **Positionierung (seit Oktober 2026):** Dynamics 365 Solution Architect für komplexe CE- und
 Power-Platform-Landschaften, Kombination Architektur + Dataverse + ALM + Integration + Pro-Code.
 Kein klassischer Freelance-Developer, kein generischer KI-Berater. Sales, Customer Service und
-Field Service bleiben als Stützsatz im Hero und in den Karten, nicht mehr als Headline.
+Field Service stehen in den Karten, nicht mehr im Hero (seit Dezember 2026).
 
-- Hero: H1 mit der Positionierung, Lead mit der Kombination, Stützsatz (`.hero .sub`) mit der
-  früheren Aussage. Verfügbarkeit nur als „Ab Januar 2027 für neue Mandate verfügbar"; die
-  Rahmenbedingungen (3 Tage pro Woche, remote, DACH) stehen im Kontaktblock (`.contact .fine`)
-  und unter dem Werdegang. CTAs: „Projekt besprechen" (Kontakt) und „Dynamics 365 Health Check"
-  (Angebotsseite).
+- Hero (Enterprise-Positionierung seit Dezember 2026, Zielgruppe CIOs, IT-Leiter, CRM-Programmleiter,
+  Enterprise Architects, Microsoft-Partner): Kicker „Independent Senior Solution Architect" (auch auf
+  der deutschen Seite englisch), H1 „Enterprise-Architektur für Dynamics 365 & Power Platform.",
+  Leitsatz `.claim` („Komplexität beherrschen. Investitionen absichern."), Lead mit Zielarchitektur
+  bis Umsetzung, fünf Kompetenzschwerpunkte als `.focus` (Liste mit rotem Quadrat, keine Badges).
+  Diese Texte hat Andy so vorgegeben, auch wenn der Leitsatz werblicher ist als der Rest der Site.
+  CTAs: „Projekt besprechen" (`#kontakt`) und „Referenzen entdecken" (`#referenzen`); der Health
+  Check steht in Kopfleiste und eigenem Abschnitt, nicht mehr im Hero. Verfügbarkeit als leise
+  Zeile unter den Knöpfen („Ab Januar 2027 · Kapazität für neue Mandate", Punkt ohne Pulsieren);
+  die Rahmenbedingungen (3 Tage pro Woche, remote, DACH) stehen im Kontaktblock (`.contact .fine`)
+  und unter dem Werdegang. Sales, Customer Service und Field Service stehen nicht mehr im Hero,
+  nur noch in Karten, JSON-LD und Referenzen.
+- Kennzahlen (`.band`): Seit 2007 (Microsoft CRM, Werdegang ab 05/2007), 12 Jahre ALM und DevOps
+  Lead, 20+ Mandate und Projekte (zehn Mandate seit 2022 plus über zehn weitere Projekte, siehe
+  Mandatsliste), Seit 2019 Solution Architect. „Seit" steht als `<small>` vor der Jahreszahl;
+  Zellen mit Kindelementen zählt das Bewegungsskript nicht hoch.
 - `#profil` (`.pitch`): „Architekt, der selbst mitentwickelt" (bis Dezember 2026 „Architektur, die bis in den Code reicht", als zu werblich verworfen), ein Absatz und die fünf
   Bausteine als nummerierte Liste (`.chain`). Kompakt halten, kein Textblock.
 - Leistungskarten: erster Absatz das Problem des Kunden, zweiter Absatz (`p.detail`) die

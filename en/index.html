@@ -6,8 +6,8 @@
 <link rel="alternate" hreflang="de" href="https://dynamicspro.de/">
 <link rel="alternate" hreflang="en" href="https://dynamicspro.de/en/">
 <link rel="alternate" hreflang="x-default" href="https://dynamicspro.de/">
-<title>Andy Schwarz · DynamicsPro · Dynamics 365 Solution Architect</title>
-<meta name="description" content="Andy Schwarz, Dynamics 365 Solution Architect for complex CE and Power Platform landscapes. Architecture, ALM, integration and pro-code for Sales, Customer Service and Field Service, plus a fixed-price Health Check. Nuremberg, remote and across the DACH region.">
+<title>Andy Schwarz · Senior Solution Architect for Dynamics 365 &amp; Power Platform</title>
+<meta name="description" content="Andy Schwarz, independent Senior Solution Architect: enterprise architecture for Dynamics 365 and Power Platform, from target architecture to delivery. Solution architecture, ALM, Dataverse, Azure integration and pro-code. Nuremberg, DACH region.">
 <link rel="canonical" href="https://dynamicspro.de/en/">
 <meta name="theme-color" content="#fbfaf7">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -17,12 +17,12 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="DynamicsPro">
 <meta property="og:url" content="https://dynamicspro.de/en/">
-<meta property="og:title" content="Andy Schwarz · Dynamics 365 Solution Architect">
-<meta property="og:description" content="Dynamics 365 Solution Architect for complex CE and Power Platform landscapes. Architecture, ALM, integration and pro-code from one person, plus a fixed-price Health Check. More than 16 years in the Dynamics 365 stack, based in Nuremberg, working across the DACH region.">
+<meta property="og:title" content="Andy Schwarz · Enterprise architecture for Dynamics 365 &amp; Power Platform">
+<meta property="og:description" content="Independent Senior Solution Architect for business-critical Dynamics 365 landscapes. Target architecture, enterprise ALM, Dataverse, Azure integration and pro-code, plus a fixed-price Health Check. Working with Microsoft CRM since 2007, based in Nuremberg, active across the DACH region.">
 <meta property="og:image" content="https://dynamicspro.de/assets/og-en.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Andy Schwarz, Dynamics 365 Solution Architect for complex CE and Power Platform landscapes. DynamicsPro, Nuremberg.">
+<meta property="og:image:alt" content="Andy Schwarz, Independent Senior Solution Architect. Enterprise architecture for Dynamics 365 and Power Platform. DynamicsPro, Nuremberg.">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -450,6 +450,21 @@
   .tl::before{transition:background-color .2s,transform .25s var(--ease)}
   .tl:hover::before{background:var(--red);border-color:var(--red);transform:scale(1.25)}
 
+  /* Enterprise-Positionierung (Dezember 2026): Hero mit Leitsatz (.claim), Kompetenzschwerpunkten
+     (.focus) als ruhige Zeile ohne Badges und der Verfuegbarkeit als leiser Zeile unter den Knoepfen.
+     Kennzahlen mit Jahreszahl tragen "Seit" klein vor der Zahl. */
+  .hero .claim{margin-top:1.1rem;font-family:var(--display);font-weight:700;font-size:clamp(1.2rem,1.9vw,1.5rem);line-height:1.3;letter-spacing:-0.015em;color:var(--ink)}
+  .hero .lead{margin-top:1.1rem;max-width:54ch}
+  .focus{list-style:none;display:flex;flex-wrap:wrap;gap:.45rem 1.5rem;margin-top:1.5rem;padding:.8rem 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);max-width:760px;font-family:var(--display);font-weight:700;font-size:.92rem;letter-spacing:-0.005em;color:var(--ink)}
+  .focus li{display:inline-flex;align-items:center;gap:.55rem;white-space:nowrap}
+  .focus li::before{content:"";width:6px;height:6px;background:var(--red);flex:none}
+  .hero .actions{margin-top:1.75rem}
+  .hero .avail{display:flex;margin-top:1.1rem;padding:0;border:0;border-radius:0;font-size:.88rem;color:var(--ink-3)}
+  .hero .avail i{width:7px;height:7px}
+  .hero .avail i::after{display:none}
+  .band strong small{font-size:.42em;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin-right:.35em;vertical-align:.45em}
+  @media (max-width:560px){.hero .claim{font-size:1.15rem}.focus{gap:.4rem 1.1rem;font-size:.88rem}.band div{padding-right:.75rem}}
+
   /* --- Ab hier nur mit html.motion --- */
 
   /* Hero: Zeilen kommen nacheinander, der Kicker bekommt einen roten Strich */
@@ -461,6 +476,7 @@
   .motion .hero .wrap>div>:nth-child(4){animation-delay:.38s}
   .motion .hero .wrap>div>:nth-child(5){animation-delay:.48s}
   .motion .hero .wrap>div>:nth-child(6){animation-delay:.56s}
+  .motion .hero .wrap>div>:nth-child(7){animation-delay:.62s}
   @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
   @keyframes rule-in{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 
@@ -495,7 +511,7 @@
   "@context": "https://schema.org",
   "@type": "Person",
   "name": "Andy Schwarz",
-  "jobTitle": "Dynamics 365 Solution Architect",
+  "jobTitle": "Senior Solution Architect, Dynamics 365 and Power Platform",
   "url": "https://dynamicspro.de/en/",
   "image": "https://dynamicspro.de/assets/andy-schwarz.jpg",
   "email": "mailto:aschwarz@dynamicspro.de",
@@ -522,7 +538,7 @@
     "Azure DevOps",
     "Power Platform Governance"
   ],
-  "description": "Andy Schwarz, Dynamics 365 Solution Architect for complex CE and Power Platform landscapes. Architecture, ALM, integration and pro-code for Sales, Customer Service and Field Service. 16+ years of Dynamics 365 CE. Nuremberg, remote and on site across the DACH region.",
+  "description": "Andy Schwarz, independent Senior Solution Architect for Dynamics 365 and Power Platform. Target architecture, enterprise ALM, Dataverse, Azure integration and pro-code for Sales, Customer Service and Field Service. Working with Microsoft CRM since 2007, Solution Architect since 2019. Nuremberg, remote and on site across the DACH region.",
   "worksFor": { "@id": "https://dynamicspro.de/#business" }
 }
 </script>
@@ -587,29 +603,32 @@
 <section class="hero">
   <div class="wrap">
     <div>
-      <div class="kicker">Andy Schwarz · DynamicsPro, Nuremberg</div>
-      <h1>Dynamics 365 Solution Architect for complex CE and Power Platform landscapes.</h1>
-      <p class="lead">Architecture, ALM, integration and pro-code from one person. For organizations where Dynamics 365 has outgrown individual apps.</p>
-      <p class="sub">I design the architecture, set up the ALM and write the code where it is needed. Dynamics 365 Sales, Customer Service and Field Service, Solution Architect since 2019, in the Dynamics stack for 16 years.</p>
-      <div class="avail"><i></i>Available for new engagements from January 2027</div>
+      <div class="kicker">Independent Senior Solution Architect</div>
+      <h1>Enterprise architecture for Dynamics 365 &amp; Power Platform.</h1>
+      <p class="claim">Keep complexity in check. Protect your investment.</p>
+      <p class="lead">I help organizations build, evolve and run business-critical Dynamics 365 landscapes for the long haul. From the target architecture through to hands-on delivery.</p>
+      <ul class="focus" aria-label="Core expertise">
+        <li>Solution Architecture</li><li>Enterprise ALM</li><li>Dataverse</li><li>Azure Integration</li><li>Pro-Code</li>
+      </ul>
       <div class="actions">
         <a class="btn primary" href="#kontakt">Discuss a project</a>
-        <a class="btn outline" href="health-check/">Dynamics 365 Health Check</a>
+        <a class="btn outline" href="#referenzen">Explore case studies</a>
       </div>
+      <p class="avail"><i aria-hidden="true"></i>From January 2027 · Open to new engagements</p>
     </div>
     <figure class="hero-photo">
       <img src="../assets/andy-schwarz.jpg" alt="Andy Schwarz" width="800" height="800" fetchpriority="high">
-      <figcaption><b>Andy Schwarz</b>Solution Architect, freelance since 2022. Stein near Nuremberg.</figcaption>
+      <figcaption><b>Andy Schwarz</b>Senior Solution Architect, freelance since 2022. Stein near Nuremberg.</figcaption>
     </figure>
   </div>
 </section>
 
 <div class="band">
   <div class="wrap">
-    <div><strong>16+</strong><span>years of Dynamics 365 CE, freelance since 2022</span></div>
-    <div><strong>12</strong><span>years as ALM / DevOps lead on Azure DevOps</span></div>
-    <div><strong>10+ / 6+</strong><span>Dynamics 365 Sales and Field Service projects delivered, respectively</span></div>
-    <div><strong>10</strong><span>engagements since 2022, plus more than ten other projects</span></div>
+    <div><strong><small>Since</small>2007</strong><span>Microsoft CRM and Dynamics 365</span></div>
+    <div><strong>12</strong><span>years as ALM and DevOps lead on Azure DevOps</span></div>
+    <div><strong>20+</strong><span>engagements and projects, ten of them since 2022</span></div>
+    <div><strong><small>Since</small>2019</strong><span>Solution Architect, freelance since 2022</span></div>
   </div>
 </div>
 
@@ -1095,6 +1114,7 @@
   });
 
   function count(el) {
+    if (el.children.length) return; // "Seit 2007": Jahreszahlen zaehlen nicht hoch
     var parts = el.textContent.split(/(\d+)/);
     if (parts.length < 2) return;
     var t0 = null, dur = 1100;
