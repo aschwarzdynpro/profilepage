@@ -11,8 +11,9 @@ zweispaltig: links Kicker, Headline, Frage, Absatz und Knopf, rechts sechs Eckda
 (`.offer-facts`). Bis Oktober 2026 war das Angebot die erste Karte unter „Was ich übernehme"
 (`.service.offer`); als Abschnitt nach den Referenzen steht es dort, wo jemand die Arbeitsweise
 gesehen hat und den nächsten Schritt sucht. Der frühere weiße Teaser-Streifen zwischen Hero und
-Kennzahlen bleibt verworfen. Im Hero verweist der zweite Knopf „Dynamics 365 Health Check"
-direkt auf die Angebotsseite.
+Kennzahlen bleibt verworfen. Bis Dezember 2026 verwies der zweite Hero-Knopf auf die
+Angebotsseite; seit der Enterprise-Positionierung führt er zu den Referenzen, der Health Check
+bleibt in der Kopfleiste und in diesem Abschnitt.
 
 Kicker: Einstiegsangebot zum Festpreis
 
