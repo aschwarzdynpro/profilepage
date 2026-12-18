@@ -138,3 +138,14 @@ Der Layer Updater darf nicht mit einem kontrollierten Solution-Upgrade verwechse
 - [Microsoft Learn: SolutionPackager](https://learn.microsoft.com/power-platform/alm/solution-packager-tool)
 
 *Vor Veröffentlichung prüfen: genaue XML-Struktur der eingesetzten Lösungspakete, Versions- und Publisher-Regeln, Managed-Importmodus, Pipeline-Logs und Messwerte für Teil- versus Vollimport.*
+
+
+## Ergänzung: Release-Planung ist nicht Aufgabe des Layer Updaters
+
+Der Layer Updater adressiert den schnellen, gezielten Transport nach TEST. Er entscheidet nicht, welche Tickets fachlich in einen produktiven Core-Release aufgenommen werden. Gerade wenn mehrere Working Solutions dieselbe Dataverse-Komponente – etwa das Account-Formular – enthalten, kann ein einzelner Export bereits Änderungen eines anderen, noch nicht freigegebenen Tickets umfassen. Solutions isolieren Komponentenlisten, nicht einzelne Bearbeitungsschritte innerhalb eines Formulars.
+
+Daraus ergibt sich ein getrenntes Release-Konzept in drei Ausbaustufen: **(1)** Release Planning & Validation in der Solution Administration Console: Working Solutions und Azure-DevOps-Tickets auswählen, Freigaben und Komponentenüberschneidungen prüfen, Plan speichern – ohne Merge oder Deployment. **(2)** Release Builder in der vorhandenen DEV: aus einem erneut validierten Plan eine Release-Solution beziehungsweise einen Core-Build erzeugen, sofern keine nicht freigegebenen Inhalte oder gemeinsamen Komponenten die sichere Trennung verhindern. **(3)** optional eine eigene Build-Umgebung mit kontrollierter Unmanaged-Baseline statt einer Kopie der laufenden DEV.
+
+**Bewusste Grenze:** Es findet kein inhaltlicher Delta-Vergleich von Formularen statt. Wenn ein nicht freigegebenes Ticket dasselbe Formular verändert, wird dessen Aufnahme blockiert beziehungsweise das Release zurückgestellt. Auch ein Merge erst nach fachlicher Abnahme reicht bei gemeinsam bearbeiteten Komponenten nicht als alleinige Schutzmaßnahme. Die konkrete technische Freigabe muss den tatsächlichen Core-Inhalt berücksichtigen.
+
+Das weiterführende Konzept ist im separaten Artikel „Release Planning für Dataverse: vom Working-Solution-Backlog zum kontrollierten Core-Release“ als **Architekturhypothese**, nicht als bereits implementiertes Produktfeature, beschrieben.
