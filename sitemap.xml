@@ -22,7 +22,7 @@
   </url>
   <url>
     <loc>https://dynamicspro.de/blog/</loc>
-    <lastmod>2026-10-05</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
@@ -112,7 +112,7 @@
   </url>
   <url>
     <loc>https://dynamicspro.de/en/blog/</loc>
-    <lastmod>2026-10-05</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
@@ -179,5 +179,15 @@
     <loc>https://dynamicspro.de/en/datenschutz.html</loc>
     <lastmod>2026-10-04</lastmod>
     <changefreq>yearly</changefreq>
+  </url>
+  <url>
+    <loc>https://dynamicspro.de/blog/automatisierungsarchitektur/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://dynamicspro.de/en/blog/automatisierungsarchitektur/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
   </url>
 </urlset>
