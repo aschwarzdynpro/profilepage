@@ -4,8 +4,15 @@
   <title>DynamicsPro Blog</title>
   <link>https://dynamicspro.de/en/blog/</link>
   <atom:link href="https://dynamicspro.de/en/blog/feed.xml" rel="self" type="application/rss+xml"/>
-  <description>Workshop notes by Andy Schwarz on Dynamics 365 and the Power Platform.</description>
+  <description>Workshop notes on Dynamics 365 and the Power Platform, alongside architecture analysis on AI, automation and enterprise applications.</description>
   <language>en-US</language>
+  <item>
+    <title>Between cloud flow and AI agent: choosing the right automation architecture</title>
+    <link>https://dynamicspro.de/en/blog/automatisierungsarchitektur/</link>
+    <guid isPermaLink="true">https://dynamicspro.de/en/blog/automatisierungsarchitektur/</guid>
+    <pubDate>Fri, 18 Dec 2026 08:00:00 +0100</pubDate>
+    <description>When is a business rule sufficient, and when is AI worth it? Eight technologies compared, with a customer service example, cost estimates and a decision matrix for enterprise architects.</description>
+  </item>
   <item>
     <title>One case, a dozen tables and a job at one in the morning</title>
     <link>https://dynamicspro.de/en/blog/service-trail/</link>

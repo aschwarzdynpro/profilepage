@@ -4,8 +4,15 @@
   <title>DynamicsPro Blog</title>
   <link>https://dynamicspro.de/blog/</link>
   <atom:link href="https://dynamicspro.de/blog/feed.xml" rel="self" type="application/rss+xml"/>
-  <description>Werkstattnotizen von Andy Schwarz zu Dynamics 365 und der Power Platform.</description>
+  <description>Werkstattnotizen zu Dynamics 365 und der Power Platform, ergänzt um Architekturentscheidungen zu KI, Automatisierung und Enterprise-Anwendungen.</description>
   <language>de-DE</language>
+  <item>
+    <title>Zwischen Cloud Flow und KI-Agent: die richtige Automatisierungsarchitektur</title>
+    <link>https://dynamicspro.de/blog/automatisierungsarchitektur/</link>
+    <guid isPermaLink="true">https://dynamicspro.de/blog/automatisierungsarchitektur/</guid>
+    <pubDate>Fri, 18 Dec 2026 08:00:00 +0100</pubDate>
+    <description>Wann genügt eine Geschäftsregel, wann lohnt sich KI? Acht Technologien im Vergleich, mit einem Kundenservice-Beispiel, einer Kostenrechnung und einer Entscheidungsmatrix für Enterprise-Architekten.</description>
+  </item>
   <item>
     <title>Ein Case, ein Dutzend Tabellen und ein Job um ein Uhr nachts</title>
     <link>https://dynamicspro.de/blog/service-trail/</link>
