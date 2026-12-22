@@ -28,7 +28,7 @@ Deutsch ist die Hauptsprache, Englisch liegt unter `en/` mit **identischen Pfade
 ändert beide Fassungen. Englische Seiten verweisen mit `../` bzw. `../../` auf `assets/`.
 
 - **SEO:** jede Seite hat `hreflang` de, en und `x-default` (= deutsch), eigenes `canonical`,
-  `og:locale` `de_DE` bzw. `en_US`. `sitemap.xml` führt beide Fassungen (38 URLs).
+  `og:locale` `de_DE` bzw. `en_US`. `sitemap.xml` führt beide Fassungen (40 URLs).
 - **Vorbelegung ohne Speichern:** Nur die deutschen Seiten tragen im `<head>` ein kleines Skript
   („Sprache vorbelegen"). Kommt ein Besucher **von außen** (Referrer leer oder fremd) und ist seine
   erste Browsersprache nicht Deutsch, ersetzt es die URL durch die englische Fassung derselben
@@ -204,10 +204,14 @@ Translation-Studio-Beitrag trägt an derselben Stelle `assets/blog/translation-g
 
 Serie zur Konsole in fünf Teilen, je eine Bauphase, **datiert auf das Ende der Phase im
 Git-Log** (25.06. Workbench und Merge, 20.07. Validate, 10.08. Betrieb, 21.09. Transfer Hub
-und Produkt, 22.12. Release Planning), dazu die Beiträge zum Translation Studio vom 03.10. und 05.10. und die zwei Teile
+und Produkt, 10.12. Release Planning), dazu die Beiträge zum Translation Studio vom 03.10. und 05.10. und die zwei Teile
 zum Schedule Board Manager (01.10. Kopie, Editor, Filterlayout, Freigaben; 02.10. Darstellung,
 Baukasten, Export/Import), dazu der Beitrag zum Service Trail vom 30.11. (gebaut am 29. und 30.11.,
-46 Commits). Ein Beitrag weiß nur, was
+46 Commits). Außerhalb der Serien steht der Architekturbeitrag `blog/schnell-nach-test/`
+(22.12.2026, Kicker „Architektur · Layer Updater"): der schnelle Weg nach Test im Sprint. Abgrenzung:
+Release Planning, Träger nach Produktion und die Erklärung zur Importdauer stehen in Teil 5 der Konsole,
+hier nur als Verweis. Er trägt eigenes CSS für zwei Wege (`.lanes`), Tabellen (`.tbl`) und Quelltext (`pre`). Teil 5 ist auf Andys Wunsch auf den 10.12. datiert, gebaut wurde vom 18. bis 22.12.; der Text nennt deshalb
+keine Kalendertage („am zweiten Tag"). Ein Beitrag weiß nur, was
 an seinem Datum bekannt war; spätere Ereignisse stehen als „Nachtrag vom <Datum>" am Ende.
 Die Übersicht und der Feed sortieren neueste zuerst, die Serie liest man von Teil 1 aus. Der Kasten „alle Teile" am Ende jedes Teils listet die Serie;
 ein neuer Teil muss in jeden anderen Teil eingetragen werden. Ton: erste Person, Sie-Ansprache
