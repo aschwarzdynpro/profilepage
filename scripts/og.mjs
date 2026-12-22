@@ -44,8 +44,8 @@ const CARDS = [
   // Englische Fassung unter /en/
   ['og-en.png', {
     kicker: 'Independent Senior Solution Architect',
-    title: 'Enterprise architecture for Dynamics 365 & Power Platform.',
-    sub: 'Solution architecture, enterprise ALM, Dataverse, Azure integration and pro-code. Working with Microsoft CRM since 2007.',
+    title: 'Enterprise architecture for business applications and AI.',
+    sub: 'Focused on Dynamics 365, Power Platform, Dataverse and agent architecture. Working with Microsoft CRM since 2007.',
     tag: 'Profile', who: 'Freelancer, Nuremberg',
   }],
   ['og-en-health-check.png', {

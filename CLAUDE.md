@@ -327,16 +327,15 @@ die fragen „löst er mein Problem, hat er das schon gemacht". Skills und Werde
 deshalb hinten als Nachweis, nicht vorn als Argument. Wer sie an den Anfang schieben will,
 baut die Seite für Recruiter um, und das ist nicht die Zielgruppe.
 
-**Positionierung (seit Oktober 2026):** Dynamics 365 Solution Architect für komplexe CE- und
-Power-Platform-Landschaften, Kombination Architektur + Dataverse + ALM + Integration + Pro-Code.
+**Positionierung (seit Oktober 2026):** Enterprise-Architektur für Business Applications und KI mit Schwerpunkt auf komplexen Dynamics-365-CE- und Power-Platform-Landschaften. Kombination aus Architektur, Dataverse, ALM, Integration, Pro-Code und AI & Agent Architecture.
 Kein klassischer Freelance-Developer, kein generischer KI-Berater. Sales, Customer Service und
 Field Service stehen in den Karten, nicht mehr im Hero (seit Dezember 2026).
 
 - Hero (Enterprise-Positionierung seit Dezember 2026, Zielgruppe CIOs, IT-Leiter, CRM-Programmleiter,
   Enterprise Architects, Microsoft-Partner): Kicker „Independent Senior Solution Architect" (auch auf
-  der deutschen Seite englisch), H1 „Enterprise-Architektur für Dynamics 365 & Power Platform.",
+  der deutschen Seite englisch), H1 „Enterprise-Architektur für Business Applications und KI.",
   Leitsatz `.claim` („Komplexität beherrschen. Investitionen absichern."), Lead mit Zielarchitektur
-  bis Umsetzung, fünf Kompetenzschwerpunkte als `.focus` (Liste mit rotem Quadrat, keine Badges).
+  bis Umsetzung, fünf Kompetenzschwerpunkte inklusive KI und Agenten als `.focus` (Liste mit rotem Quadrat, keine Badges).
   Diese Texte hat Andy so vorgegeben, auch wenn der Leitsatz werblicher ist als der Rest der Site.
   CTAs: „Projekt besprechen" (`#kontakt`) und „Referenzen entdecken" (`#referenzen`); der Health
   Check steht in Kopfleiste und eigenem Abschnitt, nicht mehr im Hero. Verfügbarkeit als leise
@@ -351,7 +350,7 @@ Field Service stehen in den Karten, nicht mehr im Hero (seit Dezember 2026).
 - `#profil` (`.pitch`): „Architekt, der selbst mitentwickelt" (bis Dezember 2026 „Architektur, die bis in den Code reicht", als zu werblich verworfen), ein Absatz und die fünf
   Bausteine als nummerierte Liste (`.chain`). Kompakt halten, kein Textblock.
 - Leistungskarten: erster Absatz das Problem des Kunden, zweiter Absatz (`p.detail`) die
-  bisherige Technik, dann die Stichworte. Nichts löschen, nur hierarchisieren.
+  bisherige Technik, dann die Stichworte. Die zusätzliche Karte AI & Agent Architecture beschreibt die Entscheidung zwischen Standardsoftware, Automatisierung, Agenten und Individualentwicklung. Nichts löschen, nur hierarchisieren.
 - Referenzen: Ausgangslage, Lösung, Ergebnis bleiben die erste Ebene und sind für Entscheider
   geschrieben. Die technischen Details stehen je Karte in `<details class="tech">`
   („Technische Umsetzung"), standardmäßig zu. Keine erfundenen Zahlen.
@@ -361,8 +360,8 @@ Field Service stehen in den Karten, nicht mehr im Hero (seit Dezember 2026).
   Dimensionen, drei Ergebnisdokumente, Maßnahmenkatalog in drei Stufen); wer dort etwas ändert,
   zieht sie nach. Die Karte „Systemanalyse und Reviews" bleibt der Einstieg für den individuell
   geschnittenen Auftrag und verweist auf den Health Check.
-- `#ki` (`.pitch`): „AI-ready Dynamics Architecture" als Erweiterung der Architekturkompetenz,
-  vier Voraussetzungen als Liste. KI ist Differenzierung, nicht Hauptidentität.
+- `#ki` (`.pitch`): „Welche Aufgaben sollte KI übernehmen?" als Erweiterung der Architekturkompetenz,
+  fünf Prüfdimensionen als Liste. AI Readiness Check nur separat vereinbart; kein neuer Festpreis und keine Änderung am bestehenden Health Check.
 - `#werkzeuge` (`.tools-section`): eigener Abschnitt mit H2 und Claim „Erfahrung und die
   Werkzeuge, die daraus entstanden sind." Die vierte Karte heißt „AI-gestützte
   Engineering-Workflows" und nennt den Nutzen zuerst, die Technik (Claude Code, Coding Agents)

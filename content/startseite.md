@@ -35,6 +35,8 @@ Eckdaten: 5 Tage, Fester Umfang, Feste Ergebnisse, Unabhängig, Toolgestützt, M
 jeweils mit einem Satz, der aus `content/health-check.md` belegt ist. Kein Preis an dieser
 Stelle, der steht auf der Angebotsseite.
 
+Optionaler Zusatz, ohne Änderung von Umfang oder Festpreis: Bei Bedarf lässt sich der Health Check mit einem separat vereinbarten AI Readiness Check verbinden (Link auf `#ki`). Ergebnis: priorisierte Anwendungsfälle mit Nutzen, Voraussetzungen, Risiken und nächsten Schritten.
+
 Button: Health Check ansehen, Ziel `/health-check`
 
 Sobald ein zweites Angebot live ist, teilen sich die Angebote den Abschnitt oder er verweist
