@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="alternate" hreflang="de" href="https://dynamicspro.de/blog/release-planning-dataverse/">
-<link rel="alternate" hreflang="en" href="https://dynamicspro.de/en/blog/release-planning-dataverse/">
-<link rel="alternate" hreflang="x-default" href="https://dynamicspro.de/blog/release-planning-dataverse/">
-<title>Ten tickets, eight approved: what becomes a release · DynamicsPro</title>
-<meta name="description" content="Release planning for Dataverse: why a solution is not a branch, how fast test deployments and a controlled release run side by side, and what job the Layer Updater has in it.">
-<link rel="canonical" href="https://dynamicspro.de/en/blog/release-planning-dataverse/">
+<link rel="alternate" hreflang="de" href="https://dynamicspro.de/blog/schnell-nach-test/">
+<link rel="alternate" hreflang="en" href="https://dynamicspro.de/en/blog/schnell-nach-test/">
+<link rel="alternate" hreflang="x-default" href="https://dynamicspro.de/blog/schnell-nach-test/">
+<title>Fast to test, controlled to production · DynamicsPro</title>
+<meta name="description" content="The Layer Updater during the sprint: how single working solutions reach test before the sprint ends without leaving extra solutions there, what that costs at the next full import, and how to measure it.">
+<link rel="canonical" href="https://dynamicspro.de/en/blog/schnell-nach-test/">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#fbfaf7">
 <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
@@ -17,14 +17,14 @@
 <meta property="og:type" content="article">
 <meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="DynamicsPro">
-<meta property="og:url" content="https://dynamicspro.de/en/blog/release-planning-dataverse/">
-<meta property="og:title" content="Ten tickets, eight approved: what becomes a release">
-<meta property="og:description" content="Release planning for Dataverse: why a solution is not a branch, how fast test deployments and a controlled release run side by side, and what job the Layer Updater has in it.">
+<meta property="og:url" content="https://dynamicspro.de/en/blog/schnell-nach-test/">
+<meta property="og:title" content="Fast to test, controlled to production">
+<meta property="og:description" content="The Layer Updater during the sprint: how single working solutions reach test before the sprint ends without leaving extra solutions there, what that costs at the next full import, and how to measure it.">
 <meta property="og:image" content="https://dynamicspro.de/assets/og-en-blog.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta property="article:published_time" content="2026-12-22">
+<meta property="article:published_time" content="2027-01-12">
 <meta property="article:author" content="Andy Schwarz">
 <link rel="preload" href="../../../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../../assets/fonts/plex-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -175,17 +175,17 @@
       DynamicsPro<small>Workshop notes</small>
     </a>
     <a class="back" href="../">All posts</a>
-    <a class="lang" href="/blog/release-planning-dataverse/?lang=de" hreflang="de" lang="de" aria-label="Deutsche Fassung">DE</a>
+    <a class="lang" href="/blog/schnell-nach-test/?lang=de" hreflang="de" lang="de" aria-label="Deutsche Fassung">DE</a>
     <a class="cta" href="#kontakt">Contact</a>
   </div>
 </header>
 
 <section class="head">
   <div class="wrap">
-    <span class="kicker">Architecture · Release Planning</span>
-    <h1>Ten tickets, eight approved: what becomes a release</h1>
-    <p class="deck">Getting to test fast and getting to production under control are two different jobs. If you use the same tool for both, you lose one of them. How I cut releases in Dataverse, and where the method ends.</p>
-    <div class="byline"><span>By <b>Andy Schwarz</b></span><span>December 22, 2026</span><span>7 min read</span></div>
+    <span class="kicker">Architecture · Layer Updater</span>
+    <h1>Fast to test, controlled to production</h1>
+    <p class="deck">The business wants to see the change today, the release is two weeks away. About a second way to test that leaves no traces there, and about the bill it sends later.</p>
+    <div class="byline"><span>By <b>Andy Schwarz</b></span><span>January 12, 2027</span><span>5 min read</span></div>
   </div>
 </section>
 
@@ -193,28 +193,18 @@
   <div class="wrap">
     <article class="post">
 
-<p>One sprint, ten tickets, and at the end eight have been approved by the business. All ten are in the development environment. The business asks whether the eight can go live on Thursday, and the honest answer is that it depends on what the other two have touched. Usually you find that out in a meeting, with an Excel list and the developers who still remember who was working on the account form.</p>
+<p>A new required column, a rebuilt form, finished on the second day of the sprint. The business would like to look at it while the requirement is still fresh. They get to see it on the tenth day, because only the full main solution goes to test, and that is built at the end of the sprint. The feedback arrives when everyone is already working on the next sprint.</p>
 
-<h2>A solution is not a branch</h2>
-<p>In the development environment I work with one working solution per work item. That keeps the changes manageable and looks like a feature branch. It isn’t one. A solution contains a list of components, not the changes made to them. If ticket A extends the account form and ticket B is building a section in the same form that is not finished yet, the export of A also contains B’s half-built section. The approval is for the ticket, but what gets exported is the form.</p>
-<div class="tbl"><table>
-<thead><tr><th scope="col">Ticket</th><th scope="col">Component</th><th scope="col">Approved</th><th scope="col">In the release</th></tr></thead>
-<tbody>
-<tr><td>A</td><td>Account form</td><td>yes</td><td>blocked, B has changed the same form</td></tr>
-<tr><td>B</td><td>Account form</td><td>no</td><td>no</td></tr>
-<tr><td>C</td><td>Plugin for quotes</td><td>yes</td><td>yes</td></tr>
-</tbody></table></div>
-<p>For the form there is no automatic solution I would want to answer for. You could compare the form XML and take out the other ticket’s section. The result would be a form that nobody has ever tested in that state. So my rule is a coarse one: if a component is also part of open work outside the release, it blocks. Then you take B in, finish B or postpone A. A person decides that; the tool only shows that there is something to decide.</p>
-
-<blockquote class="pull">The approval is for the ticket, but what gets exported is the form.</blockquote>
-<h2>Two ways into the same solution</h2>
-<p>Everything that ships ends up in a main solution, here it is called Core. If every small change waits for the next full build of Core, feedback from test arrives days too late. If you import every working solution into test under its own name instead, you have ten additional solutions with their own layers there after one sprint. That is why there are two ways, and each has exactly one job.</p>
+<h2>The obvious way leaves traces</h2>
+<p>In the development environment I work with one working solution per work item. You could simply import each of them into test. That is fast, and you pay for it later: after a sprint with ten work items there are ten additional solutions there, with their own layers on top of the main solution, which is called Core here. Test then looks different from production, and an error that is only caused by the order of the layers shows up in the wrong place.</p>
+<p>That is why I have two ways to test. Both end in the same solution.</p>
 <div class="lanes">
-  <div><div class="when">During the sprint</div><h3>Fast to test</h3><ol><li><span>Export one working solution</span></li><li><span>The Layer Updater gives the package the identity of Core</span></li><li><span>Import into test as an update</span></li><li><span>The business checks it, and the other nine wait for nobody</span></li></ol></div>
-  <div><div class="when">At the end of the sprint</div><h3>Controlled to production</h3><ol><li><span>Plan the release: which working solutions belong in it</span></li><li><span>Check, merge into Core, build once</span></li><li><span>Import in full into test and run the regression tests</span></li><li><span>The same package to production, without exporting again</span></li></ol></div>
+  <div><div class="when">During the sprint</div><h3>Fast to test</h3><ol><li><span>Export one working solution</span></li><li><span>The Layer Updater gives the package the identity of Core</span></li><li><span>Import into test as an update</span></li><li><span>The business checks it, and the other nine work items wait for nobody</span></li></ol></div>
+  <div><div class="when">At the end of the sprint</div><h3>Controlled to production</h3><ol><li><span>Merge the approved working solutions into Core</span></li><li><span>Build Core in full, once</span></li><li><span>Import into test and run the regression tests</span></li><li><span>The same package to production, without exporting again</span></li></ol></div>
 </div>
-<p>The last step of the second way is often skipped. If you export again after approval, you ship today’s state of the development environment and not the one that was tested. For this to work, environment variables and connection references have to be set per target instead of being part of the package.</p>
+<p>The last step of the second way is often skipped. If you export again after approval, you ship today’s state of the development environment and not the one that was tested.</p>
 
+<blockquote class="pull">A solution is a list of components, not a branch.</blockquote>
 <h2>What the Layer Updater touches</h2>
 <p>The Layer Updater is small on purpose. It unpacks the export, changes the name and the version in <code>solution.xml</code> and packs it again.</p>
 <pre><code>&lt;!-- exported --&gt;
@@ -228,51 +218,36 @@
   &lt;UniqueName&gt;Core&lt;/UniqueName&gt;
   &lt;Version&gt;2.8.15.0&lt;/Version&gt;
 &lt;/SolutionManifest&gt;</code></pre>
-<p>This is shortened, the real file is longer. Three things are needed to keep it from causing an accident. The XML is read and written as XML, not edited with find and replace. The publisher has to be the same as Core’s already in the development environment, otherwise Dataverse rejects the import. And the import is an update, never an upgrade: to an upgrade, the partial package would be the complete target state, and everything that is not in it would be deleted.</p>
-<p>For the same reason you cannot remove anything this way. And it remains a pattern of my own. Microsoft does not support rewriting a package like this, and whether it holds for your own component types is something to test in an environment you can throw away.</p>
+<p>This is shortened, the real file is longer. You edit it as XML and not with find and replace, because the old name can also appear in places that have to stay. The publisher cannot be fixed afterwards this way: if it differs from Core’s in the development environment, Dataverse rejects the import. And Microsoft does not support rewriting a package like this. Whether it holds for your own component types is something to test in an environment you can throw away.</p>
+<p>The import is always an update. Why an upgrade with a partial package is dangerous, and what happens if you go all the way to production like this, is in <a href="../admin-console-5-release-planning/">part 5 of the console series</a>. That post is about the urgent fix that cannot wait until the end of the sprint. Here the fast way ends in test.</p>
+
+<h2>What it cannot separate</h2>
+<p>A solution is a list of components, not a branch. If one work item extends the account form and another is building a section in the same form that is not finished yet, the export of the first also contains the half-built section of the second. The business sees both in test and reports an error that isn’t one.</p>
+<p>You could compare the form XML and take out the other section. The result would be a form that nobody has ever seen in that state. I leave it alone. In test, one sentence to the business about what is not finished is enough. For a release it is not enough, and there is a separate check for that which finds shared components.</p>
 
 <h2>Measure the price, don’t guess it</h2>
-<p>You pay for the fast imports with the next full one. After a partial package it takes considerably longer than usual; my explanation for that is in <a href="../admin-console-5-release-planning/">part 5 of the console series</a>. How much longer depends on the solution, and I would not rely on another project’s number. You can measure it in a morning, in an environment with the same state:</p>
+<p>After a partial package, the next full import of Core takes considerably longer than usual; my explanation for that is in part 5 as well. With this approach it happens at the end of the sprint, in test first. How much it amounts to depends on the solution, and I would not rely on another project’s number. You can measure it in an environment with the same state:</p>
 <ul>
 <li>Import Core in full twice in a row and write down the second run time.</li>
 <li>Import Core in full, then a partial package with a few components, then Core in full again. Once more, the last run counts.</li>
-<li>Repeat both, because the load on the platform varies, and use the same type of import as in production.</li>
+<li>Repeat both, because the load on the platform varies, and use the same type of import as in real operation.</li>
 </ul>
-<p>You can plan with the difference. If it is a matter of minutes, nobody will mind. If it breaks the maintenance window, schedule a week without partial packages before production, or let the fast way end in test as a rule.</p>
+<p>Production is not affected as long as only full packages arrive there. That is the real reason to let the fast way end in test: you get the long import on an evening when nobody is waiting for the system.</p>
 <div class="tbl"><table>
 <thead><tr><th scope="col">Situation</th><th scope="col">Way</th></tr></thead>
 <tbody>
 <tr><td>The business should see a single change today</td><td>Layer Updater, to test only</td></tr>
 <tr><td>Regular release at the end of the sprint</td><td>Core in full, to test and then to production</td></tr>
-<tr><td>Urgent fix while Core holds unfinished work</td><td>Carrier solution through the Layer Updater, then back into Core</td></tr>
 <tr><td>Components should disappear</td><td>Core in full, as an upgrade</td></tr>
+<tr><td>Urgent fix for production</td><td>Exception, <a href="../admin-console-5-release-planning/">see part 5</a></td></tr>
 </tbody></table></div>
-
-<h2>Planning comes before the package</h2>
-<p>None of these tools answers the question from the beginning. A Layer Updater transports what you give it. A pipeline imports what was built. What belongs inside is a decision of its own, and it needs a place of its own. If you mix the two, whoever starts the pipeline ends up deciding the scope.</p>
-<div class="tbl"><table>
-<thead><tr><th scope="col">Who</th><th scope="col">Decides or does</th><th scope="col">Stays away from</th></tr></thead>
-<tbody>
-<tr><td>Release Planning</td><td>Scope, order, overlaps, dependencies</td><td>approval by the business</td></tr>
-<tr><td>Business</td><td>Approval per ticket</td><td>how the package is cut</td></tr>
-<tr><td>Layer Updater</td><td>Identity of the package</td><td>its content</td></tr>
-<tr><td>Pipeline</td><td>Export, version, import</td><td>the choice of tickets</td></tr>
-</tbody></table></div>
-<p>In my <a href="../../solution-admin-console.html#release-planning">Solution Administration Console</a> the first row has been in place since this week. You select working solutions for a release, and the check names shared work, missing dependencies and components without a clear target. It deliberately does not check whether a ticket has been approved. It does not query Azure DevOps for this; a person makes the selection.</p>
-<figure class="shot">
-  <img src="../../../assets/screenshots/release-matrix.webp" width="1600" height="435" loading="lazy" decoding="async" alt="Screenshot: Two releases with their state per target environment and the next action.">
-  <figcaption>Several releases side by side, each with its state per environment. The second one is blocked and says what to do next. Sample data.</figcaption>
-</figure>
-
-<h2>Where the method ends</h2>
-<p>Between the check and the export the team keeps working. The check notices when a component is added or disappears. It does not notice that someone has changed the content of a form in the meantime. That is why I keep the check and the build as close together as possible. And so far the rules only apply inside the console; if you start the pipeline directly, you bypass them. In the long run the same check belongs in the pipeline.</p>
-<p>The clean step after that would be a separate build environment in which only approved work is assembled. I have not built one. A copy of the development environment is not enough, because it copies the unfinished changes too, and it cannot unmix a form that has already been mixed. Until then, the least spectacular measure helps most: if two tickets change the same form, plan them into the same release.</p>
+<p>I have no series of measurements of my own yet. Once I do, it will be here as an addendum.</p>
 
     </article>
 
-<section class="series" aria-label="Further reading on release planning">
-  <span class="kicker">Further reading on release planning</span>
-  <ol><li><a href="../admin-console-5-release-planning/"><i>05</i><b>How it was built: An urgent release, and everyone else’s unfinished work comes along</b></a></li></ol>
+<section class="series" aria-label="Further reading">
+  <span class="kicker">Further reading</span>
+  <ol><li><a href="../admin-console-5-release-planning/"><i>05</i><b>The exception for production: An urgent release, and everyone else’s unfinished work comes along</b></a></li></ol>
 </section>
 
   </div>
@@ -282,8 +257,8 @@
   <div class="wrap">
     <div>
       <span class="kicker">Contact</span>
-      <h2>Releases that block each other?</h2>
-      <p>If your development environment holds more than may go live on Thursday, we can look together at where to cut. Send me a short message.</p>
+      <h2>Does feedback from test take too long?</h2>
+      <p>If every small change waits for the next full build at your place, we can look together at whether a second way fits your solutions. Send me a short message.</p>
     </div>
     <div class="card">
       <a href="mailto:aschwarz@dynamicspro.de">aschwarz@dynamicspro.de<small>Email, most reliable</small></a>

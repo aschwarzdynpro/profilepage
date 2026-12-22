@@ -7,11 +7,11 @@
   <description>Werkstattnotizen von Andy Schwarz zu Dynamics 365 und der Power Platform.</description>
   <language>de-DE</language>
   <item>
-    <title>Zehn Tickets, acht abgenommen: was davon ein Release wird</title>
-    <link>https://dynamicspro.de/blog/release-planning-dataverse/</link>
-    <guid isPermaLink="true">https://dynamicspro.de/blog/release-planning-dataverse/</guid>
-    <pubDate>Tue, 22 Dec 2026 18:00:00 +0100</pubDate>
-    <description>Eine Solution ist kein Branch. Wer zehn Tickets in derselben Entwicklungsumgebung baut und acht davon ausliefern will, hat ein Problem, das kein Export löst. Zwei Wege nach Test und Produktion, die Aufgabe des Layer Updaters, und warum die Planung vor dem Paket kommt.</description>
+    <title>Schnell nach Test, kontrolliert nach Produktion</title>
+    <link>https://dynamicspro.de/blog/schnell-nach-test/</link>
+    <guid isPermaLink="true">https://dynamicspro.de/blog/schnell-nach-test/</guid>
+    <pubDate>Tue, 12 Jan 2027 08:00:00 +0100</pubDate>
+    <description>Der Fachbereich will die Änderung heute sehen, das Release kommt in zwei Wochen. Ein kleines Werkzeug bringt einzelne Working Solutions nach Test, ohne dort zusätzliche Solutions zu hinterlassen. Was es an der solution.xml ändert, wo es aufhört, und wie man misst, was der nächste vollständige Import dafür länger dauert.</description>
   </item>
   <item>
     <title>Ein eiliges Release, und die halbe Arbeit der anderen reist mit</title>

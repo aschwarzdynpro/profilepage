@@ -207,10 +207,10 @@ Git-Log** (25.06. Workbench und Merge, 20.07. Validate, 10.08. Betrieb, 21.09. T
 und Produkt, 22.12. Release Planning), dazu die Beiträge zum Translation Studio vom 03.10. und 05.10. und die zwei Teile
 zum Schedule Board Manager (01.10. Kopie, Editor, Filterlayout, Freigaben; 02.10. Darstellung,
 Baukasten, Export/Import), dazu der Beitrag zum Service Trail vom 30.11. (gebaut am 29. und 30.11.,
-46 Commits). Außerhalb der Serien steht der Architekturbeitrag `blog/release-planning-dataverse/`
-(22.12., Kicker „Architektur · Release Planning"), zusammengesetzt aus den Entwürfen in PR 17 und 18:
-er beschreibt die Methode, Teil 5 der Konsole die Entstehung. Er trägt eigenes CSS für zwei Wege
-(`.lanes`), Tabellen (`.tbl`) und Quelltext (`pre`). Ein Beitrag weiß nur, was
+46 Commits). Außerhalb der Serien steht der Architekturbeitrag `blog/schnell-nach-test/`
+(12.01.2027, Kicker „Architektur · Layer Updater"): der schnelle Weg nach Test im Sprint. Abgrenzung:
+Release Planning, Träger nach Produktion und die Erklärung zur Importdauer stehen in Teil 5 der Konsole,
+hier nur als Verweis. Er trägt eigenes CSS für zwei Wege (`.lanes`), Tabellen (`.tbl`) und Quelltext (`pre`). Ein Beitrag weiß nur, was
 an seinem Datum bekannt war; spätere Ereignisse stehen als „Nachtrag vom <Datum>" am Ende.
 Die Übersicht und der Feed sortieren neueste zuerst, die Serie liest man von Teil 1 aus. Der Kasten „alle Teile" am Ende jedes Teils listet die Serie;
 ein neuer Teil muss in jeden anderen Teil eingetragen werden. Ton: erste Person, Sie-Ansprache

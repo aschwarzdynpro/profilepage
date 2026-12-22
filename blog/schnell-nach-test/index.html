@@ -15,12 +15,12 @@
   location.replace('/en'+location.pathname+location.search+location.hash);
 }catch(e){}})();
 </script>
-<link rel="alternate" hreflang="de" href="https://dynamicspro.de/blog/release-planning-dataverse/">
-<link rel="alternate" hreflang="en" href="https://dynamicspro.de/en/blog/release-planning-dataverse/">
-<link rel="alternate" hreflang="x-default" href="https://dynamicspro.de/blog/release-planning-dataverse/">
-<title>Zehn Tickets, acht abgenommen: was davon ein Release wird · DynamicsPro</title>
-<meta name="description" content="Release Planning für Dataverse: warum eine Solution kein Branch ist, wie schnelle Test-Deployments und ein kontrolliertes Release nebeneinander laufen und welche Aufgabe der Layer Updater dabei hat.">
-<link rel="canonical" href="https://dynamicspro.de/blog/release-planning-dataverse/">
+<link rel="alternate" hreflang="de" href="https://dynamicspro.de/blog/schnell-nach-test/">
+<link rel="alternate" hreflang="en" href="https://dynamicspro.de/en/blog/schnell-nach-test/">
+<link rel="alternate" hreflang="x-default" href="https://dynamicspro.de/blog/schnell-nach-test/">
+<title>Schnell nach Test, kontrolliert nach Produktion · DynamicsPro</title>
+<meta name="description" content="Der Layer Updater im Sprint: wie einzelne Working Solutions schon vor dem Sprintende nach Test kommen, ohne dort zusätzliche Solutions zu hinterlassen, was das beim nächsten vollständigen Import kostet und wie man es misst.">
+<link rel="canonical" href="https://dynamicspro.de/blog/schnell-nach-test/">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#fbfaf7">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
@@ -29,14 +29,14 @@
 <meta property="og:type" content="article">
 <meta property="og:locale" content="de_DE">
 <meta property="og:site_name" content="DynamicsPro">
-<meta property="og:url" content="https://dynamicspro.de/blog/release-planning-dataverse/">
-<meta property="og:title" content="Zehn Tickets, acht abgenommen: was davon ein Release wird">
-<meta property="og:description" content="Release Planning für Dataverse: warum eine Solution kein Branch ist, wie schnelle Test-Deployments und ein kontrolliertes Release nebeneinander laufen und welche Aufgabe der Layer Updater dabei hat.">
+<meta property="og:url" content="https://dynamicspro.de/blog/schnell-nach-test/">
+<meta property="og:title" content="Schnell nach Test, kontrolliert nach Produktion">
+<meta property="og:description" content="Der Layer Updater im Sprint: wie einzelne Working Solutions schon vor dem Sprintende nach Test kommen, ohne dort zusätzliche Solutions zu hinterlassen, was das beim nächsten vollständigen Import kostet und wie man es misst.">
 <meta property="og:image" content="https://dynamicspro.de/assets/og-blog.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta property="article:published_time" content="2026-12-22">
+<meta property="article:published_time" content="2027-01-12">
 <meta property="article:author" content="Andy Schwarz">
 <link rel="preload" href="../../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/plex-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -187,17 +187,17 @@
       DynamicsPro<small>Werkstattnotizen</small>
     </a>
     <a class="back" href="../">Alle Beiträge</a>
-    <a class="lang" href="/en/blog/release-planning-dataverse/" hreflang="en" lang="en" aria-label="English version">EN</a>
+    <a class="lang" href="/en/blog/schnell-nach-test/" hreflang="en" lang="en" aria-label="English version">EN</a>
     <a class="cta" href="#kontakt">Kontakt</a>
   </div>
 </header>
 
 <section class="head">
   <div class="wrap">
-    <span class="kicker">Architektur · Release Planning</span>
-    <h1>Zehn Tickets, acht abgenommen: was davon ein Release wird</h1>
-    <p class="deck">Schnell nach Test und kontrolliert nach Produktion sind zwei verschiedene Aufgaben. Wer sie mit demselben Werkzeug löst, verliert eine davon. Wie ich Releases in Dataverse schneide, und wo die Methode aufhört.</p>
-    <div class="byline"><span>Von <b>Andy Schwarz</b></span><span>22. Dezember 2026</span><span>7 Minuten Lesezeit</span></div>
+    <span class="kicker">Architektur · Layer Updater</span>
+    <h1>Schnell nach Test, kontrolliert nach Produktion</h1>
+    <p class="deck">Der Fachbereich will die Änderung heute sehen, das Release kommt in zwei Wochen. Über einen zweiten Weg nach Test, der dort keine Spuren hinterlässt, und über die Rechnung, die er später stellt.</p>
+    <div class="byline"><span>Von <b>Andy Schwarz</b></span><span>12. Januar 2027</span><span>5 Minuten Lesezeit</span></div>
   </div>
 </section>
 
@@ -205,28 +205,18 @@
   <div class="wrap">
     <article class="post">
 
-<p>Ein Sprint, zehn Tickets, am Ende sind acht fachlich abgenommen. In der Entwicklungsumgebung liegen alle zehn. Der Fachbereich fragt, ob die acht am Donnerstag live gehen können, und die ehrliche Antwort ist: Das kommt darauf an, was die anderen zwei angefasst haben. Üblicherweise findet man das in einer Besprechung heraus, mit einer Excel-Liste und den Entwicklern, die noch wissen, wer am Account-Formular war.</p>
+<p>Eine neue Pflichtspalte, ein umgebautes Formular, fertig am zweiten Tag des Sprints. Der Fachbereich würde es gern ansehen, solange die Anforderung noch im Kopf ist. Zu sehen bekommt er es am zehnten Tag, denn nach Test geht nur die vollständige Haupt-Solution, und die wird am Sprintende gebaut. Die Rückmeldung kommt dann, wenn alle schon am nächsten Sprint sitzen.</p>
 
-<h2>Eine Solution ist kein Branch</h2>
-<p>Ich arbeite in der Entwicklungsumgebung mit einer Working Solution je Work Item. Das hält die Änderungen überschaubar und sieht aus wie ein Feature-Branch. Es ist keiner. Eine Solution enthält eine Liste von Komponenten, nicht die Änderungen daran. Erweitert Ticket A das Account-Formular und baut Ticket B im selben Formular einen Abschnitt, der noch nicht fertig ist, dann enthält der Export von A auch den halben Abschnitt von B. Die Freigabe gilt dem Ticket, exportiert wird das Formular.</p>
-<div class="tbl"><table>
-<thead><tr><th scope="col">Ticket</th><th scope="col">Komponente</th><th scope="col">Abgenommen</th><th scope="col">Im Release</th></tr></thead>
-<tbody>
-<tr><td>A</td><td>Account-Formular</td><td>ja</td><td>blockiert, B hat dasselbe Formular geändert</td></tr>
-<tr><td>B</td><td>Account-Formular</td><td>nein</td><td>nein</td></tr>
-<tr><td>C</td><td>Plugin für Angebote</td><td>ja</td><td>ja</td></tr>
-</tbody></table></div>
-<p>Für das Formular gibt es keine Automatik, die ich verantworten möchte. Man könnte das Formular-XML vergleichen und den fremden Abschnitt herausrechnen. Das Ergebnis wäre ein Formular, das so nie jemand getestet hat. Meine Regel ist deshalb grob: Steckt eine Komponente zugleich in offener Arbeit außerhalb des Release, blockiert sie. Dann nimmt man B mit hinein, macht B fertig oder stellt A zurück. Ein Mensch entscheidet das, das Werkzeug zeigt nur, dass es zu entscheiden ist.</p>
-
-<blockquote class="pull">Die Freigabe gilt dem Ticket, exportiert wird das Formular.</blockquote>
-<h2>Zwei Wege in dieselbe Solution</h2>
-<p>Alles, was ausgeliefert wird, landet am Ende in einer Haupt-Solution, hier heißt sie Core. Wenn jede Kleinigkeit auf den nächsten vollständigen Build von Core wartet, kommt die Rückmeldung aus Test Tage zu spät. Importiert man dagegen jede Working Solution unter eigenem Namen nach Test, hat man dort nach einem Sprint zehn zusätzliche Solutions mit eigenen Layern. Deshalb gibt es zwei Wege, und jeder hat genau eine Aufgabe.</p>
+<h2>Der naheliegende Weg hinterlässt Spuren</h2>
+<p>Ich arbeite in der Entwicklungsumgebung mit einer Working Solution je Work Item. Man könnte jede davon einfach nach Test importieren. Das geht schnell und rächt sich: Nach einem Sprint mit zehn Work Items liegen dort zehn zusätzliche Solutions mit eigenen Layern über der Haupt-Solution, die hier Core heißt. Test sieht dann anders aus als Produktion, und ein Fehler, der nur an der Reihenfolge der Layer liegt, zeigt sich an der falschen Stelle.</p>
+<p>Deshalb gibt es bei mir zwei Wege nach Test. Beide enden in derselben Solution.</p>
 <div class="lanes">
-  <div><div class="when">Während des Sprints</div><h3>Schnell nach Test</h3><ol><li><span>Eine Working Solution exportieren</span></li><li><span>Der Layer Updater gibt dem Paket die Identität von Core</span></li><li><span>Als Update nach Test importieren</span></li><li><span>Der Fachbereich prüft, die übrigen neun warten auf niemanden</span></li></ol></div>
-  <div><div class="when">Am Sprintende</div><h3>Kontrolliert nach Produktion</h3><ol><li><span>Das Release planen: welche Working Solutions gehören hinein</span></li><li><span>Prüfen, in Core zusammenführen, einmal bauen</span></li><li><span>Vollständig nach Test importieren und Regression testen</span></li><li><span>Dasselbe Paket nach Produktion, nicht neu exportieren</span></li></ol></div>
+  <div><div class="when">Während des Sprints</div><h3>Schnell nach Test</h3><ol><li><span>Eine Working Solution exportieren</span></li><li><span>Der Layer Updater gibt dem Paket die Identität von Core</span></li><li><span>Als Update nach Test importieren</span></li><li><span>Der Fachbereich prüft, die anderen neun Work Items warten auf niemanden</span></li></ol></div>
+  <div><div class="when">Am Sprintende</div><h3>Kontrolliert nach Produktion</h3><ol><li><span>Die abgenommenen Working Solutions in Core zusammenführen</span></li><li><span>Core einmal vollständig bauen</span></li><li><span>Nach Test importieren und Regression testen</span></li><li><span>Dasselbe Paket nach Produktion, nicht neu exportieren</span></li></ol></div>
 </div>
-<p>Der letzte Schritt des zweiten Wegs wird gern übersprungen. Wer nach der Abnahme noch einmal exportiert, liefert den Stand der Entwicklungsumgebung von heute aus und nicht den, der getestet wurde. Dafür müssen Umgebungsvariablen und Connection References je Ziel eingestellt sein, statt im Paket zu stecken.</p>
+<p>Der letzte Schritt des zweiten Wegs wird gern übersprungen. Wer nach der Abnahme noch einmal exportiert, liefert den Stand der Entwicklungsumgebung von heute aus und nicht den, der getestet wurde.</p>
 
+<blockquote class="pull">Eine Solution ist eine Liste von Komponenten, kein Branch.</blockquote>
 <h2>Was der Layer Updater anfasst</h2>
 <p>Der Layer Updater ist absichtlich klein. Er entpackt den Export, ändert in der <code>solution.xml</code> den Namen und die Version und packt neu.</p>
 <pre><code>&lt;!-- exportiert --&gt;
@@ -240,51 +230,36 @@
   &lt;UniqueName&gt;Core&lt;/UniqueName&gt;
   &lt;Version&gt;2.8.15.0&lt;/Version&gt;
 &lt;/SolutionManifest&gt;</code></pre>
-<p>Das ist gekürzt, die echte Datei ist länger. Drei Dinge gehören dazu, damit daraus kein Unfall wird. Das XML wird gelesen und geschrieben, nicht per Suchen und Ersetzen bearbeitet. Der Publisher muss schon in der Entwicklungsumgebung derselbe sein wie bei Core, sonst lehnt Dataverse den Import ab. Und importiert wird als Update, nie als Upgrade: Für ein Upgrade wäre das Teilpaket der vollständige Sollzustand, und alles, was nicht darin steht, würde gelöscht.</p>
-<p>Aus demselben Grund lässt sich auf diesem Weg auch nichts entfernen. Und er bleibt ein eigenes Muster. Microsoft unterstützt es nicht, ein Paket so umzuschreiben, und ob es für die eigenen Komponententypen trägt, prüft man in einer Umgebung, die man wegwerfen kann.</p>
+<p>Das ist gekürzt, die echte Datei ist länger. Man bearbeitet sie als XML und nicht mit Suchen und Ersetzen, der alte Name kann auch an Stellen stehen, die bleiben müssen. Der Publisher lässt sich auf diesem Weg nicht nachträglich richten: Ist er in der Entwicklungsumgebung ein anderer als bei Core, lehnt Dataverse den Import ab. Und Microsoft unterstützt es nicht, ein Paket so umzuschreiben. Ob es für die eigenen Komponententypen trägt, prüft man in einer Umgebung, die man wegwerfen kann.</p>
+<p>Importiert wird immer als Update. Warum ein Upgrade mit einem Teilpaket gefährlich ist und was passiert, wenn man auf diesem Weg bis nach Produktion geht, steht in <a href="../admin-console-5-release-planning/">Teil 5 der Konsolen-Serie</a>. Dort geht es um die eilige Korrektur, die nicht bis zum Sprintende warten kann. Hier endet der schnelle Weg in Test.</p>
+
+<h2>Was er nicht trennen kann</h2>
+<p>Eine Solution ist eine Liste von Komponenten, kein Branch. Erweitert ein Work Item das Account-Formular und baut ein anderes im selben Formular einen Abschnitt, der noch nicht fertig ist, dann enthält der Export des ersten auch den halben Abschnitt des zweiten. Der Fachbereich sieht in Test beides und meldet einen Fehler, der keiner ist.</p>
+<p>Man könnte das Formular-XML vergleichen und den fremden Abschnitt herausrechnen. Das Ergebnis wäre ein Formular, das so nie jemand gesehen hat. Ich lasse es. In Test genügt ein Satz an den Fachbereich, was noch nicht fertig ist. Für ein Release genügt er nicht, dafür gibt es eine eigene Prüfung, die geteilte Komponenten findet.</p>
 
 <h2>Den Preis messen, nicht schätzen</h2>
-<p>Die schnellen Importe bezahlt man beim nächsten vollständigen. Das dauert nach einem Teilpaket wesentlich länger als sonst, meine Erklärung dafür steht in <a href="../admin-console-5-release-planning/">Teil 5 der Konsolen-Serie</a>. Wie viel länger, hängt von der Solution ab, und auf die Zahl eines anderen Projekts würde ich mich nicht verlassen. Messen lässt es sich an einem Vormittag, in einer Umgebung mit demselben Stand:</p>
+<p>Nach einem Teilpaket dauert der nächste vollständige Import von Core wesentlich länger als sonst, meine Erklärung dafür steht ebenfalls in Teil 5. Auf diesem Weg fällt das am Sprintende an, zuerst in Test. Wie viel es ausmacht, hängt von der Solution ab, und auf die Zahl eines anderen Projekts würde ich mich nicht verlassen. Messen lässt es sich in einer Umgebung mit demselben Stand:</p>
 <ul>
 <li>Core zweimal hintereinander vollständig importieren und die zweite Laufzeit notieren.</li>
 <li>Core vollständig importieren, dann ein Teilpaket mit wenigen Komponenten, dann Core noch einmal vollständig. Wieder zählt der letzte Lauf.</li>
-<li>Beides wiederholen, weil die Last der Plattform schwankt, und dieselbe Importart verwenden wie in Produktion.</li>
+<li>Beides wiederholen, weil die Last der Plattform schwankt, und dieselbe Importart verwenden wie im echten Betrieb.</li>
 </ul>
-<p>Mit der Differenz lässt sich planen. Liegt sie im Bereich von Minuten, stört sie niemanden. Sprengt sie das Wartungsfenster, gehört vor die Produktion eine Woche ohne Teilpakete, oder der schnelle Weg endet grundsätzlich in Test.</p>
+<p>Die Produktion bleibt davon unberührt, solange dort nur vollständige Pakete ankommen. Das ist der eigentliche Grund, den schnellen Weg in Test enden zu lassen: Den langen Import hat man dann an einem Abend, an dem niemand auf das System wartet.</p>
 <div class="tbl"><table>
 <thead><tr><th scope="col">Situation</th><th scope="col">Weg</th></tr></thead>
 <tbody>
-<tr><td>Einzelne Änderung soll der Fachbereich heute sehen</td><td>Layer Updater, nur nach Test</td></tr>
+<tr><td>Der Fachbereich soll eine einzelne Änderung heute sehen</td><td>Layer Updater, nur nach Test</td></tr>
 <tr><td>Reguläres Release am Sprintende</td><td>Core vollständig, nach Test und dann nach Produktion</td></tr>
-<tr><td>Eilige Korrektur, Core enthält unfertige Arbeit</td><td>Träger-Solution über den Layer Updater, danach zurück nach Core</td></tr>
 <tr><td>Komponenten sollen verschwinden</td><td>Core vollständig, als Upgrade</td></tr>
+<tr><td>Eilige Korrektur für Produktion</td><td>Ausnahme, <a href="../admin-console-5-release-planning/">siehe Teil 5</a></td></tr>
 </tbody></table></div>
-
-<h2>Die Planung kommt vor dem Paket</h2>
-<p>Keines dieser Werkzeuge beantwortet die Frage vom Anfang. Ein Layer Updater transportiert, was man ihm gibt. Eine Pipeline importiert, was gebaut wurde. Was hineingehört, ist eine eigene Entscheidung, und sie braucht einen eigenen Ort. Vermischt man das, entscheidet am Ende derjenige über den Umfang, der die Pipeline startet.</p>
-<div class="tbl"><table>
-<thead><tr><th scope="col">Wer</th><th scope="col">Entscheidet oder erledigt</th><th scope="col">Lässt die Finger von</th></tr></thead>
-<tbody>
-<tr><td>Release Planning</td><td>Umfang, Reihenfolge, Überschneidungen, Abhängigkeiten</td><td>der fachlichen Abnahme</td></tr>
-<tr><td>Fachbereich</td><td>Abnahme je Ticket</td><td>dem Schnitt des Pakets</td></tr>
-<tr><td>Layer Updater</td><td>Identität des Pakets</td><td>dem Inhalt</td></tr>
-<tr><td>Pipeline</td><td>Export, Version, Import</td><td>der Auswahl der Tickets</td></tr>
-</tbody></table></div>
-<p>In meiner <a href="../../solution-admin-console.html#release-planning">Solution Administration Console</a> ist die erste Zeile seit dieser Woche gebaut. Man wählt Working Solutions für ein Release aus, und die Prüfung nennt geteilte Arbeit, fehlende Abhängigkeiten und Komponenten ohne eindeutiges Ziel. Ob ein Ticket abgenommen ist, prüft sie bewusst nicht. Sie fragt Azure DevOps dabei nicht ab, die Auswahl trifft ein Mensch.</p>
-<figure class="shot">
-  <img src="../../assets/screenshots/release-matrix.webp" width="1600" height="435" loading="lazy" decoding="async" alt="Bildschirmfoto: Zwei Releases mit ihrem Stand je Zielumgebung und der nächsten Aktion.">
-  <figcaption>Mehrere Releases nebeneinander, jedes mit seinem Stand je Umgebung. Das zweite ist blockiert und sagt, was als Nächstes zu tun ist. Beispieldaten.</figcaption>
-</figure>
-
-<h2>Wo die Methode aufhört</h2>
-<p>Zwischen der Prüfung und dem Export arbeitet das Team weiter. Die Prüfung merkt, wenn eine Komponente dazukommt oder verschwindet. Dass jemand in der Zwischenzeit den Inhalt eines Formulars geändert hat, merkt sie nicht. Deshalb liegen Prüfung und Build bei mir so dicht beieinander wie möglich. Und die Regeln gelten bisher nur in der Konsole, wer die Pipeline direkt startet, umgeht sie. Auf Dauer gehört dieselbe Prüfung in die Pipeline.</p>
-<p>Der saubere Schritt danach wäre eine eigene Build-Umgebung, in der nur zusammengesetzt wird, was freigegeben ist. Gebaut habe ich sie nicht. Eine Kopie der Entwicklungsumgebung reicht dafür nicht, sie kopiert die unfertigen Änderungen mit, und ein einmal vermischtes Formular entmischt auch sie nicht. Bis dahin hilft die unspektakuläre Maßnahme am meisten: Zwei Tickets, die dasselbe Formular ändern, plant man in dasselbe Release.</p>
+<p>Eine Messreihe von mir gibt es noch nicht. Wenn sie da ist, steht sie hier als Nachtrag.</p>
 
     </article>
 
-<section class="series" aria-label="Weiterlesen zum Release Planning">
-  <span class="kicker">Weiterlesen zum Release Planning</span>
-  <ol><li><a href="../admin-console-5-release-planning/"><i>05</i><b>Wie es gebaut wurde: Ein eiliges Release, und die halbe Arbeit der anderen reist mit</b></a></li></ol>
+<section class="series" aria-label="Weiterlesen">
+  <span class="kicker">Weiterlesen</span>
+  <ol><li><a href="../admin-console-5-release-planning/"><i>05</i><b>Die Ausnahme für Produktion: Ein eiliges Release, und die halbe Arbeit der anderen reist mit</b></a></li></ol>
 </section>
 
   </div>
@@ -294,8 +269,8 @@
   <div class="wrap">
     <div>
       <span class="kicker">Kontakt</span>
-      <h2>Releases, die sich gegenseitig blockieren?</h2>
-      <p>Wenn in Ihrer Entwicklungsumgebung mehr liegt, als am Donnerstag live gehen darf, sehen wir uns gemeinsam an, wo man schneiden kann. Schreiben Sie mir kurz.</p>
+      <h2>Dauert die Rückmeldung aus Test zu lange?</h2>
+      <p>Wenn bei Ihnen jede Kleinigkeit auf den nächsten vollständigen Build wartet, sehen wir uns gemeinsam an, ob ein zweiter Weg zu Ihren Solutions passt. Schreiben Sie mir kurz.</p>
     </div>
     <div class="card">
       <a href="mailto:aschwarz@dynamicspro.de">aschwarz@dynamicspro.de<small>E-Mail, am zuverlässigsten</small></a>
