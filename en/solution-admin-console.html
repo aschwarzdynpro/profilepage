@@ -7,7 +7,7 @@
 <link rel="alternate" hreflang="en" href="https://dynamicspro.de/en/solution-admin-console.html">
 <link rel="alternate" hreflang="x-default" href="https://dynamicspro.de/solution-admin-console.html">
 <title>Solution Administration Console · DynamicsPro</title>
-<meta name="description" content="Power Apps Code App for managing Dataverse solutions: working solutions, merge, release notes, deployment checks, configuration cockpits and operational views.">
+<meta name="description" content="Power Apps Code App for managing Dataverse solutions: working solutions, merge, release planning, release notes, deployment checks, configuration cockpits and operational views.">
 <link rel="canonical" href="https://dynamicspro.de/en/solution-admin-console.html">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#fbfaf7">
@@ -243,12 +243,12 @@
   <div class="wrap">
     <div class="kicker">Own product, in customer use</div>
     <h1>Solution Administration Console</h1>
-    <p class="lead">A Power Apps Code App that manages Dataverse solutions along the whole path: create and track working solutions, merge feature and bug solutions into a release, check the release before the import and verify it afterwards. On top of that come configuration cockpits and operational views that the admin center either makes tedious or doesn't offer at all.</p>
+    <p class="lead">A Power Apps Code App that manages Dataverse solutions along the whole path: create and track working solutions, merge feature and bug solutions into a release, plan releases, check them before the import and follow them into every environment. On top of that come configuration cockpits and operational views that the admin center either makes tedious or doesn't offer at all.</p>
     <dl class="facts">
       <div><dt>Type</dt><dd>Power Apps Code App, runs in the customer's tenant</dd></div>
       <div><dt>Stack</dt><dd>React, TypeScript, Vite, Fluent UI v9</dd></div>
       <div><dt>Data</dt><dd>Dataverse Web API and the Microsoft Dataverse connector</dd></div>
-      <div><dt>Scope</dt><dd>23 workspaces in four groups</dd></div>
+      <div><dt>Scope</dt><dd>27 workspaces in five groups</dd></div>
     </dl>
   </div>
 </section>
@@ -274,7 +274,14 @@
               <li><a href="#kollisions-radar">Collision radar</a></li>
               <li><a href="#devops-abgleich">Azure DevOps sync</a></li>
               <li><a href="#merge">Merge</a></li>
+            </ul>
+          </li>
+          <li class="toc-group">
+            <a class="toc-head" href="#release">Release</a>
+            <ul class="toc-sub">
               <li><a href="#merge-rules">Merge Rules</a></li>
+              <li><a href="#deployment-order">Deployment Order</a></li>
+              <li><a href="#release-planning">Release Planning</a></li>
               <li><a href="#release-notes">Release Notes</a></li>
               <li><a href="#timeline">Timeline</a></li>
             </ul>
@@ -291,6 +298,7 @@
               <li><a href="#user-settings">User Settings</a></li>
               <li><a href="#process-comparer">Process Comparer</a></li>
               <li><a href="#plugin-comparer">Plugin Comparer</a></li>
+              <li><a href="#custom-api-comparer">Custom API Comparer</a></li>
               <li><a href="#role-comparer">Role Comparer</a></li>
               <li><a href="#automation-map">Automation Map</a></li>
               <li><a href="#column-retirement">Column Retirement</a></li>
@@ -302,6 +310,7 @@
               <li><a href="#plugin-traces">Plugin Traces</a></li>
               <li><a href="#role-analyzer">Role Analyzer</a></li>
               <li><a href="#odata-browser">OData Browser</a></li>
+              <li><a href="#views">Views</a></li>
               <li><a href="#data-transfer">Data Transfer</a></li>
             </ul>
           </li>
@@ -337,17 +346,18 @@
     <section class="group" id="manage">
       <header>
         <h2>Manage</h2>
-        <p>The daily path from a single change to a fully assembled release.</p>
+        <p>The daily path from a single change into the release solution.</p>
       </header>
       <div class="feats">
 
         <article class="feat wide" id="workbench">
           <h3>Workbench</h3>
-          <p>A list of all working solutions, filterable by feature, bug and deployment, with search across title, unique name and Azure DevOps ID. The <em>incl. components</em> switch also searches the display names of the components in the open solutions, which answers the question of which solution contains a particular table or flow. Creating a solution produces the record and the actual solution together, with a live preview of the unique name and a duplicate check.</p>
-          <ul><li>Details inline below the row</li><li>Components grouped by type</li><li>Assign owner</li><li>Deep link into the maker portal</li><li>Delete with three seconds of undo</li></ul>
+          <p>A list of all working solutions, filterable by feature, bug and release, with search across title, unique name and Azure DevOps ID. The <em>incl. components</em> switch also searches the display names of the components in the open solutions, which answers the question of which solution contains a particular table or flow. Creating a solution produces the record and the actual solution together, with a live preview of the unique name and a duplicate check, and without a work item if you prefer.</p>
+          <p>The detail sits next to the list and starts with the life cycle of the solution: created, merged, in a release, shipped. Tabs show components, releases and merges. For anything that has shipped, you see the current state per target environment.</p>
+          <ul><li>Components grouped by type</li><li>Where it was merged, when and by whom</li><li>Assign owner</li><li>Deep link into the maker portal</li><li>Delete with three seconds of undo</li></ul>
           <figure class="shot">
-            <img src="../assets/screenshots/workbench.webp" width="1600" height="1041" loading="lazy" decoding="async" alt="Screenshot: Workbench with an expanded row: description, components by type and the match against the Azure DevOps work item.">
-            <figcaption>Workbench with an expanded row: description, components by type and the match against the Azure DevOps work item.</figcaption>
+            <img src="../assets/screenshots/workbench.webp" width="1600" height="1322" loading="lazy" decoding="async" alt="Screenshot: Workbench with an open detail: the life cycle of the solution, and below it its components by type.">
+            <figcaption>Workbench with an open detail: the life cycle of the solution, and below it its components by type.</figcaption>
           </figure>
         </article>
 
@@ -365,18 +375,52 @@
 
         <article class="feat wide" id="merge">
           <h3>Merge</h3>
-          <p>Choose a deployment solution as the target, tick the feature and bug solutions, review the component plan and merge. Conflicts are flagged, duplicates are skipped. Every run writes a history row with the count, the source solutions and the components added, which shows up as merge history in the release details.</p>
-          <ul><li>Component plan before the run</li><li>Source solutions are stamped automatically</li></ul>
+          <p>Choose a release solution as the target, tick feature and bug solutions, review the component plan and merge. The plan compares itself with the release and says for each component whether it is new, adds to an existing table or is already in there. Every run writes a history row with the count, the source solutions and the components it added.</p>
+          <p>Before the run you also see what the selected work needs but is neither in the selection nor in the release, together with the solution that holds it. Components from installed packages that nobody has customized can be left out, so the release does not carry them along.</p>
+          <ul><li>Component plan before the run</li><li>Sources are read again before writing</li><li>Source solutions are stamped automatically</li></ul>
           <figure class="shot">
-            <img src="../assets/screenshots/merge.webp" width="1600" height="1092" loading="lazy" decoding="async" alt="Screenshot: Merge in three steps: choose the source solutions, choose the target release, review the component plan.">
-            <figcaption>Merge in three steps: choose the source solutions, choose the target release, review the component plan.</figcaption>
+            <img src="../assets/screenshots/merge.webp" width="1600" height="1258" loading="lazy" decoding="async" alt="Screenshot: Merge with two sources: one component is missing from outside, three new ones are not customized, and below them the plan with a status per row.">
+            <figcaption>Merge with two sources: one component is missing from outside, three new ones are not customized, and below them the plan with a status per row.</figcaption>
           </figure>
         </article>
+
+      </div>
+    </section>
+
+    <section class="group" id="release">
+      <header>
+        <h2>Release</h2>
+        <p>What a release may contain, what it does contain, whether it can ship and where it has arrived.</p>
+      </header>
+      <div class="feats">
 
         <article class="feat" id="merge-rules">
           <h3>Merge Rules <span class="gate">Deployment Manager</span></h3>
           <p>For each release you can define which component types are allowed to move at all: an allow list and an exclusion list. A type can be merged if it is on the allow list, or the allow list is empty, and it is not on the exclusion list. Blocked components appear grayed out in the plan and are counted separately during the run.</p>
           <ul><li>Configurable per release</li><li>Read-only in the Workbench</li></ul>
+        </article>
+
+        <article class="feat" id="deployment-order">
+          <h3>Deployment Order</h3>
+          <p>The permanent order of the main solutions, project-wide and the same for every release. Drag the rows or move them with arrows; inactive entries keep their position. Release Planning creates packages in this order and requires the imports to follow it. A component that needs a main solution whose turn comes later shows up in the check.</p>
+          <ul><li>Open to everyone for reading, changes for deployment managers</li><li>Prompt before discarding</li></ul>
+        </article>
+
+        <article class="feat wide" id="release-planning">
+          <h3>Release Planning</h3>
+          <p>A release bundles whole working solutions with a version, a date and target environments. Several releases run side by side, and the same work may be part of more than one. Each release is one page with the five steps Scope, Check, Prepare, Ship and Merge back. The right-hand side always shows the one next step and its action.</p>
+          <p>Before anything ships, <em>Check</em> looks for shared work outside the release, for missing dependencies and for components that no main solution, or more than one, is responsible for. Findings are grouped by cause, like the checks on a pull request. A missing component that already exists in every selected target does not block.</p>
+          <p>There are two ways to ship. Either the main solutions themselves go out through classic deployment. Or the console creates one carrier solution per main solution, which holds only the content of the release and which an external Layer Updater imports as an update of the main solution. Microsoft does not support rewriting a package like this; it is a deliberate decision for each project. After the first import the carrier has to be merged back into the main solution, otherwise the next upgrade removes its components from the target again. Until that has happened, Deployment Readiness shows a blocker. Importing a carrier is quick, but the next full deployment of the main solution then takes considerably longer. This way is therefore meant for urgent releases, not as a replacement for the regular deployment.</p>
+          <p>The overview shows, per release and environment, which version is there or why the import failed. The source is the solution history of the environment. Because Dataverse deletes it after about 180 days, a daily cloud flow saves every import of a release. How this came about is described <a class="more" href="blog/admin-console-5-release-planning/">in the blog</a>.</p>
+          <ul><li>Can be switched on per environment, off after installation</li><li>Add missing components straight from the finding</li><li>Resume interrupted saves</li><li>Pipelines assign versions, the console reads them</li><li>Open to everyone for reading, changes for deployment managers</li></ul>
+          <figure class="shot">
+            <img src="../assets/screenshots/release-cockpit.webp" width="1600" height="1144" loading="lazy" decoding="async" alt="Screenshot: A release in its last step: imported, but not yet merged back into the main solution. On the right the next step and the warning about classic deployment.">
+            <figcaption>A release in its last step: imported, but not yet merged back into the main solution. On the right the next step and the warning about classic deployment.</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="../assets/screenshots/release-matrix.webp" width="1600" height="435" loading="lazy" decoding="async" alt="Screenshot: All releases with their state per target environment and the next action.">
+            <figcaption>All releases with their state per target environment and the next action.</figcaption>
+          </figure>
         </article>
 
         <article class="feat" id="release-notes">
@@ -387,7 +431,7 @@
 
         <article class="feat" id="timeline">
           <h3>Timeline</h3>
-          <p>What went where, and when. For a selected release, merge runs, published release notes and the imports per configured environment sit on one shared timeline, newest first, with a status color per environment. Filters per event type. An environment that can't be read at the moment produces a notice instead of blocking the view.</p>
+          <p>What went where, and when. For a selected release, merge runs, published release notes and the imports per configured environment sit on one shared timeline, grouped by day, with version, person and error reason. Imports go back about 180 days; older ones come from the copies that Release Planning saves. An environment that cannot be read right now produces a note instead of blocking the view.</p>
           <ul><li>Purely visualizes existing data</li></ul>
         </article>
 
@@ -405,29 +449,30 @@
           <h3>Deployment Readiness <span class="gate">Deployment Manager</span></h3>
           <p>Checks a release solution against the target environments in two stages. The <em>Dependency Check</em> is the fast prediction: components that are needed in the target but are neither shipped with the release nor already present. This is exactly what makes an import fail. <em>Validate import</em> is the authoritative verdict: the app exports the release as a managed package and stages it in the target without importing it. Dataverse then runs its own import checks. The result is only green if it passed and no dependency is missing.</p>
           <p>Missing dependencies turn into an action plan. Each component is traced back in the source environment to its solution and the person responsible, and sorted by how it gets resolved: ship it with the release, wait for the owner of a working solution that is still open, install or upgrade a package in the target, or add a component that sits in no solution at all. Re-checking only the missing rows takes seconds instead of a new export.</p>
-          <ul><li>Before the import</li><li>Add the missing component to the release directly</li><li>Contact person with work item</li><li>Version comparison for managed packages</li></ul>
+          <ul><li>Before the import</li><li>Add a missing component straight to the release</li><li>Contact person with work item</li><li>Finds components that travel along without a change of your own</li><li>Blocks as long as a carrier has not been merged back</li></ul>
           <figure class="shot">
-            <img src="../assets/screenshots/readiness.webp" width="1600" height="1379" loading="lazy" decoding="async" alt="Screenshot: Validate import against PROD: four missing dependencies, sorted by how to resolve them, with contact person and work item.">
-            <figcaption>Validate import against PROD: four missing dependencies, sorted by how to resolve them, with contact person and work item.</figcaption>
+            <img src="../assets/screenshots/readiness.webp" width="1600" height="1386" loading="lazy" decoding="async" alt="Screenshot: Validate import against PROD: five missing dependencies, sorted by how to solve them, with contact person and work item.">
+            <figcaption>Validate import against PROD: five missing dependencies, sorted by how to solve them, with contact person and work item.</figcaption>
           </figure>
         </article>
 
         <article class="feat wide" id="import-history">
           <h3>Import History <span class="gate">Deployment Manager</span></h3>
-          <p>The import history of a selectable environment with start time, solution, status, progress, duration and resolved publisher. Expanding a row parses the import log: the manifest result and, at the core of it, the missing dependency errors as a precise table. On the left the component that is missing in the target, with its parent object and source solution, on the right the imported component that needs it. Above it sits the same action plan as in Deployment Readiness.</p>
-          <ul><li>Heavy log loads only on expand</li><li>Server-side search by status and solution</li></ul>
+          <p>The import history of a selectable environment with start time, solution, kind, status, duration and resolved publisher. Expanding a row parses the import log: the manifest result and, at the core of it, the missing dependency errors as a precise table. On the left the component that is missing in the target, with its parent object and source solution, on the right the imported component that needs it. Above it sits the same action plan as in Deployment Readiness.</p>
+          <ul><li>Heavy log only on expanding</li><li>Server-side search by status and solution</li><li>Interrupted imports are called Abandoned after 24 hours</li><li>Marker for warnings in successful imports</li></ul>
           <figure class="shot">
-            <img src="../assets/screenshots/import-history.webp" width="1600" height="874" loading="lazy" decoding="async" alt="Screenshot: A failed import, expanded: the missing dependency with how to resolve it, here a package that is too old in the target.">
+            <img src="../assets/screenshots/import-history.webp" width="1600" height="787" loading="lazy" decoding="async" alt="Screenshot: A failed import, expanded: the missing dependency with how to resolve it, here a package that is too old in the target.">
             <figcaption>A failed import, expanded: the missing dependency with how to resolve it, here a package that is too old in the target.</figcaption>
           </figure>
         </article>
 
         <article class="feat wide" id="analyze">
           <h3>Analyze <span class="gate">Deployment Manager</span></h3>
-          <p>One click on <em>Run Analysis</em> runs dependencies, comparison, layers and app sharing against the target environment in a single pass. The result is condensed into a Deployment Risk Score from 0 to 100, cards by severity, a table of the most important findings, a component overview by type, derived recommendations and a readiness matrix per area. The three focused individual checks are included as tabs and share the release solution you select once at the top.</p>
+          <p>One click on <em>Analyze</em> runs comparison, layers and app sharing against the target environment in a single pass. The result is a readiness score from 0 to 100, the state of each check, the next steps, a list of findings you can filter by severity, and a component overview by type. The score states how many checks it is based on. Whatever did not run is called not checked, and an environment that could not be read gets no score.</p>
+          <p>The three individual checks are next to it as tabs and share the release solution you select once at the top.</p>
           <figure class="shot">
-            <img src="../assets/screenshots/analyze.webp" width="1600" height="1222" loading="lazy" decoding="async" alt="Screenshot: One pass, condensed into a risk score, findings by severity, recommendations and a readiness matrix.">
-            <figcaption>One pass, condensed into a risk score, findings by severity, recommendations and a readiness matrix.</figcaption>
+            <img src="../assets/screenshots/analyze.webp" width="1600" height="994" loading="lazy" decoding="async" alt="Screenshot: One run, condensed into a score, the state of each check, next steps and findings by severity.">
+            <figcaption>One run, condensed into a score, the state of each check, next steps and findings by severity.</figcaption>
           </figure>
           <div class="subs">
             <div>
@@ -448,7 +493,7 @@
         <article class="feat" id="env-config">
           <h3>Env Config <span class="gate">Deployment Manager</span></h3>
           <p>Environment variables and connection references side by side across all configured environments, matched by their import-stable name. It shows the three typical deployment gaps: no value and no default in an environment, an unbound connection reference, and a setting that exists in one environment and is missing in another. Secrets stay masked.</p>
-          <ul><li>Filter to one release solution</li><li>Number of cloud flows using each reference</li><li>Split into active and inactive</li><li>Deep link into Power Automate</li></ul>
+          <ul><li>Filter to one working solution</li><li>Names references a solution uses but does not include</li><li>Usage by flows, apps and agents</li><li>Deep link into Power Automate</li></ul>
         </article>
 
         <article class="feat" id="audit-config">
@@ -460,30 +505,41 @@
         <article class="feat" id="dual-write-maps">
           <h3>Dual-Write Maps <span class="gate">Deployment Manager</span></h3>
           <p>The table maps of a selectable environment, grouped by name, with a count of the saved versions. What it shows is not the highest number but the version actually running according to the runtime configuration, otherwise the last saved one, and it says so openly. If a newer version sits above the running one, the row marks it as not in operation. The menu item only appears when dual-write is installed in the environment.</p>
-          <ul><li>Source and target table with direction</li><li>Field mapping in an overlay</li><li>Marker for unmanaged layers</li></ul>
+          <ul><li>Source and target table with direction</li><li>Field mapping in an overlay</li><li>Comparison with up to three environments, field by field</li><li>Highlights the same version with different content</li></ul>
         </article>
 
         <article class="feat" id="user-settings">
           <h3>User Settings <span class="gate">Deployment Manager</span></h3>
-          <p>An inventory of the personal settings of all active users per environment: time zone, currency, UI language and formats. The detail dialog shows a live preview of the format fields. Deployment Managers can change and save the values, with a confirmation step and a much stricter prompt in PROD.</p>
-          <ul><li>Comparison across environments</li><li>Roll out settings to multiple users</li></ul>
+          <p>An inventory of the personal settings of all active users per environment: time zone, currency, interface language and formats. Above the list is the standard of the environment, meaning the most common value per setting, and anyone who deviates from it is marked. Changes go through a wizard in four steps, for one user or many. The preview shows the current and the new value per person, and after saving the app checks whether Dataverse actually applied it.</p>
+          <ul><li>Compare the same person across environments</li><li>Format presets for German, English and French</li><li>Stricter prompt in PROD</li></ul>
         </article>
 
         <article class="feat" id="process-comparer">
           <h3>Process Comparer <span class="gate">Deployment Manager</span></h3>
-          <p>All process types of a release solution, that is cloud flows, classic workflows, business rules, actions and business process flows, as a status matrix across the environments. Cells that differ are highlighted. Each cell shows the owner, a switch to turn the process on or off, and a deep link. In definition mode the check runs against a configured target state, and then the host environment counts as well. Instead of a release, part of a name is enough: then every matching process in the current environment runs through the same matrix.</p>
-          <ul><li>Search by name</li><li>Group by type or area</li><li>Bulk actions via row selection</li><li>The run survives switching tabs</li></ul>
+          <p>All process types of a working solution, that is cloud flows, classic workflows, business rules, actions and business process flows, as a status matrix across the environments. Cells that differ or are missing are highlighted and counted. Each cell shows the owner, a switch to turn the process on or off, and a deep link. In definition mode the check runs against a configured target state, and then the host environment counts as well. Instead of a solution, part of a name is enough.</p>
+          <p>Two switches add to the status: <em>Run health</em> shows the runs and errors of the last 14 days for each cloud flow, <em>Layers</em> marks processes that were edited directly in the target.</p>
+          <ul><li>Flows suspended by the platform have their own status</li><li>Grouping by type or area</li><li>Bulk actions via row selection</li><li>A run survives switching tabs</li></ul>
         </article>
 
         <article class="feat" id="plugin-comparer">
           <h3>Plugin Comparer <span class="gate">Deployment Manager</span></h3>
-          <p>The same principle for the plugin steps of a release solution, plus the assembly version per environment. This shows whether a step exists but runs against an older assembly. Enabling and disabling work per cell, with confirmation and a stricter prompt in PROD.</p>
-          <ul><li>Assembly version per environment</li><li>Enable and disable per cell</li></ul>
+          <p>The same principle for the plugin steps of a working solution, plus the assembly version per environment. A different version is marked as older or newer and can be filtered, because a step that is enabled everywhere can still run old code in the target. Enabling and disabling work per cell, with confirmation and a stricter prompt in PROD.</p>
+          <ul><li>Assembly version per environment</li><li>Names steps the solution lacks</li><li>Enable and disable per cell</li></ul>
+        </article>
+
+        <article class="feat wide" id="custom-api-comparer">
+          <h3>Custom API Comparer <span class="gate">Deployment Manager</span></h3>
+          <p>Did the definition of a Custom API arrive in full? This workspace compares the Custom APIs of a working solution, or of a name search, with every other environment: binding, kind, privilege, plug-in with assembly version, request parameters and response properties. Matching is by unique name, so an API that was deleted and rebuilt still sits in the same row. Properties that are fixed once the API exists are marked separately, because no import can repair them.</p>
+          <ul><li>Values side by side, differences first</li><li>Unreadable never means the same</li><li>Does not find APIs that exist only in the target</li><li>Read-only</li></ul>
+          <figure class="shot">
+            <img src="../assets/screenshots/custom-api.webp" width="1600" height="626" loading="lazy" decoding="async" alt="Screenshot: Five Custom APIs against two environments: two are missing somewhere, and for one of them no import will help.">
+            <figcaption>Five Custom APIs against two environments: two are missing somewhere, and for one of them no import will help.</figcaption>
+          </figure>
         </article>
 
         <article class="feat wide" id="role-comparer">
           <h3>Role Comparer <span class="gate">Deployment Manager</span></h3>
-          <p>Answers the question of whether the security roles arrived intact. By default only your own roles count, the roughly 250 out-of-the-box roles stay hidden, and you can narrow the comparison to one release solution. Matching is by name, not by ID, because a role GUID only survives a clean solution transport. Same name with a different ID means the role was rebuilt by hand instead of transported. It looks right today, quietly drifts from tomorrow on and is never updated by any import. That is exactly what the <em>rebuilt</em> flag is for.</p>
+          <p>Answers the question of whether the security roles arrived intact. By default only your own roles count, the roughly 250 out-of-the-box roles stay hidden, and you can narrow the comparison to one working solution. Matching is by name, not by ID, because a role GUID only survives a clean solution transport. Same name with a different ID means the role was rebuilt by hand instead of transported. It looks right today, quietly drifts from tomorrow on and is never updated by any import. That is exactly what the <em>rebuilt</em> flag is for.</p>
           <p>Each cell shows the number of privileges, the managed state and how many privileges this environment grants differently from the reference. An environment that couldn't be read shows a question mark and feeds into no finding, so it never counts as clean. The workspace is read-only on purpose: a drifting role should be transported. Editing it in the target creates exactly the unmanaged layer that the Layer Inspector will report afterwards.</p>
           <div class="subs">
             <div>
@@ -507,7 +563,7 @@
           <p>An order is shown only where the platform guarantees one: synchronous steps by rank within their stage, form handlers in the order of their form. Equal ranks are flagged, and whatever runs after the commit stays unordered. For Update, a column filter shows what a specific column triggers. Findings such as an update without filtering columns, duplicate logic on the same field, real-time workflows or asynchronous steps without cleanup are listed at the top, each with a link to the Microsoft documentation.</p>
           <ul><li>Jumps to Plugin Traces, the comparers and solution layers</li><li>Microsoft apps behind a switch</li><li>An unreadable source marks its stages</li><li>Export as Markdown and CSV</li><li>Read-only</li></ul>
           <figure class="shot">
-            <img src="../assets/screenshots/automation-map.webp" width="1600" height="1588" loading="lazy" decoding="async" alt="Screenshot: Everything that runs when a project table is updated, per stage of the event pipeline, with the findings above.">
+            <img src="../assets/screenshots/automation-map.webp" width="1600" height="1766" loading="lazy" decoding="async" alt="Screenshot: Everything that runs when a project table is updated, per stage of the event pipeline, with the findings above.">
             <figcaption>Everything that runs when a project table is updated, per stage of the event pipeline, with the findings above.</figcaption>
           </figure>
         </article>
@@ -517,9 +573,9 @@
           <p>Answers the question of where a column is used and what deleting it would do. Columns rarely get deleted because nobody knows what breaks afterwards, and the platform only knows part of the answer: it doesn't report flows or form scripts. The app therefore reads two sources and keeps them apart. <em>Platform</em> means Dataverse tracks the dependency and refuses the delete while it exists. <em>Scan</em> means the column name appears in a definition, for example in a flow, a script, a personal view or a dual-write map. That is a match on the name, not proof.</p>
           <p>The usages fall into three groups: what blocks the delete, what breaks silently afterwards and what disappears along with the column, each with its effect and how to resolve it. Below that, the page always lists what can't be checked: plug-in code, canvas apps, Power BI, integrations and any source that couldn't be read just now. Read across all environments, usages that exist only in a target environment come first, because that is where they block the upgrade.</p>
           <p>For your own unmanaged columns in the app's own environment, it goes further. Retiring writes a dated marker into the description in every language, optionally takes the column out of search and auditing, and can be undone. Deleting reads the dependencies again in the same step, stops at any blocking one, asks you to type the logical name and offers an export of the values first.</p>
-          <ul><li>Fill rate of the column in the header</li><li>The delete verdict names every reason</li><li>Jump from the Automation Map</li><li>Export as Markdown and CSV</li><li>Every write confirmed by reading it back</li></ul>
+          <ul><li>Fill rate of the column in the header</li><li>Delete verdict names every reason</li><li>Takes the column out of views through Views</li><li>Jump from the Automation Map</li><li>Export as Markdown and CSV</li><li>Every write is confirmed by reading again</li></ul>
           <figure class="shot">
-            <img src="../assets/screenshots/column-retirement.webp" width="1600" height="1594" loading="lazy" decoding="async" alt="Screenshot: A legacy column with its usages: nine block the delete, one source couldn't be read, and the verdict names both reasons.">
+            <img src="../assets/screenshots/column-retirement.webp" width="1600" height="1600" loading="lazy" decoding="async" alt="Screenshot: A legacy column with its usages: nine block the delete, one source couldn't be read, and the verdict names both reasons.">
             <figcaption>A legacy column with its usages: nine block the delete, one source couldn't be read, and the verdict names both reasons.</figcaption>
           </figure>
         </article>
@@ -537,7 +593,7 @@
         <article class="feat" id="plugin-traces">
           <h3>Plugin Traces</h3>
           <p>A stream over the plugin trace logs that reloads every 15 seconds and pauses as soon as the browser tab moves to the background. Filtering happens server-side by time window, type, message, table, synchronous or asynchronous, and optionally exceptions only. The heavy message block loads only when you expand a row, never in the stream itself.</p>
-          <ul><li>Correlation timeline by call depth</li><li>Runtime aggregates per plugin and message</li><li>Switchable trace level</li></ul>
+          <ul><li>Correlation timeline by call depth</li><li>Run times per plugin and message with an exact p95</li><li>Trace level can be switched</li></ul>
         </article>
 
         <article class="feat wide" id="role-analyzer">
@@ -545,7 +601,7 @@
           <p>Works on a cached snapshot of the security model. It contains the matrix of role, table and privilege with depth, a comparison of two roles, a user's effective permissions along with where they come from, through direct roles or roles inherited via teams, a reverse search for everyone allowed to perform a given action, and hygiene findings such as unassigned roles.</p>
           <ul><li>Org chart of business units and teams</li><li>Field security at column level</li><li>Core roles bundle privileges granted more than once</li></ul>
           <figure class="shot">
-            <img src="../assets/screenshots/role-analyzer.webp" width="1600" height="1047" loading="lazy" decoding="async" alt="Screenshot: A user's effective permissions, each privilege with its depth and its origin in direct roles or roles inherited via teams.">
+            <img src="../assets/screenshots/role-analyzer.webp" width="1600" height="1050" loading="lazy" decoding="async" alt="Screenshot: A user's effective permissions, each privilege with its depth and its origin in direct roles or roles inherited via teams.">
             <figcaption>A user's effective permissions, each privilege with its depth and its origin in direct roles or roles inherited via teams.</figcaption>
           </figure>
         </article>
@@ -557,13 +613,24 @@
           <ul><li>Input help with autocompletion</li><li>Validation hints that warn instead of blocking</li><li>Multi-column sorting and counts</li><li>History and saved queries per environment</li><li>Export as CSV or JSON</li><li>Read-only</li></ul>
         </article>
 
+        <article class="feat wide" id="views">
+          <h3>Views <span class="gate">Deployment Manager</span></h3>
+          <p>The system views of a table in one place: type, filter as a readable sentence, sorting, columns and the apps that use them. Findings point out views with a column that no longer exists, duplicates, or an “active” view without a status filter. You can also compare with other environments and define your own standards, for example that owner and modified date always come last.</p>
+          <p>You change one view or many at once, always through a wizard with a preview. Columns can be dragged, and the filter is a tree of And and Or groups with conditions on related records. Before publishing, the console checks whether other people still have drafts on the table, because a publish takes them along. Every run is logged and can be undone.</p>
+          <ul><li>Writes only in its own environment and only into a working solution</li><li>Data sample with the new query</li><li>Jump from Column Retirement</li></ul>
+          <figure class="shot">
+            <img src="../assets/screenshots/views.webp" width="1600" height="1049" loading="lazy" decoding="async" alt="Screenshot: The views of a project table with their findings, next to them the filter, sorting and related tables of the selected view.">
+            <figcaption>The views of a project table with their findings, next to them the filter, sorting and related tables of the selected view.</figcaption>
+          </figure>
+        </article>
+
         <article class="feat wide" id="data-transfer">
           <h3>Data Transfer <span class="gate">Deployment Manager</span></h3>
           <p>The Configuration Data Transfer Hub moves configuration data between environments. A package consists of target environments and an order. An entry consists of a source environment, table, filter and columns, defined either through a system view or directly as FetchXML with a preview and row count. Then comes record matching, either by GUID or by up to five business columns, and the question of what happens to target rows that the source no longer delivers.</p>
           <p>Execution never happens in the app's session. It runs in cloud flows that are installed alongside the app. The <em>Write plan</em> section shows in advance, per column, what the executor will do with it: copy it, bind it as a reference or skip it with a reason. It also names the awkward cases, such as references that get dropped, or lookups to tables that the package doesn't transport at all or only transports later. An empty plan blocks saving.</p>
-          <ul><li>Dry run that counts and logs but writes nothing</li><li>Start immediately or schedule</li><li>Recurring schedules</li><li>Delta transfer per target environment</li><li>Result log fills up while the run is in progress</li><li>Row limit is reported instead of writing partially</li></ul>
+          <ul><li>Dry run that counts and logs but writes nothing</li><li>Visual filter next to the FetchXML</li><li>Its own connection per target environment</li><li>Masked columns are left out</li><li>Immediately, scheduled or recurring</li><li>Delta transfer per target environment</li><li>Row limit is reported instead of writing partially</li></ul>
           <figure class="shot">
-            <img src="../assets/screenshots/data-transfer.webp" width="1600" height="843" loading="lazy" decoding="async" alt="Screenshot: A transfer package with its entries and the result of the last run per target environment.">
+            <img src="../assets/screenshots/data-transfer.webp" width="1600" height="874" loading="lazy" decoding="async" alt="Screenshot: A transfer package with its entries and the result of the last run per target environment.">
             <figcaption>A transfer package with its entries and the result of the last run per target environment.</figcaption>
           </figure>
         </article>
@@ -602,7 +669,7 @@
 
         <article class="panel" id="berechtigungen">
           <h3>Permissions</h3>
-          <p>The app has two levels. Workbench, Merge, Release Notes for reading, Timeline, Plugin Traces and the link collection are open to all users. Everything else requires a configurable security role that has to be assigned to the user directly. Locked menu items stay visible, but they are grayed out and labeled as locked.</p>
+          <p>The app has two levels. Workbench, Merge, Release Planning, Deployment Order and Release Notes for reading, Timeline, Plugin Traces and the link collection are open to all users. Everything else requires a configurable security role that has to be assigned to the user directly. Locked menu items stay visible, but they are grayed out and labeled as locked.</p>
           <p>Write actions ask for confirmation, and where an action hits the production environment, the prompt is deliberately much stricter than elsewhere. Where the app writes through the connector, for example when retiring a column, every change is confirmed by reading it back.</p>
         </article>
 
@@ -614,7 +681,8 @@
 
         <article class="panel" id="oberflaeche">
           <h3>Interface</h3>
-          <p>Built like a Dynamics 365 app: a header bar with the logo on the left and a status indicator on the right, and below it a sidebar that runs the full height. Since November 2026 the interface is light and quiet. Color now stands only for a state and for the one primary action, not for decoration. Navigation is split into four groups, and exactly one of them is open at any time, because 23 entries wouldn't fit on a laptop screen otherwise. Which group is open follows the active workspace automatically.</p>
+          <p>Built like a Dynamics 365 app: a header bar with the logo on the left and a status indicator on the right, and below it a sidebar that runs the full height. Since December 2026 all workspaces use the same colors, tables, filters and tabs. Color stands only for a state and for the one primary action, not for decoration. Navigation is split into five groups, and exactly one of them is open at any time, because 27 entries wouldn't fit on a laptop screen otherwise. Which group is open follows the active workspace automatically.</p>
+          <p>A jump bar (Ctrl+K) finds workspaces, working solutions, actions and environment links and, if you want, every component in all working solutions. A menu at the top left switches to the other Code Apps in the same environment.</p>
           <p>The header bar holds two kinds of help: an introduction for new colleagues that explains the path from solution to merge, and a reference that opens at the workspace you are in. Its table of contents follows the order of the menu, so it can't drift from the app.</p>
         </article>
 

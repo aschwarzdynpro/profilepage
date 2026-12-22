@@ -178,7 +178,7 @@
 
 <section class="head">
   <div class="wrap">
-    <span class="kicker">Solution Administration Console · Teil 3 von 4</span>
+    <span class="kicker">Solution Administration Console · Teil 3 von 5</span>
     <h1>Wer darf was, und was tut das System gerade</h1>
     <p class="deck">Im Juli kamen die Fragen aus dem Betrieb dazu. Plugin-Fehler, die niemand sieht. Sicherheitsrollen, deren Wirkung niemand sicher benennen kann. Flows, die in PROD aus sind, und niemand weiß, seit wann.</p>
     <div class="byline"><span>Von <b>Andy Schwarz</b></span><span>10. August 2026</span><span>6 Minuten Lesezeit</span></div>
@@ -204,7 +204,7 @@
 <p>Für Berechtigungen gab es vorher eine Excel-Matrix, die jemand einmal aus den Rollen abgeschrieben hatte, und den Security Role Explorer in der XrmToolBox, mit dem man eine Rolle ansieht. Die Frage, die im Projekt gestellt wird, ist aber eine andere: Was darf dieser Benutzer tatsächlich, über alle seine Rollen, direkt und über Teams vererbt? Und umgekehrt: Wer darf eigentlich diese Tabelle löschen?</p>
 <p>Der Role Analyzer beantwortet beides. Er arbeitet auf einem zwischengespeicherten Abbild des Sicherheitsmodells, weil es bei einem mittelgroßen Tenant knapp dreihundert Rollen sind, davon rund zweihundertfünfzig mitgeliefert. Er zeigt die Matrix aus Rolle, Tabelle und Privileg mit Tiefe, die effektiven Rechte eines Benutzers mit Herkunftspfad, die umgekehrte Suche und Hygiene-Befunde wie nicht zugewiesene Rollen. Die Team-Vererbung war der schwierige Teil: Die Abfrage über Teams braucht verschachtelte Bedingungen, die der Dienst nicht immer mag, deshalb laufen direkte und vererbte Zuweisung als zwei getrennte Abfragen. Scheitert die zweite, fehlt die Vererbung, aber die direkte Prüfung bleibt richtig.</p>
 <figure class="shot">
-  <img src="../../assets/screenshots/role-analyzer.webp" width="1600" height="1047" loading="lazy" decoding="async" alt="Bildschirmfoto: Effektive Rechte eines Benutzers, je Privileg mit Tiefe und Herkunft aus direkten und über Teams vererbten Rollen.">
+  <img src="../../assets/screenshots/role-analyzer.webp" width="1600" height="1050" loading="lazy" decoding="async" alt="Bildschirmfoto: Effektive Rechte eines Benutzers, je Privileg mit Tiefe und Herkunft aus direkten und über Teams vererbten Rollen.">
   <figcaption>Effektive Rechte eines Benutzers, je Privileg mit Tiefe und Herkunft aus direkten und über Teams vererbten Rollen. Die Filterleiste darüber kam später, siehe Nachtrag.</figcaption>
 </figure>
 <p>Der Role Analyzer war Ende Juli für eine Woche aus der App, weil er das Bundle um 120 Kilobyte vergrößerte und der Erststart darunter litt. Am 4. August kam er zurück, diesmal nachgeladen, wenn man ihn öffnet. Meine Annahme, dass der Code-App-Player nachgeladene Chunks nicht ausliefert, war falsch, und das habe ich erst an diesem Tag geprüft statt geglaubt.</p>
@@ -233,7 +233,7 @@
 
 <section class="series" aria-label="Alle Teile der Serie">
   <span class="kicker">Solution Administration Console, alle Teile</span>
-  <ol><li><a href="../admin-console-1-working-solutions/"><i>01</i><b>Eine Solution je Work Item, und dann der Merge</b></a></li><li><a href="../admin-console-2-vor-dem-import/"><i>02</i><b>Warum Importe scheitern, und wie man es vorher sieht</b></a></li><li class="now"><a href="../admin-console-3-betrieb/"><i>03</i><b>Wer darf was, und was tut das System gerade</b></a></li><li><a href="../admin-console-4-datentransfer/"><i>04</i><b>Konfigurationsdaten bewegen, und aus dem Werkzeug ein Produkt machen</b></a></li></ol>
+  <ol><li><a href="../admin-console-1-working-solutions/"><i>01</i><b>Eine Solution je Work Item, und dann der Merge</b></a></li><li><a href="../admin-console-2-vor-dem-import/"><i>02</i><b>Warum Importe scheitern, und wie man es vorher sieht</b></a></li><li class="now"><a href="../admin-console-3-betrieb/"><i>03</i><b>Wer darf was, und was tut das System gerade</b></a></li><li><a href="../admin-console-4-datentransfer/"><i>04</i><b>Konfigurationsdaten bewegen, und aus dem Werkzeug ein Produkt machen</b></a></li><li><a href="../admin-console-5-release-planning/"><i>05</i><b>Ein eiliges Release, und die halbe Arbeit der anderen reist mit</b></a></li></ol>
 </section>
 
   </div>

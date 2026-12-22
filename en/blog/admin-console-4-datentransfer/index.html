@@ -166,7 +166,7 @@
 
 <section class="head">
   <div class="wrap">
-    <span class="kicker">Solution Administration Console · Part 4 of 4</span>
+    <span class="kicker">Solution Administration Console · Part 4 of 5</span>
     <h1>Moving configuration data, and turning the tool into a product</h1>
     <p class="deck">I used the Configuration Migration Tool on every project and liked it on none. And a tool that runs at one customer is not yet a product.</p>
     <div class="byline"><span>By <b>Andy Schwarz</b></span><span>September 21, 2026</span><span>6 min read</span></div>
@@ -187,7 +187,7 @@
 <p>July 23 was the densest day of the whole project, 37 commits. In the morning a transfer was planned as an external pipeline, by evening it ran as a cloud flow that is installed with the app. The idea: the console describes a transfer package, with target environments and order, and in it entries made of source environment, table, filter and columns, either through a system view or directly as FetchXML with preview and row count. Then record matching by GUID or by up to five business columns, and the question of what happens to target rows the source no longer delivers. Nothing is ever executed in the app's session. A click on Run puts a row into a queue, and the flow picks it up.</p>
 <p>The first executor needed 86 seconds for thirty rows. The third version, without variables, 37 seconds, the fourth, with one parent flow per run and one child flow per entry, ten. Along the way you get to know the flow engine: a variable cannot reference itself, nested loops always run sequentially, and a FetchXML query returns exactly 5000 rows, no matter what you set. The last one is dangerous. A truncated read with deletion of orphaned rows turned on would have deleted everything in the target above the limit. So when the executor hits the limit, it aborts and writes nothing, instead of writing partially.</p>
 <figure class="shot">
-  <img src="../../../assets/screenshots/data-transfer.webp" width="1600" height="833" loading="lazy" decoding="async" alt="Screenshot: A transfer package with its entries and the result of the last run per target environment.">
+  <img src="../../../assets/screenshots/data-transfer.webp" width="1600" height="874" loading="lazy" decoding="async" alt="Screenshot: A transfer package with its entries and the result of the last run per target environment.">
   <figcaption>A transfer package with its entries and the result of the last run per target environment. The Write Plan per column is fixed before the first run.</figcaption>
 </figure>
 <p>Since early August every entry shows its Write Plan in advance: for each column, whether the executor copies it, binds it as a reference, or skips it with a reason, for example a lookup to a table the package does not transport at all, or only later. An empty plan blocks saving. On top of that came dry runs, scheduling, recurring schedules and delta transfers with a watermark per target environment, so that a run that arrives in UAT and fails in PROD does not skip PROD forever. The watermark is the read time minus two minutes, which covers clock drift and rows that change during the run.</p>
@@ -213,7 +213,7 @@
 
 <section class="series" aria-label="All parts of the series">
   <span class="kicker">Solution Administration Console, all parts</span>
-  <ol><li><a href="../admin-console-1-working-solutions/"><i>01</i><b>One solution per work item, and then the merge</b></a></li><li><a href="../admin-console-2-vor-dem-import/"><i>02</i><b>Why imports fail, and how to see it coming</b></a></li><li><a href="../admin-console-3-betrieb/"><i>03</i><b>Who can do what, and what the system is doing right now</b></a></li><li class="now"><a href="../admin-console-4-datentransfer/"><i>04</i><b>Moving configuration data, and turning the tool into a product</b></a></li></ol>
+  <ol><li><a href="../admin-console-1-working-solutions/"><i>01</i><b>One solution per work item, and then the merge</b></a></li><li><a href="../admin-console-2-vor-dem-import/"><i>02</i><b>Why imports fail, and how to see it coming</b></a></li><li><a href="../admin-console-3-betrieb/"><i>03</i><b>Who can do what, and what the system is doing right now</b></a></li><li class="now"><a href="../admin-console-4-datentransfer/"><i>04</i><b>Moving configuration data, and turning the tool into a product</b></a></li><li><a href="../admin-console-5-release-planning/"><i>05</i><b>An urgent release, and everyone else’s unfinished work comes along</b></a></li></ol>
 </section>
 
   </div>

@@ -166,7 +166,7 @@
 
 <section class="head">
   <div class="wrap">
-    <span class="kicker">Solution Administration Console · Part 3 of 4</span>
+    <span class="kicker">Solution Administration Console · Part 3 of 5</span>
     <h1>Who can do what, and what the system is doing right now</h1>
     <p class="deck">In July the questions from operations arrived. Plugin errors nobody sees. Security roles whose effect nobody can state with certainty. Flows that are off in PROD, and nobody knows since when.</p>
     <div class="byline"><span>By <b>Andy Schwarz</b></span><span>August 10, 2026</span><span>7 min read</span></div>
@@ -192,7 +192,7 @@
 <p>For permissions there used to be an Excel matrix that someone had once copied from the roles, and the Security Role Explorer in XrmToolBox, which lets you look at a single role. But the question asked on the project is a different one: what can this user actually do, across all of their roles, directly and inherited through teams? And the other way round: who can actually delete this table?</p>
 <p>The Role Analyzer answers both. It works on a cached snapshot of the security model, because a mid-sized tenant has close to three hundred roles, about two hundred fifty of them out of the box. It shows the matrix of role, table and privilege with depth, a user's effective rights with the path they come from, the reverse lookup, and hygiene findings such as unassigned roles. Team inheritance was the hard part: the query across teams needs nested conditions the service does not always like, so direct and inherited assignment run as two separate queries. If the second one fails, the inheritance is missing, but the direct check stays correct.</p>
 <figure class="shot">
-  <img src="../../../assets/screenshots/role-analyzer.webp" width="1600" height="1047" loading="lazy" decoding="async" alt="Screenshot: Effective rights of a user, per privilege with depth and origin from direct roles and roles inherited through teams.">
+  <img src="../../../assets/screenshots/role-analyzer.webp" width="1600" height="1050" loading="lazy" decoding="async" alt="Screenshot: Effective rights of a user, per privilege with depth and origin from direct roles and roles inherited through teams.">
   <figcaption>Effective rights of a user, per privilege with depth and origin from direct roles and roles inherited through teams. The filter bar above it came later, see the addendum.</figcaption>
 </figure>
 <p>At the end of July the Role Analyzer was out of the app for a week, because it added 120 kilobytes to the bundle and the first start suffered. On August 4 it came back, this time loaded when you open it. My assumption that the Code App player does not serve lazy-loaded chunks was wrong, and only on that day did I check it instead of believing it.</p>
@@ -221,7 +221,7 @@
 
 <section class="series" aria-label="All parts of the series">
   <span class="kicker">Solution Administration Console, all parts</span>
-  <ol><li><a href="../admin-console-1-working-solutions/"><i>01</i><b>One solution per work item, and then the merge</b></a></li><li><a href="../admin-console-2-vor-dem-import/"><i>02</i><b>Why imports fail, and how to see it coming</b></a></li><li class="now"><a href="../admin-console-3-betrieb/"><i>03</i><b>Who can do what, and what the system is doing right now</b></a></li><li><a href="../admin-console-4-datentransfer/"><i>04</i><b>Moving configuration data, and turning the tool into a product</b></a></li></ol>
+  <ol><li><a href="../admin-console-1-working-solutions/"><i>01</i><b>One solution per work item, and then the merge</b></a></li><li><a href="../admin-console-2-vor-dem-import/"><i>02</i><b>Why imports fail, and how to see it coming</b></a></li><li class="now"><a href="../admin-console-3-betrieb/"><i>03</i><b>Who can do what, and what the system is doing right now</b></a></li><li><a href="../admin-console-4-datentransfer/"><i>04</i><b>Moving configuration data, and turning the tool into a product</b></a></li><li><a href="../admin-console-5-release-planning/"><i>05</i><b>An urgent release, and everyone else’s unfinished work comes along</b></a></li></ol>
 </section>
 
   </div>

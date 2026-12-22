@@ -178,7 +178,7 @@
 
 <section class="head">
   <div class="wrap">
-    <span class="kicker">Solution Administration Console · Teil 4 von 4</span>
+    <span class="kicker">Solution Administration Console · Teil 4 von 5</span>
     <h1>Konfigurationsdaten bewegen, und aus dem Werkzeug ein Produkt machen</h1>
     <p class="deck">Das Configuration Migration Tool habe ich in jedem Projekt benutzt und in keinem gemocht. Und ein Werkzeug, das bei einem Kunden läuft, ist noch kein Produkt.</p>
     <div class="byline"><span>Von <b>Andy Schwarz</b></span><span>21. September 2026</span><span>6 Minuten Lesezeit</span></div>
@@ -199,7 +199,7 @@
 <p>Der 23. Juli war der dichteste Tag im ganzen Projekt, 37 Commits. Am Morgen war ein Transfer als externe Pipeline geplant, am Abend lief er als Cloud Flow, der mit der App installiert wird. Die Idee: Die Konsole beschreibt ein Transfer-Paket, Zielumgebungen und Reihenfolge, und darin Einträge aus Quellumgebung, Tabelle, Filter und Spalten, wahlweise über eine System-Ansicht oder direkt als FetchXML mit Vorschau und Zeilenzähler. Dazu das Record-Matching über die GUID oder bis zu fünf fachliche Spalten, und die Frage, was mit Zielzeilen passiert, die die Quelle nicht mehr liefert. Ausgeführt wird nie in der Sitzung der App. Ein Klick auf Run legt eine Zeile in eine Warteschlange, der Flow greift sie ab.</p>
 <p>Der erste Executor brauchte 86 Sekunden für dreißig Zeilen. Die dritte Fassung ohne Variablen 37 Sekunden, die vierte mit einem Eltern-Flow je Lauf und einem Kind-Flow je Eintrag zehn. Dabei lernt man die Flow-Engine kennen: Eine Variable darf sich nicht auf sich selbst beziehen, verschachtelte Schleifen laufen immer nacheinander, und eine FetchXML-Abfrage liefert genau 5000 Zeilen, egal was man einstellt. Das Letzte ist gefährlich. Ein abgeschnittener Lesevorgang mit eingeschaltetem Löschen verwaister Zeilen hätte im Ziel alles gelöscht, was oberhalb der Grenze lag. Der Executor bricht deshalb bei erreichter Grenze ab und schreibt nichts, statt teilweise zu schreiben.</p>
 <figure class="shot">
-  <img src="../../assets/screenshots/data-transfer.webp" width="1600" height="833" loading="lazy" decoding="async" alt="Bildschirmfoto: Ein Transfer-Paket mit seinen Einträgen und dem Ergebnis des letzten Laufs je Zielumgebung.">
+  <img src="../../assets/screenshots/data-transfer.webp" width="1600" height="874" loading="lazy" decoding="async" alt="Bildschirmfoto: Ein Transfer-Paket mit seinen Einträgen und dem Ergebnis des letzten Laufs je Zielumgebung.">
   <figcaption>Ein Transfer-Paket mit seinen Einträgen und dem Ergebnis des letzten Laufs je Zielumgebung. Der Write Plan je Spalte steht vor dem ersten Lauf fest.</figcaption>
 </figure>
 <p>Seit Anfang August zeigt jeder Eintrag vorab seinen Write Plan: je Spalte, ob der Executor sie kopiert, als Referenz bindet oder mit Begründung überspringt, zum Beispiel einen Lookup auf eine Tabelle, die das Paket gar nicht oder erst später transportiert. Ein leerer Plan blockiert das Speichern. Dazu kamen Probelauf, Terminierung, wiederkehrende Zeitpläne und Delta-Transfers mit einem Wasserstand je Zielumgebung, damit ein Lauf, der nach UAT ankommt und nach PROD scheitert, PROD nicht für immer überspringt. Der Wasserstand ist die Lesezeit minus zwei Minuten, das deckt Uhrenabweichungen und Zeilen ab, die während des Laufs geändert werden.</p>
@@ -225,7 +225,7 @@
 
 <section class="series" aria-label="Alle Teile der Serie">
   <span class="kicker">Solution Administration Console, alle Teile</span>
-  <ol><li><a href="../admin-console-1-working-solutions/"><i>01</i><b>Eine Solution je Work Item, und dann der Merge</b></a></li><li><a href="../admin-console-2-vor-dem-import/"><i>02</i><b>Warum Importe scheitern, und wie man es vorher sieht</b></a></li><li><a href="../admin-console-3-betrieb/"><i>03</i><b>Wer darf was, und was tut das System gerade</b></a></li><li class="now"><a href="../admin-console-4-datentransfer/"><i>04</i><b>Konfigurationsdaten bewegen, und aus dem Werkzeug ein Produkt machen</b></a></li></ol>
+  <ol><li><a href="../admin-console-1-working-solutions/"><i>01</i><b>Eine Solution je Work Item, und dann der Merge</b></a></li><li><a href="../admin-console-2-vor-dem-import/"><i>02</i><b>Warum Importe scheitern, und wie man es vorher sieht</b></a></li><li><a href="../admin-console-3-betrieb/"><i>03</i><b>Wer darf was, und was tut das System gerade</b></a></li><li class="now"><a href="../admin-console-4-datentransfer/"><i>04</i><b>Konfigurationsdaten bewegen, und aus dem Werkzeug ein Produkt machen</b></a></li><li><a href="../admin-console-5-release-planning/"><i>05</i><b>Ein eiliges Release, und die halbe Arbeit der anderen reist mit</b></a></li></ol>
 </section>
 
   </div>

@@ -166,7 +166,7 @@
 
 <section class="head">
   <div class="wrap">
-    <span class="kicker">Solution Administration Console · Part 1 of 4</span>
+    <span class="kicker">Solution Administration Console · Part 1 of 5</span>
     <h1>One solution per work item, and then the merge</h1>
     <p class="deck">Dataverse has no feature branches. What it has is unmanaged solutions, and if you create one per work item, you have forty of them after three months. The first version of the console was a tool to merge them back together.</p>
     <div class="byline"><span>By <b>Andy Schwarz</b></span><span>June 25, 2026</span><span>6 min read</span></div>
@@ -194,13 +194,13 @@
 <p>I made the first commit on June 10, 2026. Back then the app was called Solution Forge, and the name lasted one day. The core idea has not changed since: a <em>Working Solution</em> consists of a record with title, type, DevOps ID, owner and deployment status, and of the actual unmanaged solution that holds the components. Creating one creates both in a single step, and the unique name still follows the convention. Solutions that someone created by going around the tool stay visible and are sorted in by their name.</p>
 <p>That was the end of the Excel list. The Workbench shows the list with filters for feature, bug and release, and with search across title, unique name and DevOps ID. A toggle also searches the components of all open solutions, which answers the question I was asked most often on the project: which solution is this table in? The collision radar came on the second day. It loads the components of all open solutions and flags every one that sits in more than one. That is exactly where someone later overwrites someone else.</p>
 <figure class="shot">
-  <img src="../../../assets/screenshots/workbench.webp" width="1600" height="992" loading="lazy" decoding="async" alt="Screenshot: Workbench with an expanded row, components by type and the match against the DevOps work item.">
-  <figcaption>The Workbench with an expanded row. What used to be in the Excel list is now attached to the record. Sample data, no customer data.</figcaption>
+  <img src="../../../assets/screenshots/workbench.webp" width="1600" height="1322" loading="lazy" decoding="async" alt="Screenshot: Workbench with the detail open next to the list, showing life cycle and components by type.">
+  <figcaption>The Workbench with an open detail, shown in the December 2026 interface. What used to be in the Excel list is now attached to the record. Sample data, no customer data.</figcaption>
 </figure>
 <p>The merge picks a release solution as the target, then the feature and bug solutions, shows the component plan with conflicts and duplicates, and merges. Every run writes a history row with the components it added. Since June 22 the release notes are generated from this history, incrementally from the second time on. That was not a planned feature. The data was simply there.</p>
 <figure class="shot">
-  <img src="../../../assets/screenshots/merge.webp" width="1600" height="787" loading="lazy" decoding="async" alt="Screenshot: Merge in three steps, choosing the source solutions, choosing the target release, reviewing the component plan.">
-  <figcaption>Merge in three steps. The plan is there before the run, the history after it.</figcaption>
+  <img src="../../../assets/screenshots/merge.webp" width="1600" height="1258" loading="lazy" decoding="async" alt="Screenshot: Merge with target release and source solutions selected, and the component plan below.">
+  <figcaption>Merge: target, sources, plan. The plan is there before the run, the history after it.</figcaption>
 </figure>
 <p>On top of that came a cloud flow that writes the status of the work items back into the Working Solutions. If a work item is Done but its solution is still open, the list flags it. I had planned more DevOps integration, and a panel was already built. It failed on the tenant: the OAuth token came from my account's home tenant, the DevOps organization belonged to a different one, error TF400813, and a guest membership does not help there. The panel has been switched off since June 11 and is waiting for a service principal.</p>
 
@@ -222,7 +222,7 @@
 
 <section class="series" aria-label="All parts of the series">
   <span class="kicker">Solution Administration Console, all parts</span>
-  <ol><li class="now"><a href="../admin-console-1-working-solutions/"><i>01</i><b>One solution per work item, and then the merge</b></a></li><li><a href="../admin-console-2-vor-dem-import/"><i>02</i><b>Why imports fail, and how to see it coming</b></a></li><li><a href="../admin-console-3-betrieb/"><i>03</i><b>Who can do what, and what the system is doing right now</b></a></li><li><a href="../admin-console-4-datentransfer/"><i>04</i><b>Moving configuration data, and turning the tool into a product</b></a></li></ol>
+  <ol><li class="now"><a href="../admin-console-1-working-solutions/"><i>01</i><b>One solution per work item, and then the merge</b></a></li><li><a href="../admin-console-2-vor-dem-import/"><i>02</i><b>Why imports fail, and how to see it coming</b></a></li><li><a href="../admin-console-3-betrieb/"><i>03</i><b>Who can do what, and what the system is doing right now</b></a></li><li><a href="../admin-console-4-datentransfer/"><i>04</i><b>Moving configuration data, and turning the tool into a product</b></a></li><li><a href="../admin-console-5-release-planning/"><i>05</i><b>An urgent release, and everyone else’s unfinished work comes along</b></a></li></ol>
 </section>
 
   </div>
