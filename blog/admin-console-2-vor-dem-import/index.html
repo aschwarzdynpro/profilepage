@@ -178,7 +178,7 @@
 
 <section class="head">
   <div class="wrap">
-    <span class="kicker">Solution Administration Console · Teil 2 von 4</span>
+    <span class="kicker">Solution Administration Console · Teil 2 von 5</span>
     <h1>Warum Importe scheitern, und wie man es vorher sieht</h1>
     <p class="deck">Ein fehlgeschlagener Import nach PROD kostet einen Abend. Fast immer aus einem Grund, den man eine Stunde vorher hätte wissen können.</p>
     <div class="byline"><span>Von <b>Andy Schwarz</b></span><span>20. Juli 2026</span><span>5 Minuten Lesezeit</span></div>
@@ -204,17 +204,17 @@
 <h2>Erst die Abhängigkeiten, dann der Rest</h2>
 <p>Am 12. Juni kam der Dependency Check in die Konsole, heute heißt er <em>Deployment Readiness</em>. Er prüft eine Release-Solution gegen die Zielumgebung mit derselben Aktion, die Dataverse selbst beim Import nutzt, und listet, was dort gebraucht wird, aber weder mitkommt noch vorhanden ist. Je Fund gibt es „Add to Solution", um die fehlende Komponente direkt aufzunehmen. Das ist das Zehn-Sekunden-Gegenstück zu dem Abend.</p>
 <figure class="shot">
-  <img src="../../assets/screenshots/readiness.webp" width="1600" height="844" loading="lazy" decoding="async" alt="Bildschirmfoto: Deployment Readiness, getrennt ausgewiesen, was im Ziel fehlt und was sich von hier aus nicht prüfen lässt.">
+  <img src="../../assets/screenshots/readiness.webp" width="1600" height="1386" loading="lazy" decoding="async" alt="Bildschirmfoto: Deployment Readiness, getrennt ausgewiesen, was im Ziel fehlt und was sich von hier aus nicht prüfen lässt.">
   <figcaption>Getrennt ausgewiesen: was im Ziel fehlt und den Import scheitern lässt, und was sich von hier aus nicht prüfen lässt. Beides ist nicht grün.</figcaption>
 </figure>
 <p>In derselben Woche kamen der Vergleich der Prozesse über alle Umgebungen, der Layer Inspector und das App Sharing dazu, zuerst als eigene Reiter, seit dem 20. Juni gebündelt unter <em>Analyze</em>: ein Klick, ein Durchlauf gegen das Ziel, und das Ergebnis verdichtet zu einem Risk Score von 0 bis 100 mit einer Tabelle der Befunde darunter. Über die Zahl kann man streiten. Über die Tabelle nicht.</p>
 <figure class="shot">
-  <img src="../../assets/screenshots/analyze.webp" width="1600" height="1214" loading="lazy" decoding="async" alt="Bildschirmfoto: Analyze, ein Durchlauf verdichtet zu Risk Score, Befunden nach Schweregrad, Empfehlungen und Readiness-Matrix.">
+  <img src="../../assets/screenshots/analyze.webp" width="1600" height="994" loading="lazy" decoding="async" alt="Bildschirmfoto: Analyze, ein Durchlauf verdichtet zu Score, Stand je Prüfung, nächsten Schritten und Befunden nach Schweregrad.">
   <figcaption>Analyze nach einem Durchlauf. Die Einzelprüfungen stehen als Reiter daneben und teilen sich die oben gewählte Release-Solution.</figcaption>
 </figure>
 <p>Nach dem Import kommt die <em>Import History</em>, seit dem 5. Juli. Sie zeigt die Importe einer Umgebung und parst beim Aufklappen das Log. Aus dem Fehlertext wird eine Tabelle: links die Komponente, die im Ziel fehlt, samt übergeordnetem Objekt und Herkunfts-Solution, rechts die importierte Komponente, die sie braucht. Das ist genau die Tabelle, die ich früher in Excel von Hand gebaut habe, nur dass sie jetzt in zwei Sekunden da ist.</p>
 <figure class="shot">
-  <img src="../../assets/screenshots/import-history.webp" width="1600" height="888" loading="lazy" decoding="async" alt="Bildschirmfoto: Ein fehlgeschlagener Import, aufgeklappt, links die im Ziel fehlende Komponente, rechts die, die sie braucht.">
+  <img src="../../assets/screenshots/import-history.webp" width="1600" height="787" loading="lazy" decoding="async" alt="Bildschirmfoto: Ein fehlgeschlagener Import, aufgeklappt, links die im Ziel fehlende Komponente, rechts die, die sie braucht.">
   <figcaption>Ein fehlgeschlagener Import, aufgeklappt. Das schwere Log wird erst beim Aufklappen geladen.</figcaption>
 </figure>
 <p>Am selben Tag kam <em>Env Config</em>: Environment Variables und Connection References über alle Umgebungen nebeneinander, gematcht über den Namen, mit den drei typischen Lücken markiert. Je Connection Reference steht, wie viele Flows sie nutzen, getrennt nach aktiv und inaktiv. Eine Referenz mit null Flows ist verwaist und darf raus.</p>
@@ -236,7 +236,7 @@
 
 <section class="series" aria-label="Alle Teile der Serie">
   <span class="kicker">Solution Administration Console, alle Teile</span>
-  <ol><li><a href="../admin-console-1-working-solutions/"><i>01</i><b>Eine Solution je Work Item, und dann der Merge</b></a></li><li class="now"><a href="../admin-console-2-vor-dem-import/"><i>02</i><b>Warum Importe scheitern, und wie man es vorher sieht</b></a></li><li><a href="../admin-console-3-betrieb/"><i>03</i><b>Wer darf was, und was tut das System gerade</b></a></li><li><a href="../admin-console-4-datentransfer/"><i>04</i><b>Konfigurationsdaten bewegen, und aus dem Werkzeug ein Produkt machen</b></a></li></ol>
+  <ol><li><a href="../admin-console-1-working-solutions/"><i>01</i><b>Eine Solution je Work Item, und dann der Merge</b></a></li><li class="now"><a href="../admin-console-2-vor-dem-import/"><i>02</i><b>Warum Importe scheitern, und wie man es vorher sieht</b></a></li><li><a href="../admin-console-3-betrieb/"><i>03</i><b>Wer darf was, und was tut das System gerade</b></a></li><li><a href="../admin-console-4-datentransfer/"><i>04</i><b>Konfigurationsdaten bewegen, und aus dem Werkzeug ein Produkt machen</b></a></li><li><a href="../admin-console-5-release-planning/"><i>05</i><b>Ein eiliges Release, und die halbe Arbeit der anderen reist mit</b></a></li></ol>
 </section>
 
   </div>

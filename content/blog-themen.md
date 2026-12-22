@@ -14,3 +14,5 @@ nur mit neuen Fakten erneut vorgeschlagen.
 - 01.10.2026 Schedule Board Manager Teil 1: Kopie, Editor, Filterlayout, Freigaben (`schedule-board-1-kopie-und-filter`), veröffentlicht 05.10. auf Zuruf
 - 02.10.2026 Schedule Board Manager Teil 2: Darstellung, Baukasten, Export/Import (`schedule-board-2-vorschau-und-transfer`), veröffentlicht 05.10. auf Zuruf
 - 30.11.2026 Service Trail: Case-Verlauf, Job-Erkennung, E-Mail-Eingang und ARC, Live-Lage, Anhang der Konsole (`service-trail`), auf Zuruf
+- 10.12.2026 Konsole Teil 5: Release Planning, Träger-Solutions und Merge back (`admin-console-5-release-planning`), auf Zuruf
+- 22.12.2026 Layer Updater: schneller Weg nach Test, Messplan (`schnell-nach-test`), auf Zuruf, aus den Entwürfen in PR 17 und 18

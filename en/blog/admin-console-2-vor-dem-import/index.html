@@ -166,7 +166,7 @@
 
 <section class="head">
   <div class="wrap">
-    <span class="kicker">Solution Administration Console · Part 2 of 4</span>
+    <span class="kicker">Solution Administration Console · Part 2 of 5</span>
     <h1>Why imports fail, and how to see it coming</h1>
     <p class="deck">A failed import into PROD costs you an evening. Almost always for a reason you could have known an hour earlier.</p>
     <div class="byline"><span>By <b>Andy Schwarz</b></span><span>July 20, 2026</span><span>5 min read</span></div>
@@ -192,17 +192,17 @@
 <h2>Dependencies first, then the rest</h2>
 <p>On June 12 the Dependency Check went into the console, and today it is called <em>Deployment Readiness</em>. It checks a release solution against the target environment with the same action Dataverse itself uses during an import, and lists what is needed there but neither comes along nor already exists. Every finding has “Add to Solution” to pull the missing component in directly. That is the ten-second counterpart to the evening.</p>
 <figure class="shot">
-  <img src="../../../assets/screenshots/readiness.webp" width="1600" height="844" loading="lazy" decoding="async" alt="Screenshot: Deployment Readiness, showing separately what is missing in the target and what cannot be checked from here.">
+  <img src="../../../assets/screenshots/readiness.webp" width="1600" height="1386" loading="lazy" decoding="async" alt="Screenshot: Deployment Readiness, showing separately what is missing in the target and what cannot be checked from here.">
   <figcaption>Shown separately: what is missing in the target and makes the import fail, and what cannot be checked from here. Neither is green.</figcaption>
 </figure>
 <p>The same week brought the comparison of processes across all environments, the Layer Inspector and App Sharing, first as separate tabs, and since June 20 bundled under <em>Analyze</em>: one click, one run against the target, and the result condensed into a risk score from 0 to 100 with a table of findings underneath. You can argue about the number. Not about the table.</p>
 <figure class="shot">
-  <img src="../../../assets/screenshots/analyze.webp" width="1600" height="1214" loading="lazy" decoding="async" alt="Screenshot: Analyze, one run condensed into a risk score, findings by severity, recommendations and a readiness matrix.">
+  <img src="../../../assets/screenshots/analyze.webp" width="1600" height="994" loading="lazy" decoding="async" alt="Screenshot: Analyze, one run condensed into a score, the state of each check, next steps and findings by severity.">
   <figcaption>Analyze after a run. The individual checks sit next to it as tabs and share the release solution selected at the top.</figcaption>
 </figure>
 <p>After the import comes <em>Import History</em>, since July 5. It shows the imports of an environment and parses the log when you expand one. The error text becomes a table: on the left the component missing in the target, with its parent object and source solution, on the right the imported component that needs it. That is exactly the table I used to build by hand in Excel, except that now it is there in two seconds.</p>
 <figure class="shot">
-  <img src="../../../assets/screenshots/import-history.webp" width="1600" height="888" loading="lazy" decoding="async" alt="Screenshot: A failed import, expanded, on the left the component missing in the target, on the right the one that needs it.">
+  <img src="../../../assets/screenshots/import-history.webp" width="1600" height="787" loading="lazy" decoding="async" alt="Screenshot: A failed import, expanded, on the left the component missing in the target, on the right the one that needs it.">
   <figcaption>A failed import, expanded. The heavy log only loads when you expand it.</figcaption>
 </figure>
 <p><em>Env Config</em> came the same day: environment variables and connection references across all environments side by side, matched by name, with the three typical gaps flagged. For each connection reference it shows how many flows use it, split into active and inactive. A reference with zero flows is orphaned and can go.</p>
@@ -224,7 +224,7 @@
 
 <section class="series" aria-label="All parts of the series">
   <span class="kicker">Solution Administration Console, all parts</span>
-  <ol><li><a href="../admin-console-1-working-solutions/"><i>01</i><b>One solution per work item, and then the merge</b></a></li><li class="now"><a href="../admin-console-2-vor-dem-import/"><i>02</i><b>Why imports fail, and how to see it coming</b></a></li><li><a href="../admin-console-3-betrieb/"><i>03</i><b>Who can do what, and what the system is doing right now</b></a></li><li><a href="../admin-console-4-datentransfer/"><i>04</i><b>Moving configuration data, and turning the tool into a product</b></a></li></ol>
+  <ol><li><a href="../admin-console-1-working-solutions/"><i>01</i><b>One solution per work item, and then the merge</b></a></li><li class="now"><a href="../admin-console-2-vor-dem-import/"><i>02</i><b>Why imports fail, and how to see it coming</b></a></li><li><a href="../admin-console-3-betrieb/"><i>03</i><b>Who can do what, and what the system is doing right now</b></a></li><li><a href="../admin-console-4-datentransfer/"><i>04</i><b>Moving configuration data, and turning the tool into a product</b></a></li><li><a href="../admin-console-5-release-planning/"><i>05</i><b>An urgent release, and everyone else’s unfinished work comes along</b></a></li></ol>
 </section>
 
   </div>

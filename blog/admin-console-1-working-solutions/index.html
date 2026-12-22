@@ -178,7 +178,7 @@
 
 <section class="head">
   <div class="wrap">
-    <span class="kicker">Solution Administration Console · Teil 1 von 4</span>
+    <span class="kicker">Solution Administration Console · Teil 1 von 5</span>
     <h1>Eine Solution je Work Item, und dann der Merge</h1>
     <p class="deck">Feature-Branches gibt es in Dataverse nicht. Was es gibt, sind unmanaged Solutions, und wer je Work Item eine anlegt, hat nach drei Monaten vierzig davon. Die erste Fassung der Konsole war ein Werkzeug, um die wieder zusammenzuführen.</p>
     <div class="byline"><span>Von <b>Andy Schwarz</b></span><span>25. Juni 2026</span><span>5 Minuten Lesezeit</span></div>
@@ -206,13 +206,13 @@
 <p>Am 10. Juni 2026 habe ich den ersten Commit gemacht. Die App hieß damals Solution Forge, der Name hielt einen Tag. Die Kernidee hat sich seitdem nicht geändert: Eine <em>Working Solution</em> besteht aus einem Datensatz mit Titel, Typ, DevOps-ID, Owner und Deployment-Status, und aus der echten unmanaged Solution, die die Komponenten trägt. Beim Anlegen entsteht beides in einem Schritt, der Unique Name folgt weiter der Konvention. Solutions, die jemand am Werkzeug vorbei angelegt hat, bleiben sichtbar und werden über den Namen eingeordnet.</p>
 <p>Damit war die Excel-Liste weg. Die Workbench zeigt die Liste mit Filter nach Feature, Bug und Release, mit Suche über Titel, Unique Name und DevOps-ID. Ein Schalter durchsucht zusätzlich die Komponenten aller offenen Solutions, und damit ist die Frage beantwortet, die mir im Projekt am häufigsten gestellt wurde: In welcher Solution steckt diese Tabelle? Das Kollisions-Radar kam am zweiten Tag dazu. Es lädt die Komponenten aller offenen Solutions und markiert jede, die in mehr als einer steckt. Genau dort überschreibt später jemand jemanden.</p>
 <figure class="shot">
-  <img src="../../assets/screenshots/workbench.webp" width="1600" height="992" loading="lazy" decoding="async" alt="Bildschirmfoto: Workbench mit aufgeklappter Zeile, Komponenten nach Typ und dem Abgleich mit dem DevOps-Work-Item.">
-  <figcaption>Die Workbench mit aufgeklappter Zeile. Was früher in der Excel-Liste stand, hängt jetzt am Datensatz. Beispieldaten, keine Kundendaten.</figcaption>
+  <img src="../../assets/screenshots/workbench.webp" width="1600" height="1322" loading="lazy" decoding="async" alt="Bildschirmfoto: Workbench mit geöffnetem Detail neben der Liste, darin Lebenszyklus und Komponenten nach Typ.">
+  <figcaption>Die Workbench mit geöffnetem Detail, hier in der Oberfläche vom Dezember 2026. Was früher in der Excel-Liste stand, hängt jetzt am Datensatz. Beispieldaten, keine Kundendaten.</figcaption>
 </figure>
 <p>Der Merge wählt eine Release-Solution als Ziel, dann die Feature- und Bug-Solutions, zeigt den Komponentenplan mit Konflikten und Duplikaten, und führt zusammen. Jeder Lauf schreibt eine Historienzeile mit den hinzugefügten Komponenten. Aus dieser Historie entstehen seit dem 22. Juni die Release Notes, ab dem zweiten Mal inkrementell. Das war kein geplantes Feature. Die Daten lagen einfach da.</p>
 <figure class="shot">
-  <img src="../../assets/screenshots/merge.webp" width="1600" height="787" loading="lazy" decoding="async" alt="Bildschirmfoto: Merge in drei Schritten, Quell-Solutions wählen, Ziel-Release wählen, Komponentenplan prüfen.">
-  <figcaption>Merge in drei Schritten. Der Plan steht vor dem Lauf, die Historie nach dem Lauf.</figcaption>
+  <img src="../../assets/screenshots/merge.webp" width="1600" height="1258" loading="lazy" decoding="async" alt="Bildschirmfoto: Merge, Ziel-Release und Quell-Solutions gewählt, darunter der Komponentenplan.">
+  <figcaption>Merge: Ziel, Quellen, Plan. Der Plan steht vor dem Lauf, die Historie nach dem Lauf.</figcaption>
 </figure>
 <p>Dazu kam ein Cloud Flow, der den Status der Work Items zurück in die Working Solutions schreibt. Steht ein Work Item auf Done, die Solution ist aber noch offen, markiert die Liste das. Mehr Integration mit DevOps hatte ich geplant, ein Panel war schon gebaut. Es scheiterte am Tenant: Das OAuth-Token kam aus dem Heimat-Tenant meines Kontos, die DevOps-Organisation hing an einem anderen, Fehler TF400813, eine Gastmitgliedschaft hilft da nicht. Das Panel ist seit dem 11. Juni abgeschaltet und wartet auf einen Service Principal.</p>
 
@@ -234,7 +234,7 @@
 
 <section class="series" aria-label="Alle Teile der Serie">
   <span class="kicker">Solution Administration Console, alle Teile</span>
-  <ol><li class="now"><a href="../admin-console-1-working-solutions/"><i>01</i><b>Eine Solution je Work Item, und dann der Merge</b></a></li><li><a href="../admin-console-2-vor-dem-import/"><i>02</i><b>Warum Importe scheitern, und wie man es vorher sieht</b></a></li><li><a href="../admin-console-3-betrieb/"><i>03</i><b>Wer darf was, und was tut das System gerade</b></a></li><li><a href="../admin-console-4-datentransfer/"><i>04</i><b>Konfigurationsdaten bewegen, und aus dem Werkzeug ein Produkt machen</b></a></li></ol>
+  <ol><li class="now"><a href="../admin-console-1-working-solutions/"><i>01</i><b>Eine Solution je Work Item, und dann der Merge</b></a></li><li><a href="../admin-console-2-vor-dem-import/"><i>02</i><b>Warum Importe scheitern, und wie man es vorher sieht</b></a></li><li><a href="../admin-console-3-betrieb/"><i>03</i><b>Wer darf was, und was tut das System gerade</b></a></li><li><a href="../admin-console-4-datentransfer/"><i>04</i><b>Konfigurationsdaten bewegen, und aus dem Werkzeug ein Produkt machen</b></a></li><li><a href="../admin-console-5-release-planning/"><i>05</i><b>Ein eiliges Release, und die halbe Arbeit der anderen reist mit</b></a></li></ol>
 </section>
 
   </div>

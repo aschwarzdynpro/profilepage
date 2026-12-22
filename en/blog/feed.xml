@@ -7,11 +7,25 @@
   <description>Workshop notes on Dynamics 365 and the Power Platform, alongside architecture analysis on AI, automation and enterprise applications.</description>
   <language>en-US</language>
   <item>
+    <title>Fast to test, controlled to production</title>
+    <link>https://dynamicspro.de/en/blog/schnell-nach-test/</link>
+    <guid isPermaLink="true">https://dynamicspro.de/en/blog/schnell-nach-test/</guid>
+    <pubDate>Tue, 22 Dec 2026 08:00:00 +0100</pubDate>
+    <description>The business wants to see the change today, the release is two weeks away. A small tool brings single working solutions to test without leaving extra solutions there. What it changes in solution.xml, where it ends, and how to measure how much longer the next full import takes because of it.</description>
+  </item>
+  <item>
     <title>Between cloud flow and AI agent: choosing the right automation architecture</title>
     <link>https://dynamicspro.de/en/blog/automatisierungsarchitektur/</link>
     <guid isPermaLink="true">https://dynamicspro.de/en/blog/automatisierungsarchitektur/</guid>
     <pubDate>Fri, 18 Dec 2026 08:00:00 +0100</pubDate>
     <description>When is a business rule sufficient, and when is AI worth it? Eight technologies compared, with a customer service example, cost estimates and a decision matrix for enterprise architects.</description>
+  </item>
+  <item>
+    <title>An urgent release, and everyone else’s unfinished work comes along</title>
+    <link>https://dynamicspro.de/en/blog/admin-console-5-release-planning/</link>
+    <guid isPermaLink="true">https://dynamicspro.de/en/blog/admin-console-5-release-planning/</guid>
+    <pubDate>Thu, 10 Dec 2026 08:00:00 +0100</pubDate>
+    <description>An urgent fix has to go to production, and the main solution holds the unfinished work of four others. The fifth part is about releases that ship only their own content, about a package that pretends to be another one, and about the upgrade that later deletes whatever nobody merged back.</description>
   </item>
   <item>
     <title>One case, a dozen tables and a job at one in the morning</title>
