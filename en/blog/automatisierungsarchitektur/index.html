@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="alternate" hreflang="de" href="https://dynamicspro.de/blog/automatisierungsarchitektur/">
+<link rel="alternate" hreflang="en" href="https://dynamicspro.de/en/blog/automatisierungsarchitektur/">
+<link rel="alternate" hreflang="x-default" href="https://dynamicspro.de/blog/automatisierungsarchitektur/">
+<title>Between cloud flow and AI agent: choosing the right automation architecture · DynamicsPro</title>
+<meta name="description" content="When is a business rule sufficient, and when is AI worth it? Eight technologies compared, with a customer service example, cost estimates and a decision matrix for enterprise architects.">
+<link rel="canonical" href="https://dynamicspro.de/en/blog/automatisierungsarchitektur/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#fbfaf7">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/favicon.svg">
+<link rel="alternate" type="application/rss+xml" title="DynamicsPro Blog" href="https://dynamicspro.de/en/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="DynamicsPro">
+<meta property="og:url" content="https://dynamicspro.de/en/blog/automatisierungsarchitektur/">
+<meta property="og:title" content="Between cloud flow and AI agent: choosing the right automation architecture">
+<meta property="og:description" content="When is a business rule sufficient, and when is AI worth it? Eight technologies compared, with a customer service example, cost estimates and a decision matrix for enterprise architects.">
+<meta property="og:image" content="https://dynamicspro.de/assets/og-en-blog.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-12-18">
+<meta property="article:author" content="Andy Schwarz">
+<link rel="preload" href="../../../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../assets/fonts/plex-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  /* Selbst gehostet (SIL Open Font License 1.1), kein Drittanbieter-Request */
+  @font-face{font-family:"Manrope";font-style:normal;font-weight:400 800;font-display:swap;src:url(../../../assets/fonts/manrope-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  @font-face{font-family:"Manrope";font-style:normal;font-weight:400 800;font-display:swap;src:url(../../../assets/fonts/manrope-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+  @font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:400 600;font-display:swap;src:url(../../../assets/fonts/plex-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  @font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:400 600;font-display:swap;src:url(../../../assets/fonts/plex-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+  @font-face{font-family:"IBM Plex Sans";font-style:italic;font-weight:400;font-display:swap;src:url(../../../assets/fonts/plex-italic-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  @font-face{font-family:"IBM Plex Sans";font-style:italic;font-weight:400;font-display:swap;src:url(../../../assets/fonts/plex-italic-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+  :root{
+    --paper:#fbfaf7;--paper-2:#f1efe9;--rule:#d8d4cc;--rule-2:#bdb7ac;
+    --ink:#1a1a1a;--ink-2:#444;--ink-3:#7a766f;--red:#b5342b;--red-soft:rgba(181,52,43,.08);
+    --display:"Manrope",system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;overflow-x:clip}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{font-family:var(--body);font-size:18px;line-height:1.7;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+  h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1.05;letter-spacing:-0.025em}
+  em{font-style:normal;font-weight:600;color:var(--ink)}
+  .wrap{width:min(1200px,100% - 3rem);margin-inline:auto}
+  .kicker{font-family:var(--display);font-weight:700;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+
+  /* Impressum-Leiste */
+  .nav{position:sticky;top:0;z-index:30;background:var(--paper);border-bottom:1px solid var(--ink)}
+  .nav .wrap{display:flex;align-items:center;gap:1rem;height:68px}
+  .mark{font-family:var(--display);font-weight:800;font-size:1.2rem;letter-spacing:-0.02em;display:inline-flex;align-items:center;gap:.5rem;margin-right:auto}
+  .mark svg{width:26px;height:26px}
+  .mark small{font-family:var(--body);font-weight:400;font-size:.8rem;color:var(--ink-3);margin-left:.6rem;letter-spacing:.08em;text-transform:uppercase}
+  .nav .back,.nav .cta{font-family:var(--display);font-weight:700;font-size:.85rem}
+  .nav .back{color:var(--ink-2)}
+  .nav .back:hover{color:var(--ink)}
+  .nav .cta{color:var(--paper);background:var(--ink);padding:.45rem .95rem}
+  .nav .cta:hover{background:var(--red)}
+  @media (max-width:640px){.nav .back,.mark small{display:none}}
+
+  /* Beitragskopf */
+  .head{padding:3.2rem 0 2.4rem;border-bottom:3px double var(--ink)}
+  .head h1{font-size:clamp(2.3rem,6vw,4.4rem);max-width:18ch;margin-top:1rem}
+  .head .deck{margin-top:1.4rem;font-size:clamp(1.15rem,2vw,1.4rem);line-height:1.45;color:var(--ink-2);max-width:48ch;font-weight:300}
+  .byline{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;margin-top:2rem;padding-top:.9rem;border-top:1px solid var(--ink);font-size:.9rem;color:var(--ink-2)}
+  .byline b{font-family:var(--display);font-weight:700;color:var(--ink)}
+
+  /* Text */
+  main{padding:3rem 0 4rem}
+  .post{width:min(68ch,100%);margin-inline:auto}
+  .post>p{margin-top:1.2rem;color:var(--ink-2)}
+  .post>p:first-child{margin-top:0}
+  .post>p:first-child::first-letter{font-family:var(--display);font-weight:800;font-size:3.9em;line-height:.8;float:left;padding:.08em .14em 0 0;color:var(--ink)}
+  .post h2{counter-increment:sec;margin-top:3.4rem;font-size:1.65rem;max-width:24ch}
+  .post h2::before{content:counter(sec,decimal-leading-zero);display:block;font-size:.85rem;letter-spacing:.14em;color:var(--red);margin-bottom:.6rem;font-weight:700}
+  .post h2.rev::before{content:"Addendum"}
+  .post h2.rev{padding-top:1.4rem;border-top:1px solid var(--ink)}
+  .post h2+p{margin-top:1rem}
+  .post{counter-reset:sec}
+  .post ul{margin:1rem 0 0 1.2rem;color:var(--ink-2)}
+  .post code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86em;background:var(--paper-2);padding:.05em .4em;border-radius:2px;color:var(--ink)}
+  .post a{box-shadow:inset 0 -1px 0 var(--red);font-weight:500}
+  .post a:hover{background:var(--red-soft)}
+  .post .aside{margin:1.8rem 0 0;padding:.2rem 0 .2rem 1.3rem;border-left:3px solid var(--red);color:var(--ink-2);font-size:1rem}
+  .post .aside p+p{margin-top:.7rem}
+  .pull{margin:2.8rem 0 2.4rem;padding:1.6rem 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);font-family:var(--display);font-weight:800;font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.2;letter-spacing:-0.02em;color:var(--ink);max-width:28ch}
+  .pull::before{content:"\201C";color:var(--red)}
+  .pull::after{content:"\201D";color:var(--red)}
+  /* Abbildungen breiter als der Text */
+  .shot{margin:2.2rem 0 0;width:min(100vw - 2.5rem,900px);margin-left:calc(50% - min(100vw - 2.5rem,900px)/2)}
+  .shot img{width:100%;height:auto;display:block;border:1px solid var(--rule)}
+  .shot figcaption{margin-top:.7rem;font-size:.86rem;color:var(--ink-3);line-height:1.5;border-left:2px solid var(--red);padding-left:.8rem;max-width:68ch}
+
+  /* Serie */
+  .series{width:min(68ch,100%);margin:3.6rem auto 0;border-top:3px double var(--ink);padding-top:1.2rem}
+  .series ol{list-style:none;margin-top:.8rem}
+  .series li{border-bottom:1px solid var(--rule);padding:.7rem 0}
+  .series li a{display:grid;grid-template-columns:2.8rem 1fr;gap:.6rem;align-items:baseline}
+  .series li a i{font-style:normal;font-family:var(--display);font-weight:800;color:var(--red);font-size:.9rem;letter-spacing:.1em}
+  .series li a b{font-family:var(--display);font-weight:700}
+  .series li a:hover b{box-shadow:inset 0 -2px 0 var(--red)}
+  .series li.now a b{color:var(--ink-3)}
+  .series li.now a b::after{content:" · you are reading this one";font-family:var(--body);font-weight:400;font-size:.85rem}
+
+  /* Übersicht */
+  .mast{padding:3.2rem 0 1.6rem;border-bottom:3px double var(--ink)}
+  .mast h1{font-size:clamp(3rem,9vw,6.5rem);letter-spacing:-0.04em;line-height:.95}
+  .mast .deck{margin-top:1.2rem;font-size:1.2rem;color:var(--ink-2);max-width:60ch;font-weight:300}
+  .lead{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;padding:2.4rem 0;border-bottom:1px solid var(--ink);align-items:center}
+  .lead h2{font-size:clamp(1.8rem,3.4vw,2.6rem);margin-top:.6rem;max-width:20ch}
+  .lead h2 a:hover{box-shadow:inset 0 -3px 0 var(--red)}
+  .lead p{margin-top:1rem;color:var(--ink-2)}
+  .lead img{width:100%;height:auto;display:block;border:1px solid var(--rule)}
+  .lead .meta{margin-top:1rem;font-size:.88rem;color:var(--ink-3)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:0 3rem}
+  .story{padding:1.6rem 0;border-bottom:1px solid var(--rule)}
+  .story h2{font-size:1.45rem;margin-top:.5rem;max-width:22ch}
+  .story h2 a:hover{box-shadow:inset 0 -2px 0 var(--red)}
+  .story p{margin-top:.7rem;color:var(--ink-2);font-size:.98rem}
+  .story .meta{margin-top:.8rem;font-size:.86rem;color:var(--ink-3)}
+  .note{padding:1.6rem 0 0;font-size:.95rem;color:var(--ink-2);max-width:68ch}
+  .note a{box-shadow:inset 0 -1px 0 var(--red)}
+  @media (max-width:820px){.lead{grid-template-columns:1fr;gap:1.4rem}.grid{grid-template-columns:1fr}}
+
+  .contact{border-top:3px double var(--ink);margin-top:1rem}
+  .contact .wrap{padding:3rem 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:3rem;align-items:start}
+  .contact h2{font-size:1.9rem;max-width:20ch;margin-top:.6rem}
+  .contact p{margin-top:.9rem;color:var(--ink-2);max-width:46ch}
+  .contact .card a{display:block;padding:.75rem 0;border-bottom:1px solid var(--rule);font-family:var(--display);font-weight:700}
+  .contact .card a:hover{color:var(--red)}
+  .contact .card small{display:block;font-family:var(--body);font-weight:400;font-size:.85rem;color:var(--ink-3)}
+  @media (max-width:820px){.contact .wrap{grid-template-columns:1fr;gap:1.6rem}}
+  footer{padding:1.6rem 0 2.6rem;font-size:.85rem;color:var(--ink-3)}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+  footer a:hover{color:var(--ink)}
+
+  /* Sprachumschalter in der Kopfleiste */
+  .nav .wrap{gap:1rem}
+  .nav .mark{margin-right:auto}
+  .nav a.lang,.nav li.lang a{font-family:var(--display);font-weight:700;font-size:.78rem;letter-spacing:.12em;line-height:1;color:var(--ink);border:1px solid var(--ink);padding:.38rem .5rem;white-space:nowrap}
+  .nav a.lang:hover,.nav li.lang a:hover{background:var(--ink);color:var(--bg,#fbfaf7)}
+  @media (max-width:900px){.nav .main li.lang{display:list-item}}
+
+  .table-scroll{width:min(calc(100vw - 2.5rem),1060px);margin:1.6rem 0 1.8rem;margin-left:calc(50% - min(calc(100vw - 2.5rem),1060px)/2);overflow-x:auto;border-bottom:1px solid var(--rule)}.table-scroll:focus-visible{outline:2px solid var(--red);outline-offset:3px}.table-scroll table{border-collapse:collapse;width:100%;min-width:680px;font-size:.88rem;line-height:1.45;text-align:left;color:var(--ink-2)}.table-scroll caption{text-align:left;font-weight:600;color:var(--ink);padding:.6rem 0}.table-scroll th,.table-scroll td{padding:.75rem;vertical-align:top;border-top:1px solid var(--rule)}.table-scroll thead th{background:var(--paper-2);color:var(--ink);font-weight:700}.table-scroll tbody th{color:var(--ink);min-width:125px}.post .sources{padding-top:2rem;margin-top:3rem;border-top:1px solid var(--rule)}.post .sources h3{font-size:1.15rem}.post .sources ol{padding-left:1.5rem;font-size:.9rem}.post .sources li{margin:.5rem 0;overflow-wrap:anywhere}
+
+  /* Kleine Telefone (unter 390px): Marke, Sprachkasten und Kontakt-Knopf passen in eine Zeile,
+     ohne waagerechtes Scrollen. Auf allen Seiten gleich. */
+  @media (max-width:389px){
+    .nav .wrap{width:calc(100% - 1.5rem);gap:.6rem}
+    .nav ul{gap:.6rem}
+    .nav .mark{font-size:.98rem;gap:.4rem}
+    .nav .mark svg{width:22px;height:22px}
+    .nav a.lang,.nav li.lang a{padding:.34rem .42rem}
+    .nav li.cta a,.nav a.cta{padding:.45rem .7rem;font-size:.84rem}
+  }
+</style>
+</head>
+
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="mark" href="/en/" aria-label="DynamicsPro, to the home page">
+      <svg viewBox="0 0 26 26" fill="none" aria-hidden="true"><rect x="3" y="3" width="8" height="8" fill="#b5342b"/><rect x="15" y="3" width="8" height="8" stroke="#1a1a1a" stroke-width="1.6"/><rect x="3" y="15" width="8" height="8" stroke="#1a1a1a" stroke-width="1.6"/><rect x="15" y="15" width="8" height="8" stroke="#1a1a1a" stroke-width="1.6"/></svg>
+      DynamicsPro<small>Workshop notes</small>
+    </a>
+    <a class="back" href="../">All posts</a>
+    <a class="lang" href="/blog/automatisierungsarchitektur/?lang=de" hreflang="de" lang="de" aria-label="Deutsche Fassung">DE</a>
+    <a class="cta" href="#kontakt">Contact</a>
+  </div>
+</header>
+
+<section class="head">
+  <div class="wrap">
+    <span class="kicker">Architecture &amp; AI</span>
+    <h1>Between cloud flow and AI agent: choosing the right automation architecture</h1>
+    <p class="deck">When is a business rule sufficient, and when is AI worth it? Eight technologies compared, with a customer service example, cost estimates and a decision matrix for enterprise architects.</p>
+    <div class="byline"><span>By <b>Andy Schwarz</b></span><span>December 18, 2026</span><span>10 min read</span></div>
+  </div>
+</section>
+
+<main>
+  <div class="wrap">
+    <article class="post">
+<p>When I automate a business process, I start with its decision rather than its agent. If the decision can be expressed in rules, I want it to execute reproducibly. If the system must infer intent from an email, a language model may help. The question is not whether AI replaces modern software, but where it delivers demonstrable value.</p>
+<figure class="shot"><img src="../../../assets/screenshots/st-arc.webp" width="1600" height="1047" loading="lazy" decoding="async" alt="Service Trail view of an Automatic Record Creation rule"><figcaption>Existing Service Trail demonstration of an ARC rule: the configured rule is the baseline, not a result of an AI benchmark.</figcaption></figure>
+<h2>Eight tools, different responsibilities</h2><p>Microsoft 365 Copilot primarily assists knowledge workers; Copilot Studio offers custom agents and two distinct flow authoring experiences. The newer workflows run on the Microsoft Copilot harness and feature AI nodes; classic agent flows use the standard harness. Converting a cloud flow to an agent flow is not the same as migrating to a newer workflow.<sup><a href="#quelle-1">[1]</a></sup><sup><a href="#quelle-3">[3]</a></sup><sup><a href="#quelle-4">[4]</a></sup> The differences matter for ALM: I would not adopt a newer workflow for production until transport, connection ownership, rollback and testing in DEV/TEST/PROD are proven.</p><div class="table-scroll" tabindex="0" role="region" aria-label="Technology comparison: qualitative architecture assessment"><table><caption>Technology comparison: qualitative architecture assessment</caption><thead><tr><th scope="col">Technology</th><th scope="col">Role</th><th scope="col">Opportunity</th><th scope="col">Risks</th><th scope="col">Cost basis</th><th scope="col">ALM and operations</th></tr></thead><tbody><tr><th scope="row">Microsoft 365 Copilot</th><td>Personal assistance in Microsoft 365</td><td>Quick access to knowledge, summaries and drafts; the user remains accountable.</td><td>Not a reliable background process engine; check permissions and oversharing.</td><td>€26/user/month enterprise add-on; qualifying base plan required.</td><td>Tenant governance, access reviews and evaluation rather than classical process deployment.</td></tr><tr><th scope="row">Copilot Studio agents</th><td>Dynamic selection of tools and knowledge against an objective</td><td>Flexible conversations and contextual handling across systems.</td><td>Nondeterministic tool selection, prompt injection, loops and variable latency/cost.</td><td>Credits for responses, actions and AI usage; included use depends on context.</td><td>Solutions and environments depending on agent type; limit tool permissions and evaluate inputs/outputs.</td></tr><tr><th scope="row">Copilot Studio workflows</th><td>Defined flow on the Microsoft Copilot harness with native AI nodes</td><td>Classification, extraction, targeted agent handoffs, node-level testing.</td><td>Even non-AI actions consume credits; check feature parity and maturity.</td><td>0.13 credits per executed action plus AI usage; testing may incur charges.</td><td>Prove availability, solution transport, connections and automated checks for the harness in your tenant.</td></tr><tr><th scope="row">Copilot Studio agent flows</th><td>Classic flow on the standard harness, often used as an agent tool</td><td>Predictable sequence with reusable actions.</td><td>Do not equate with the new workflows; verify conversion and entitlements.</td><td>0.13 credits per action; AI extra, qualifying included use may apply.</td><td>Verify solution-aware flows, connection references, environment variables and deployment.</td></tr><tr><th scope="row">Power Automate cloud flows</th><td>Event, schedule and user-driven business processes</td><td>Connectors, approvals, solutions and established ALM patterns.</td><td>Throttling, run history, ownership changes, no cross-system ACID transaction.</td><td>Premium €13/user or Process €130/month; request limits and separate AI usage.</td><td>Managed solutions, connection references, environment variables, error paths and monitoring.</td></tr><tr><th scope="row">Azure Logic Apps</th><td>Cross-system integration and orchestration</td><td>Azure operations model, queues, APIs, Standard or Consumption.</td><td>Connector limits, infrastructure and added operations responsibility.</td><td>Consumption by execution/connector; Standard primarily hosting plus extras.</td><td>IaC, deployment pipelines, managed identity where supported, Azure Monitor.</td></tr><tr><th scope="row">Azure Functions</th><td>Custom event-driven logic and complex transformations</td><td>Testable, scalable, flexible code; decouple via queues.</td><td>Development and operations effort; cold starts depending on hosting plan.</td><td>Executions, compute time or hosting depending on plan; storage/logs/AI extra.</td><td>Unit/integration tests, IaC, deployment, Application Insights and identities.</td></tr><tr><th scope="row">Dataverse plug-ins</th><td>Short business rules on Dataverse events</td><td>Synchronous validation and transaction consistency in the appropriate pipeline stage.</td><td>Runtime constraints, platform dependence and blocking user operations in long calls.</td><td>No separate per-plug-in charge, but Dataverse licensing/capacity and operations.</td><td>Assemblies and steps in solutions, code tests, plug-in trace; no LLM calls on synchronous path.</td></tr></tbody></table></div><blockquote class="pull">The right architecture gives AI only as much decision-making freedom as the business process actually needs.</blockquote>
+<h2>What does the process cost as volume grows?</h2><p>As of December 18, 2026, German Microsoft list prices excluding VAT and discounts are €173.30 for 25,000 Copilot Credits per month, €26 per user/month for Microsoft 365 Copilot, and €13 per user or €130 per Process license per month for Power Automate (user and Process prices billed annually).<sup><a href="#quelle-5">[5]</a></sup><sup><a href="#quelle-6">[6]</a></sup><sup><a href="#quelle-7">[7]</a></sup> But the platform price is not the price of an individual process.</p><p>Assume ten executed workflow actions per email, with no retries and no additional AI usage. That is 1.3 credits per run and an effective €0.006932 per credit at the capacity pack rate. For sensitivity, assume another five credits of AI per run: an arbitrary modeling assumption, not an official tariff or measurement. Microsoft meters AI nodes separately from the action, depending on model, context and usage.<sup><a href="#quelle-2">[2]</a></sup><sup><a href="#quelle-13">[13]</a></sup></p><div class="table-scroll" tabindex="0" role="region" aria-label="Monthly model, net prices, not measured"><table><caption>Monthly model, net prices, not measured</caption><thead><tr><th scope="col">Runs/month</th><th scope="col">Base credits</th><th scope="col">Allocated base cost</th><th scope="col">Whole packs base</th><th scope="col">Credits with assumed AI</th><th scope="col">Allocated cost + AI</th><th scope="col">Whole packs + AI</th></tr></thead><tbody><tr><th scope="row">1,000</th><td>1,300</td><td>€9.01</td><td>€173.30</td><td>6,300</td><td>€43.67</td><td>€173.30</td></tr><tr><th scope="row">10,000</th><td>13,000</td><td>€90.12</td><td>€173.30</td><td>63,000</td><td>€436.72</td><td>€519.90</td></tr><tr><th scope="row">100,000</th><td>130,000</td><td>€901.16</td><td>€1,039.80</td><td>630,000</td><td>€4,367.16</td><td>€4,505.80</td></tr></tbody></table></div><p>Allocated costs assume fully utilized pack capacity; if packs are purchased only for this process, round up to whole packs. Pay-as-you-go has separate terms. A €130 Process license is a possible fixed cost component for an eligible cloud flow, not a guaranteed total: check request allocations, connector limits and AI usage separately.<sup><a href="#quelle-8">[8]</a></sup> Logic Apps and Functions add region-, plan- and connector-specific costs as well as logging.<sup><a href="#quelle-9">[9]</a></sup> A credible TCO includes development, operations, error handling, testing, existing licenses and the benefit of reduced handling time. The example deliberately does not establish a universal cost winner.</p>
+<h2>One customer email, four architecture variants</h2><p>Consider a hypothetical customer service process: receive an email, determine intent and urgency, create or associate a case and send it to the correct queue. These are architecture hypotheses, not a completed benchmark.</p><p><strong>Standard:</strong> Automatic Record Creation and Update (ARC) rules and Unified Routing are the baseline. If the sender is known and existing classification rules suffice, an agent need not take over the entire process. Standard configuration, email correlation and routing diagnostics remain intact.<sup><a href="#quelle-10">[10]</a></sup><sup><a href="#quelle-11">[11]</a></sup></p><p><strong>Cloud flow + AI:</strong> Asynchronous classification returns the category and rationale in a prescribed schema; ARC and routing remain responsible wherever possible. <strong>Copilot Studio workflow:</strong> A classify or extract node simplifies that step while keeping the business rules fixed. <strong>Agent:</strong> Only when resolution requires additional knowledge retrieval or dynamic tool selection would I delegate further responsibility. For high peaks or multiple ERP systems, Logic Apps with a queue and Functions for custom logic could also fit.</p><p>Each variant needs a unique message identifier for deduplication, controlled retries and an error queue. AI outputs are input, not authorization: validate allowed categories, hand uncertain cases to humans and treat content as potentially adversarial. The model must not determine arbitrary recipients or write operations. A synchronous Dataverse plug-in validates short business rules, rather than calling an external model to interpret the email.<sup><a href="#quelle-12">[12]</a></sup></p><p>For a fair test I would use the same anonymized, human-labeled emails in all variants, including multilingual messages, forwards, duplicates and adversarial instructions. I would measure accuracy by category, manual rework rate, P95 end-to-end latency, throughput, errors and recoveries, and cost per correctly routed case. Only then would I replace the standard solution.</p>
+<h2>Decision matrix for architecture design</h2><p>The table suggests a starting point, not the only possible way. Resolve data residency, identity, DLP, secrets, execution logs and ownership before implementation. The right architecture gives AI only as much decision-making freedom as the business process actually needs.</p><div class="table-scroll" tabindex="0" role="region" aria-label="Decision matrix"><table><caption>Decision matrix</caption><thead><tr><th scope="col">Use case</th><th scope="col">Preferred starting point</th><th scope="col">Condition</th></tr></thead><tbody><tr><th scope="row">Personal email summary</th><td>Microsoft 365 Copilot</td><td>Human decides; no background job</td></tr><tr><th scope="row">Knowledge dialogue with dynamic actions</th><td>Copilot Studio agent</td><td>Permitted tools only; approval on writes</td></tr><tr><th scope="row">Text classification in a fixed sequence</th><td>Copilot Studio workflow / cloud flow + AI</td><td>Structured output, fallback; compare costs</td></tr><tr><th scope="row">Agent calls a predefined action</th><td>Agent flow</td><td>Explicit inputs/outputs; alternatively existing cloud flow</td></tr><tr><th scope="row">Approval or rule-based bulk process</th><td>Power Automate</td><td>Check license, requests and peak load</td></tr><tr><th scope="row">ERP/SAP integration</th><td>Logic Apps</td><td>Decoupling, retry, network and monitoring</td></tr><tr><th scope="row">Complex data processing</th><td>Azure Functions</td><td>Code, tests and scaling</td></tr><tr><th scope="row">Synchronous Dataverse validation</th><td>Plug-in</td><td>No external AI calls</td></tr><tr><th scope="row">Email to case and routing</th><td>ARC + Unified Routing</td><td>Standard first; AI only for added semantic value</td></tr></tbody></table></div><section class="sources"><h3>Sources (accessed December 18, 2026)</h3><ol><li id="quelle-1"><a href="https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flows-overview">Workflows (Microsoft Copilot)</a></li><li id="quelle-2"><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/workflows-credit-consumption">Workflow credit consumption</a></li><li id="quelle-3"><a href="https://learn.microsoft.com/microsoft-copilot-studio/flows-overview">Agent flows</a></li><li id="quelle-4"><a href="https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/faq-workflows">Workflow FAQ</a></li><li id="quelle-5"><a href="https://www.microsoft.com/de-de/copilot/pricing/copilot-studio">Copilot Studio pricing (DE)</a></li><li id="quelle-6"><a href="https://www.microsoft.com/de-de/microsoft-365-copilot/pricing/enterprise">Microsoft 365 Copilot pricing (DE)</a></li><li id="quelle-7"><a href="https://www.microsoft.com/de-de/power-platform/products/power-automate/pricing">Power Automate pricing (DE)</a></li><li id="quelle-8"><a href="https://learn.microsoft.com/power-platform/admin/api-request-limits-allocations">Power Platform request allocations</a></li><li id="quelle-9"><a href="https://learn.microsoft.com/en-us/azure/logic-apps/logic-apps-pricing">Azure Logic Apps billing</a></li><li id="quelle-10"><a href="https://learn.microsoft.com/en-us/dynamics365/customer-service/administer/automatically-create-update-records">ARC rules</a></li><li id="quelle-11"><a href="https://learn.microsoft.com/en-us/dynamics365/customer-service/administer/configure-routing-for-email-records">Unified Routing for email</a></li><li id="quelle-12"><a href="https://learn.microsoft.com/en-us/power-apps/developer/data-platform/analyze-performance">Dataverse plug-in performance</a></li><li id="quelle-13"><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management">Copilot Studio rates</a></li></ol></section>
+    </article>
+
+  </div>
+</main>
+
+<section id="kontakt" class="contact">
+  <div class="wrap">
+    <div>
+      <span class="kicker">Contact</span>
+      <h2>Which automation fits your process?</h2>
+      <p>If you are evaluating an automation architecture, send me a short message about your use case.</p>
+    </div>
+    <div class="card">
+      <a href="mailto:aschwarz@dynamicspro.de">aschwarz@dynamicspro.de<small>Email, most reliable</small></a>
+      <a href="tel:+491735274172">+49 173 5274172<small>Phone</small></a>
+      <a href="../../">Back to the profile<small>Case studies, skills, career</small></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Andy Schwarz &middot; DynamicsPro &middot; Stein near Nuremberg</span>
+    <span><a href="../../impressum.html">Legal notice</a> &nbsp;&middot;&nbsp; <a href="../../datenschutz.html">Privacy policy</a></span>
+  </div>
+</footer>
+</body>
+</html>

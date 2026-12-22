@@ -28,7 +28,7 @@ Deutsch ist die Hauptsprache, Englisch liegt unter `en/` mit **identischen Pfade
 ändert beide Fassungen. Englische Seiten verweisen mit `../` bzw. `../../` auf `assets/`.
 
 - **SEO:** jede Seite hat `hreflang` de, en und `x-default` (= deutsch), eigenes `canonical`,
-  `og:locale` `de_DE` bzw. `en_US`. `sitemap.xml` führt beide Fassungen (40 URLs).
+  `og:locale` `de_DE` bzw. `en_US`. `sitemap.xml` führt beide Fassungen (42 URLs).
 - **Vorbelegung ohne Speichern:** Nur die deutschen Seiten tragen im `<head>` ein kleines Skript
   („Sprache vorbelegen"). Kommt ein Besucher **von außen** (Referrer leer oder fremd) und ist seine
   erste Browsersprache nicht Deutsch, ersetzt es die URL durch die englische Fassung derselben
@@ -257,7 +257,7 @@ Kopie von CSS und Skript.
   genau eine Handlung, ein zweites Navigationsangebot würde davon ablenken. Die Seite
   ist kurz genug, um sie zu scrollen.
 
-Unter 390px trägt jede der 40 Seiten am Ende ihres `<style>` denselben Block „Kleine Telefone" (engere Kopfleiste, auf der Startseite zusätzlich schrumpfende Raster). Ab 320px scrollt keine Seite waagerecht; wer eine neue Seite anlegt, übernimmt den Block, und wer eine lange Überschrift setzt, trennt lange Wörter mit `&shy;`.
+Unter 390px trägt jede der 42 Seiten am Ende ihres `<style>` denselben Block „Kleine Telefone" (engere Kopfleiste, auf der Startseite zusätzlich schrumpfende Raster). Ab 320px scrollt keine Seite waagerecht; wer eine neue Seite anlegt, übernimmt den Block, und wer eine lange Überschrift setzt, trennt lange Wörter mit `&shy;`.
 
 Das Panel schliesst nach einem Sprung über drei unabhängige Wege: den Klick selbst,
 `hashchange` und das Scrollen des Fensters um mehr als 120px. Das ist Absicht und darf
