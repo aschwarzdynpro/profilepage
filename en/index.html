@@ -505,6 +505,20 @@
     .nav::after{display:none}
   }
   .motion .mandate.rv{transition:opacity .7s var(--ease),transform .7s var(--ease),background-color .2s}
+
+  /* Kleine Telefone (unter 390px): Marke, Sprachkasten und Kontakt-Knopf passen in eine Zeile,
+     ohne waagerechtes Scrollen. Auf allen Seiten gleich. */
+  @media (max-width:389px){
+    .nav .wrap{width:calc(100% - 1.5rem);gap:.6rem}
+    .nav ul{gap:.6rem}
+    .nav .mark{font-size:.98rem;gap:.4rem}
+    .nav .mark svg{width:22px;height:22px}
+    .nav a.lang,.nav li.lang a{padding:.34rem .42rem}
+    .nav li.cta a,.nav a.cta{padding:.45rem .7rem;font-size:.84rem}
+    .services,.case,.case .story{grid-template-columns:minmax(0,1fr)}
+    .service{padding:1.5rem 1.25rem}
+    a.more{white-space:normal}
+  }
 </style>
 <script type="application/ld+json">
 {
