@@ -28,7 +28,7 @@ Deutsch ist die Hauptsprache, Englisch liegt unter `en/` mit **identischen Pfade
 ändert beide Fassungen. Englische Seiten verweisen mit `../` bzw. `../../` auf `assets/`.
 
 - **SEO:** jede Seite hat `hreflang` de, en und `x-default` (= deutsch), eigenes `canonical`,
-  `og:locale` `de_DE` bzw. `en_US`. `sitemap.xml` führt beide Fassungen (32 URLs).
+  `og:locale` `de_DE` bzw. `en_US`. `sitemap.xml` führt beide Fassungen (38 URLs).
 - **Vorbelegung ohne Speichern:** Nur die deutschen Seiten tragen im `<head>` ein kleines Skript
   („Sprache vorbelegen"). Kommt ein Besucher **von außen** (Referrer leer oder fremd) und ist seine
   erste Browsersprache nicht Deutsch, ersetzt es die URL durch die englische Fassung derselben
@@ -81,23 +81,25 @@ Komponente baut, baut sie gleich in diesem Bild und hängt nichts Dunkles mehr a
 `assets/screenshots/*.webp` sind **selbst aufgenommen**, nicht vom Kunden geliefert.
 Verfahren, falls sie erneuert werden müssen:
 
-1. `apps/solution-forge` aus dem Repo `aschwarzdynpro/CodeApps` lokal starten (`npx vite`).
-   Ohne Power-Bridge fällt die App automatisch auf `local-mock`, Badge oben rechts sagt
-   „Demo data". **Nur mit diesen Beispieldaten aufnehmen, nie mit Kundendaten.**
-2. Beim ersten Start blockiert der Environment-Setup-Assistent. Sechs Mal Next, dann
-   „Create configuration". Danach zeigt Validate 12 Einträge (mit Dual-Write).
-3. Aufnehmen bei Viewport 1600 breit, `deviceScaleFactor: 2`, geclippt auf `main.content`.
-4. Auf 1600px Breite herunterrechnen und als WebP mit Qualität 0.92 speichern. Das spart
-   gegenüber PNG rund zwei Drittel (516 kB statt 1,4 MB für sieben Bilder).
+1. `apps/solution-forge` aus dem Repo `aschwarzdynpro/CodeApps` lokal starten (`npm ci`, dann
+   `npx vite`). `src/generated/` und `.power/schemas/appschemas/dataSourcesInfo.ts` sind gitignored;
+   ohne sie bricht Vite beim Import ab. Für den Mock-Modus genügen leere Stubs mit den importierten
+   Namen (nicht committen). Ohne Power-Bridge fällt die App automatisch auf `local-mock`.
+   **Nur mit diesen Beispieldaten aufnehmen, nie mit Kundendaten.**
+2. Beim ersten Start blockiert der Environment-Setup-Assistent. Next bis zum letzten Schritt, dann
+   „Create configuration".
+3. Aufnehmen bei Viewport 1600 breit, `deviceScaleFactor: 2`, geclippt auf `main`.
+4. Auf 1600px Breite herunterrechnen und als WebP mit Qualität 0.92 speichern.
+5. `width` und `height` im HTML nachziehen, auch in den Blogbeiträgen, die dasselbe Bild zeigen.
 
-Stand der Bilder: 24.11.2026, helles Design der App (seit 1.0.0.33). Zustände: Workbench mit
-aufgeklappter „Customer onboarding wizard", Merge mit zwei Quellen nach „Deployment Sprint 12",
-Readiness mit *Validate import* gegen PROD (Aktionsplan), Import History mit Filter Failed und
-erster Zeile offen, Analyze für Sprint 12, Role Analyzer *User rights* für Marie Curie (auf
-900 CSS-Pixel Höhe gekappt), Data Transfer mit „Base configuration data", Automation Map auf
-`pro_project` / Update (bis vor „Internal stage"), Column Retirement auf `pro_project.pro_legacycode`
-(bis vor „Breaks silently"). Analyze in einer frischen Sitzung aufnehmen, sonst liegt der Toast
-eines vorherigen Validate-import-Laufs im Bild.
+Stand der Bilder: 22.12.2026, Version 1.0.0.76. Zustände: Workbench mit geöffnetem Detail von
+„Customer onboarding wizard", Merge mit zwei Quellen und Warnung, Readiness mit *Validate import*
+gegen PROD, Import History mit Filter Failed und erster Zeile offen (in den Beispieldaten steht dort
+noch das Präfix `kaid_`, vor der Aufnahme im DOM durch `dyn_` ersetzt), Analyze, Role Analyzer,
+Data Transfer, Automation Map (bis vor „Internal stage"), Column Retirement (bis vor „Breaks
+silently"), Views auf der Tabelle Project (`views`), Custom API Comparer (`custom-api`), Release
+Planning mit „Quote hotfix" im Schritt Merge back (`release-cockpit`), Übersicht (`release-matrix`)
+und Check-Karte mit einem Blocker (`release-check`, nur 1254px breit, nur im Blog).
 
 Karten mit Screenshot müssen `feat wide` sein, in der halben Spalte ist das Bild unlesbar.
 Ausnahme Startseite: die vier Code-App-Karten unter „Werkzeuge" (`.sig`) tragen oben einen
@@ -195,14 +197,14 @@ schiefging. Quelle für die Konsole sind `apps/solution-forge/releases/CHANGELOG
 Gotchas in `apps/solution-forge/CLAUDE.md` und der Git-Log im Repo `aschwarzdynpro/CodeApps`;
 Daten und Zahlen in den Beiträgen stammen von dort, nichts ist geschätzt. **Kundennamen,
 Tenants, Präfixe und Tabellennamen von Kunden bleiben draußen**, Kunden heißen wie in den
-Referenzkarten nach Branche. Die Screenshots sind dieselben wie auf den Produktseiten. Die vier Konsolen-Beiträge
+Referenzkarten nach Branche. Die Screenshots sind dieselben wie auf den Produktseiten. Die fünf Konsolen-Beiträge
 tragen zusätzlich `assets/blog/devops-loop.jpg` (DevOps-Zyklus als liegende Acht, 1024px),
 jeweils nach dem Einstieg mit einer Bildunterschrift, die den Teil im Zyklus verortet. Der
 Translation-Studio-Beitrag trägt an derselben Stelle `assets/blog/translation-globe.jpg`.
 
-Serie zur Konsole in vier Teilen, je eine Bauphase, **datiert auf das Ende der Phase im
+Serie zur Konsole in fünf Teilen, je eine Bauphase, **datiert auf das Ende der Phase im
 Git-Log** (25.06. Workbench und Merge, 20.07. Validate, 10.08. Betrieb, 21.09. Transfer Hub
-und Produkt), dazu die Beiträge zum Translation Studio vom 03.10. und 05.10. und die zwei Teile
+und Produkt, 22.12. Release Planning), dazu die Beiträge zum Translation Studio vom 03.10. und 05.10. und die zwei Teile
 zum Schedule Board Manager (01.10. Kopie, Editor, Filterlayout, Freigaben; 02.10. Darstellung,
 Baukasten, Export/Import), dazu der Beitrag zum Service Trail vom 30.11. (gebaut am 29. und 30.11.,
 46 Commits). Ein Beitrag weiß nur, was
@@ -214,7 +216,7 @@ Dreierreihen, kein Produktton. Die Produktseiten bleiben als Funktionskatalog be
 werden aus den Beiträgen verlinkt.
 
 ## Produktseite Solution Administration Console
-`solution-admin-console.html` beschreibt alle 23 Arbeitsbereiche der Code App (seit 24.11.2026 mit Automation Map und Column Retirement unter Validate). Quelle ist
+`solution-admin-console.html` beschreibt alle 27 Arbeitsbereiche der Code App in fünf Gruppen (Stand 1.0.0.76 vom 22.12.2026, neu die Gruppe Release mit Deployment Order und Release Planning, dazu Custom API Comparer und Views). Quelle ist
 `CodeApps/apps/solution-forge/README.md` im Repo `aschwarzdynpro/CodeApps`; bei Änderungen
 an der App dort abgleichen. **ALM Detective und Job Monitor stehen bewusst nicht drauf** —
 beide sind aus dem Menü der App entfernt. Verlinkt ist die Seite aus der Referenzkarte
@@ -236,7 +238,7 @@ Kopie von CSS und Skript.
 - Blog (`blog/index.html` und die Beiträge): wie die Angebotsseiten **kein Panel und kein
   Inhaltsverzeichnis**, nur Kopfleiste mit Marke, Rückweg („Alle Beiträge" bzw. „Zurück zur
   Startseite") und Kontakt-Knopf. Ein Beitrag ist eine Lesespalte, die man scrollt.
-- `solution-admin-console.html`: mitlaufende Spalte links mit allen 29 Sprungzielen,
+- `solution-admin-console.html`: mitlaufende Spalte links mit allen 33 Sprungzielen,
   offen ist immer genau eine Gruppe. Unter 1100px Panel über den Knopf „Inhalt",
   dort stehen alle Gruppen offen.
 - `translation-studio.html`: dieselbe Spalte mit 19 Sprungzielen in fünf Gruppen

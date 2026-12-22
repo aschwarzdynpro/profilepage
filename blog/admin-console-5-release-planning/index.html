@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* Sprache vorbelegen: siehe CLAUDE.md, Abschnitt Zweisprachigkeit. Speichert nichts. */
+(function(){try{
+  var q=new URLSearchParams(location.search);
+  if(q.get('lang')==='de'){q.delete('lang');var s=q.toString();history.replaceState(null,'',location.pathname+(s?'?'+s:'')+location.hash);return}
+  if(navigator.webdriver||/bot|crawl|spider|slurp|preview|facebookexternalhit|lighthouse|headless/i.test(navigator.userAgent))return;
+  var r=document.referrer;if(r&&r.indexOf(location.origin+'/')===0)return;
+  var l=(navigator.languages&&navigator.languages[0])||navigator.language||'';
+  if(/^de(-|$)/i.test(l))return;
+  location.replace('/en'+location.pathname+location.search+location.hash);
+}catch(e){}})();
+</script>
+<link rel="alternate" hreflang="de" href="https://dynamicspro.de/blog/admin-console-5-release-planning/">
+<link rel="alternate" hreflang="en" href="https://dynamicspro.de/en/blog/admin-console-5-release-planning/">
+<link rel="alternate" hreflang="x-default" href="https://dynamicspro.de/blog/admin-console-5-release-planning/">
+<title>Ein eiliges Release, und die halbe Arbeit der anderen reist mit · DynamicsPro</title>
+<meta name="description" content="Teil 5 der Serie zur Solution Administration Console: Release Planning. Releases bündeln Arbeit, Träger-Solutions liefern nur den Inhalt eines Release aus, und warum danach zurückgemergt werden muss.">
+<link rel="canonical" href="https://dynamicspro.de/blog/admin-console-5-release-planning/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#fbfaf7">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/favicon.svg">
+<link rel="alternate" type="application/rss+xml" title="DynamicsPro Blog" href="https://dynamicspro.de/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="DynamicsPro">
+<meta property="og:url" content="https://dynamicspro.de/blog/admin-console-5-release-planning/">
+<meta property="og:title" content="Ein eiliges Release, und die halbe Arbeit der anderen reist mit">
+<meta property="og:description" content="Teil 5 der Serie zur Solution Administration Console: Release Planning. Releases bündeln Arbeit, Träger-Solutions liefern nur den Inhalt eines Release aus, und warum danach zurückgemergt werden muss.">
+<meta property="og:image" content="https://dynamicspro.de/assets/og-blog.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-12-22">
+<meta property="article:author" content="Andy Schwarz">
+<link rel="preload" href="../../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/plex-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  /* Selbst gehostet (SIL Open Font License 1.1), kein Drittanbieter-Request */
+  @font-face{font-family:"Manrope";font-style:normal;font-weight:400 800;font-display:swap;src:url(../../assets/fonts/manrope-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  @font-face{font-family:"Manrope";font-style:normal;font-weight:400 800;font-display:swap;src:url(../../assets/fonts/manrope-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+  @font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:400 600;font-display:swap;src:url(../../assets/fonts/plex-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  @font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:400 600;font-display:swap;src:url(../../assets/fonts/plex-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+  @font-face{font-family:"IBM Plex Sans";font-style:italic;font-weight:400;font-display:swap;src:url(../../assets/fonts/plex-italic-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  @font-face{font-family:"IBM Plex Sans";font-style:italic;font-weight:400;font-display:swap;src:url(../../assets/fonts/plex-italic-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+  :root{
+    --paper:#fbfaf7;--paper-2:#f1efe9;--rule:#d8d4cc;--rule-2:#bdb7ac;
+    --ink:#1a1a1a;--ink-2:#444;--ink-3:#7a766f;--red:#b5342b;--red-soft:rgba(181,52,43,.08);
+    --display:"Manrope",system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;overflow-x:clip}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{font-family:var(--body);font-size:18px;line-height:1.7;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+  h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1.05;letter-spacing:-0.025em}
+  em{font-style:normal;font-weight:600;color:var(--ink)}
+  .wrap{width:min(1200px,100% - 3rem);margin-inline:auto}
+  .kicker{font-family:var(--display);font-weight:700;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+
+  /* Impressum-Leiste */
+  .nav{position:sticky;top:0;z-index:30;background:var(--paper);border-bottom:1px solid var(--ink)}
+  .nav .wrap{display:flex;align-items:center;gap:1rem;height:68px}
+  .mark{font-family:var(--display);font-weight:800;font-size:1.2rem;letter-spacing:-0.02em;display:inline-flex;align-items:center;gap:.5rem;margin-right:auto}
+  .mark svg{width:26px;height:26px}
+  .mark small{font-family:var(--body);font-weight:400;font-size:.8rem;color:var(--ink-3);margin-left:.6rem;letter-spacing:.08em;text-transform:uppercase}
+  .nav .back,.nav .cta{font-family:var(--display);font-weight:700;font-size:.85rem}
+  .nav .back{color:var(--ink-2)}
+  .nav .back:hover{color:var(--ink)}
+  .nav .cta{color:var(--paper);background:var(--ink);padding:.45rem .95rem}
+  .nav .cta:hover{background:var(--red)}
+  @media (max-width:640px){.nav .back,.mark small{display:none}}
+
+  /* Beitragskopf */
+  .head{padding:3.2rem 0 2.4rem;border-bottom:3px double var(--ink)}
+  .head h1{font-size:clamp(2.3rem,6vw,4.4rem);max-width:18ch;margin-top:1rem}
+  .head .deck{margin-top:1.4rem;font-size:clamp(1.15rem,2vw,1.4rem);line-height:1.45;color:var(--ink-2);max-width:48ch;font-weight:300}
+  .byline{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;margin-top:2rem;padding-top:.9rem;border-top:1px solid var(--ink);font-size:.9rem;color:var(--ink-2)}
+  .byline b{font-family:var(--display);font-weight:700;color:var(--ink)}
+
+  /* Text */
+  main{padding:3rem 0 4rem}
+  .post{width:min(68ch,100%);margin-inline:auto}
+  .post>p{margin-top:1.2rem;color:var(--ink-2)}
+  .post>p:first-child{margin-top:0}
+  .post>p:first-child::first-letter{font-family:var(--display);font-weight:800;font-size:3.9em;line-height:.8;float:left;padding:.08em .14em 0 0;color:var(--ink)}
+  .post h2{counter-increment:sec;margin-top:3.4rem;font-size:1.65rem;max-width:24ch}
+  .post h2::before{content:counter(sec,decimal-leading-zero);display:block;font-size:.85rem;letter-spacing:.14em;color:var(--red);margin-bottom:.6rem;font-weight:700}
+  .post h2.rev::before{content:"Nachtrag"}
+  .post h2.rev{padding-top:1.4rem;border-top:1px solid var(--ink)}
+  .post h2+p{margin-top:1rem}
+  .post{counter-reset:sec}
+  .post ul{margin:1rem 0 0 1.2rem;color:var(--ink-2)}
+  .post code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86em;background:var(--paper-2);padding:.05em .4em;border-radius:2px;color:var(--ink)}
+  .post a{box-shadow:inset 0 -1px 0 var(--red);font-weight:500}
+  .post a:hover{background:var(--red-soft)}
+  .post .aside{margin:1.8rem 0 0;padding:.2rem 0 .2rem 1.3rem;border-left:3px solid var(--red);color:var(--ink-2);font-size:1rem}
+  .post .aside p+p{margin-top:.7rem}
+  .pull{margin:2.8rem 0 2.4rem;padding:1.6rem 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);font-family:var(--display);font-weight:800;font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.2;letter-spacing:-0.02em;color:var(--ink);max-width:28ch}
+  .pull::before{content:"\201E";color:var(--red)}
+  .pull::after{content:"\201C";color:var(--red)}
+  /* Abbildungen breiter als der Text */
+  .shot{margin:2.2rem 0 0;width:min(100vw - 2.5rem,900px);margin-left:calc(50% - min(100vw - 2.5rem,900px)/2)}
+  .shot img{width:100%;height:auto;display:block;border:1px solid var(--rule)}
+  .shot figcaption{margin-top:.7rem;font-size:.86rem;color:var(--ink-3);line-height:1.5;border-left:2px solid var(--red);padding-left:.8rem;max-width:68ch}
+
+  /* Serie */
+  .series{width:min(68ch,100%);margin:3.6rem auto 0;border-top:3px double var(--ink);padding-top:1.2rem}
+  .series ol{list-style:none;margin-top:.8rem}
+  .series li{border-bottom:1px solid var(--rule);padding:.7rem 0}
+  .series li a{display:grid;grid-template-columns:2.8rem 1fr;gap:.6rem;align-items:baseline}
+  .series li a i{font-style:normal;font-family:var(--display);font-weight:800;color:var(--red);font-size:.9rem;letter-spacing:.1em}
+  .series li a b{font-family:var(--display);font-weight:700}
+  .series li a:hover b{box-shadow:inset 0 -2px 0 var(--red)}
+  .series li.now a b{color:var(--ink-3)}
+  .series li.now a b::after{content:" · diesen lesen Sie gerade";font-family:var(--body);font-weight:400;font-size:.85rem}
+
+  /* Übersicht */
+  .mast{padding:3.2rem 0 1.6rem;border-bottom:3px double var(--ink)}
+  .mast h1{font-size:clamp(3rem,9vw,6.5rem);letter-spacing:-0.04em;line-height:.95}
+  .mast .deck{margin-top:1.2rem;font-size:1.2rem;color:var(--ink-2);max-width:60ch;font-weight:300}
+  .lead{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;padding:2.4rem 0;border-bottom:1px solid var(--ink);align-items:center}
+  .lead h2{font-size:clamp(1.8rem,3.4vw,2.6rem);margin-top:.6rem;max-width:20ch}
+  .lead h2 a:hover{box-shadow:inset 0 -3px 0 var(--red)}
+  .lead p{margin-top:1rem;color:var(--ink-2)}
+  .lead img{width:100%;height:auto;display:block;border:1px solid var(--rule)}
+  .lead .meta{margin-top:1rem;font-size:.88rem;color:var(--ink-3)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:0 3rem}
+  .story{padding:1.6rem 0;border-bottom:1px solid var(--rule)}
+  .story h2{font-size:1.45rem;margin-top:.5rem;max-width:22ch}
+  .story h2 a:hover{box-shadow:inset 0 -2px 0 var(--red)}
+  .story p{margin-top:.7rem;color:var(--ink-2);font-size:.98rem}
+  .story .meta{margin-top:.8rem;font-size:.86rem;color:var(--ink-3)}
+  .note{padding:1.6rem 0 0;font-size:.95rem;color:var(--ink-2);max-width:68ch}
+  .note a{box-shadow:inset 0 -1px 0 var(--red)}
+  @media (max-width:820px){.lead{grid-template-columns:1fr;gap:1.4rem}.grid{grid-template-columns:1fr}}
+
+  .contact{border-top:3px double var(--ink);margin-top:1rem}
+  .contact .wrap{padding:3rem 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:3rem;align-items:start}
+  .contact h2{font-size:1.9rem;max-width:20ch;margin-top:.6rem}
+  .contact p{margin-top:.9rem;color:var(--ink-2);max-width:46ch}
+  .contact .card a{display:block;padding:.75rem 0;border-bottom:1px solid var(--rule);font-family:var(--display);font-weight:700}
+  .contact .card a:hover{color:var(--red)}
+  .contact .card small{display:block;font-family:var(--body);font-weight:400;font-size:.85rem;color:var(--ink-3)}
+  @media (max-width:820px){.contact .wrap{grid-template-columns:1fr;gap:1.6rem}}
+  footer{padding:1.6rem 0 2.6rem;font-size:.85rem;color:var(--ink-3)}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+  footer a:hover{color:var(--ink)}
+
+  /* Sprachumschalter in der Kopfleiste */
+  .nav .wrap{gap:1rem}
+  .nav .mark{margin-right:auto}
+  .nav a.lang,.nav li.lang a{font-family:var(--display);font-weight:700;font-size:.78rem;letter-spacing:.12em;line-height:1;color:var(--ink);border:1px solid var(--ink);padding:.38rem .5rem;white-space:nowrap}
+  .nav a.lang:hover,.nav li.lang a:hover{background:var(--ink);color:var(--bg,#fbfaf7)}
+  @media (max-width:900px){.nav .main li.lang{display:list-item}}
+</style>
+</head>
+
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="mark" href="/" aria-label="DynamicsPro, zur Startseite">
+      <svg viewBox="0 0 26 26" fill="none" aria-hidden="true"><rect x="3" y="3" width="8" height="8" fill="#b5342b"/><rect x="15" y="3" width="8" height="8" stroke="#1a1a1a" stroke-width="1.6"/><rect x="3" y="15" width="8" height="8" stroke="#1a1a1a" stroke-width="1.6"/><rect x="15" y="15" width="8" height="8" stroke="#1a1a1a" stroke-width="1.6"/></svg>
+      DynamicsPro<small>Werkstattnotizen</small>
+    </a>
+    <a class="back" href="../">Alle Beiträge</a>
+    <a class="lang" href="/en/blog/admin-console-5-release-planning/" hreflang="en" lang="en" aria-label="English version">EN</a>
+    <a class="cta" href="#kontakt">Kontakt</a>
+  </div>
+</header>
+
+<section class="head">
+  <div class="wrap">
+    <span class="kicker">Solution Administration Console · Teil 5 von 5</span>
+    <h1>Ein eiliges Release, und die halbe Arbeit der anderen reist mit</h1>
+    <p class="deck">Ein Merge sagt, was zusammengehört. Er sagt nicht, was davon am Donnerstag nach Produktion darf. Der fünfte Teil handelt von der Planung, die dazwischen fehlte, und von einem Paket, das sich als ein anderes ausgibt.</p>
+    <div class="byline"><span>Von <b>Andy Schwarz</b></span><span>22. Dezember 2026</span><span>7 Minuten Lesezeit</span></div>
+  </div>
+</section>
+
+<main>
+  <div class="wrap">
+    <article class="post">
+
+<p>Eine Haupt-Solution, nennen wir sie Core, sammelt in der Entwicklungsumgebung alles, was fertig und halb fertig ist. Ausgeliefert wird sie klassisch, managed und als Upgrade. Das geht gut, solange alles gleichzeitig fertig wird. Dann kommt eine eilige Korrektur, die in drei Tagen in Produktion sein soll, und in Core liegt inzwischen die Arbeit von vier anderen Work Items, von denen zwei nicht getestet sind. Wer Core ausliefert, liefert alles aus. Der übliche Ausweg ist eine Liste in Excel, eine von Hand gebaute Solution und jemand, der im Kopf behält, was wohin gegangen ist. Bei zwei Releases gleichzeitig reicht der Kopf nicht mehr.</p>
+<figure class="shot loop">
+  <img src="../../assets/blog/devops-loop.jpg" width="1024" height="559" loading="lazy" decoding="async" alt="Grafik: Der DevOps-Zyklus als liegende Acht mit den acht Stationen Plan, Code, Build, Test, Release, Deploy, Operate und Monitor.">
+  <figcaption>Release: die Station zwischen dem fertigen Merge und dem Import. Bisher hatte die Konsole für davor und danach Werkzeuge, für diese Stelle nicht.</figcaption>
+</figure>
+
+<h2>Ein Release ist eine Auswahl, kein Behälter</h2>
+<p>Am 18. Dezember mittags stand die erste Fassung. Ein Release hat eine Version, einen Termin und Zielumgebungen, und es enthält ganze Working Solutions, also genau die Einheiten, in denen ohnehin gearbeitet wird. Dieselbe Arbeit darf in mehreren Releases stehen, denn genau das passiert, wenn eine Korrektur vorgezogen wird. Am selben Abend kam die Reihenfolge der Haupt-Solutions dazu, die für alle Releases gilt.</p>
+<p>Jedes Release ist inzwischen eine Seite mit fünf Schritten: Scope, Check, Prepare, Ship, Merge back. Rechts steht der eine nächste Schritt mit seinem Knopf. Vorher waren das drei Reiter, und ich musste selbst überlegen, in welchem ich gerade etwas zu tun habe. Das hat einen Tag gehalten.</p>
+<figure class="shot">
+  <img src="../../assets/screenshots/release-cockpit.webp" width="1600" height="1144" loading="lazy" decoding="async" alt="Bildschirmfoto: Ein Release im letzten Schritt. Es ist in beiden Zielen angekommen, aber noch nicht zurück in der Haupt-Solution. Beispieldaten, keine Kundendaten.">
+  <figcaption>Ein Release im letzten Schritt. Es ist in beiden Zielen angekommen, aber noch nicht zurück in der Haupt-Solution. Beispieldaten, keine Kundendaten.</figcaption>
+</figure>
+<p>Der Check stellt vor dem Ausliefern die Fragen, die sonst der Import beantwortet. Teilt sich diese Arbeit eine Komponente mit Arbeit, die nicht im Release ist? Fehlt etwas, das im Ziel nicht existiert? Ist für jede Komponente klar, in welche Haupt-Solution sie gehört? In der ersten Fassung standen für eine einzige Ursache 31 Sätze untereinander. Sachlich richtig, nur hat sie niemand gelesen, ich auch nicht. Am 21. Dezember habe ich das Vorbild gewechselt: Die Befunde stehen jetzt wie die Checks an einem Pull Request, eine Zeile je Ursache, aufklappbar. Was fehlt, aber in allen gewählten Zielen schon vorhanden ist, blockiert nicht mehr.</p>
+<figure class="shot">
+  <img src="../../assets/screenshots/release-check.webp" width="1254" height="457" loading="lazy" decoding="async" alt="Bildschirmfoto: Ein Blocker, eine Zeile. Die fehlende Spalte liegt in UAT schon vor, in PROD nicht.">
+  <figcaption>Ein Blocker, eine Zeile. Die fehlende Spalte liegt in UAT schon vor, in PROD nicht.</figcaption>
+</figure>
+
+<blockquote class="pull">Ein Update fügt hinzu und ändert, es löscht nie.</blockquote>
+<h2>Ein Paket, das sich als ein anderes ausgibt</h2>
+<p>Bleibt die Frage, wie nur ein Teil von Core nach Produktion kommt. Eine eigene managed Solution mit den drei Komponenten wäre einfach, legt im Ziel aber einen zusätzlichen Layer über Core, und den wird man schlecht wieder los. Der Weg, für den ich mich entschieden habe: Die Konsole legt je Haupt-Solution eine Träger-Solution an, <code>Core_2612001</code>, mit nichts als dem Inhalt des Release. Die Pipeline exportiert sie, und ein externer Layer Updater schreibt den Namen in der <code>solution.xml</code> um, damit das Ziel das Paket für ein Update von Core hält. Kein zusätzlicher Layer. Dasselbe Paket geht danach in jede weitere Umgebung.</p>
+<p>Microsoft unterstützt das Umschreiben eines exportierten Pakets nicht. Das ist eine Entscheidung, die ein Projekt bewusst treffen muss, und deshalb gibt es daneben den zweiten Weg, ein Release mit den Haupt-Solutions selbst auszuliefern, klassisch und ohne Träger.</p>
+<p>Der Träger hat außerdem einen Haken, und um den dreht sich der letzte Schritt. Ein Update fügt hinzu und ändert, es löscht nie. Ein Upgrade löscht sehr wohl, nämlich alles, was in der neuen Fassung nicht mehr steht. Kommt eine Spalte per Träger nach Produktion und niemand übernimmt sie in Core, dann ist sie für das nächste klassische Upgrade überzählig. Es nimmt sie weg, mit den Daten, ohne Warnung. Deshalb gehört nach dem ersten Import der Träger in die Haupt-Solution zurück, und bis dahin zeigt Deployment Readiness einen Blocker für das klassische Deployment. Es gibt auch den halben Fall: eine Tabelle, die in Core nur als Hülle steckt und im Träger mit allen Spalten. Auch den prüft der Merge back.</p>
+
+<h2>Was unterwegs falsch war</h2>
+<p>Die Versionsnummern wollte ich am 19. Dezember selbst berechnen und beim Zurückmergen die Haupt-Solution gleich mit anheben. Am 20. Dezember ist das wieder ausgebaut. Die Pipelines vergeben längst Versionen aus einem gemeinsamen Nummernkreis, zwei Stellen hätten sich früher oder später überschrieben. Der Test in der Sandbox hat es entschieden: Dataverse nimmt eine niedrigere Version ohne Warnung an, und die installierte sinkt. Die Konsole liest Versionen seitdem nur noch.</p>
+<p>In der allerersten Fassung konnte eine Working Solution, die einmal in einem Release stand, nie wieder abgeschlossen werden. Die Schreibsperre, die zwei Planende auseinanderhält, ließ sich nur von Hand in der Tabelle lösen. Beides fiel am 19. Dezember auf, beides beim Benutzen und nicht beim Testen.</p>
+<p>Daraus wurde der 21. Dezember. Ich habe jeden einzelnen Schreibvorgang der Planung an jeder Stelle abbrechen lassen, so als hätte jemand den Browser geschlossen. Drei Stellen blieben danach hängen: Beim Verwerfen verschwand der Datensatz vor der Solution, die dann niemandem mehr gehörte. Beim letzten Merge back fehlte der Status am Release. Und beim Anlegen gab es eine Solution ohne Datensatz. Jetzt lassen sich alle drei fortsetzen.</p>
+<p>Am selben Tag im Durchlauf von Anfang bis Ende: Release 2026.12.21.2 und Release 2026.12.21.3 ergaben beide den Trägernamen <code>Core_2612021</code>. Das zweite Release übernahm ohne Rückfrage den Träger des ersten. Ein Name wird jetzt nur noch einmal vergeben. Und eine Spalte galt als fehlend, obwohl ihre Tabelle vollständig im Release lag, weil Dataverse für Spalten einer ganzen Tabelle keine eigene Zeile führt.</p>
+<p>Der letzte Irrtum betraf das Gedächtnis. Die Matrix, welche Version in welcher Umgebung liegt, liest die Solution History des Ziels. Ich hatte sie für ein Archiv gehalten. Gemessen am 21. Dezember reicht sie rund 180 Tage zurück, dann löscht Dataverse. Ein Cloud Flow sichert deshalb jede Nacht die Importe der geplanten Releases.</p>
+<figure class="shot">
+  <img src="../../assets/screenshots/release-matrix.webp" width="1600" height="435" loading="lazy" decoding="async" alt="Bildschirmfoto: Wo liegt was: jedes Release mit seinem Stand je Zielumgebung und der nächsten Aktion. Ein fehlgeschlagener Import stünde an derselben Stelle.">
+  <figcaption>Wo liegt was: jedes Release mit seinem Stand je Zielumgebung und der nächsten Aktion. Ein fehlgeschlagener Import stünde an derselben Stelle.</figcaption>
+</figure>
+
+<h2>Wo es steht</h2>
+<p>Version 1.0.0.76 vom 22. Dezember, 75 Commits seit dem 18. Release Planning ist nach der Installation ausgeschaltet und wird je Umgebung eingeschaltet, denn nicht jedes Projekt braucht mehrere Releases nebeneinander.</p>
+<p>Was noch fehlt, gehört dazu. Ein echter Lauf mit dem Layer Updater steht aus, bisher habe ich nur gegen Beispieldaten und die Sandbox geprüft. Die Rechte der lesenden Rolle sind live nicht getestet. Und die Regeln gelten nur in der Konsole: Wer die Pipeline direkt startet, den hält keine Sperre auf. Wenn der erste Träger in einer echten Umgebung war, steht hier ein Nachtrag. Was der Bereich sonst kann, steht auf der <a href="../../solution-admin-console.html#release-planning">Produktseite</a>.</p>
+
+    </article>
+
+<section class="series" aria-label="Alle Teile der Serie">
+  <span class="kicker">Solution Administration Console, alle Teile</span>
+  <ol><li><a href="../admin-console-1-working-solutions/"><i>01</i><b>Eine Solution je Work Item, und dann der Merge</b></a></li><li><a href="../admin-console-2-vor-dem-import/"><i>02</i><b>Warum Importe scheitern, und wie man es vorher sieht</b></a></li><li><a href="../admin-console-3-betrieb/"><i>03</i><b>Wer darf was, und was tut das System gerade</b></a></li><li><a href="../admin-console-4-datentransfer/"><i>04</i><b>Konfigurationsdaten bewegen, und aus dem Werkzeug ein Produkt machen</b></a></li><li class="now"><a href="../admin-console-5-release-planning/"><i>05</i><b>Ein eiliges Release, und die halbe Arbeit der anderen reist mit</b></a></li></ol>
+</section>
+
+  </div>
+</main>
+
+<section id="kontakt" class="contact">
+  <div class="wrap">
+    <div>
+      <span class="kicker">Kontakt</span>
+      <h2>Interesse an der Konsole im eigenen Tenant?</h2>
+      <p>Die Suite wird derzeit zum Produkt für den DACH-Markt ausgebaut. Ein managed Paket, ein Import, ein Einrichtungsassistent. Wenn Sie sie sehen wollen, schreiben Sie mir kurz.</p>
+    </div>
+    <div class="card">
+      <a href="mailto:aschwarz@dynamicspro.de">aschwarz@dynamicspro.de<small>E-Mail, am zuverlässigsten</small></a>
+      <a href="tel:+491735274172">+49 173 5274172<small>Telefon</small></a>
+      <a href="../../">Zurück zum Profil<small>Referenzen, Skills, Werdegang</small></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Andy Schwarz &middot; DynamicsPro &middot; Stein bei Nürnberg</span>
+    <span><a href="../../impressum.html">Impressum</a> &nbsp;&middot;&nbsp; <a href="../../datenschutz.html">Datenschutz</a></span>
+  </div>
+</footer>
+</body>
+</html>
