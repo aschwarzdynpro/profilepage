@@ -24,7 +24,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta property="article:published_time" content="2026-12-22">
+<meta property="article:published_time" content="2026-12-10">
 <meta property="article:author" content="Andy Schwarz">
 <link rel="preload" href="../../../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../../assets/fonts/plex-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -196,7 +196,7 @@
     <span class="kicker">Architecture · Layer Updater</span>
     <h1>Fast to test, controlled to production</h1>
     <p class="deck">The business wants to see the change today, the release is two weeks away. About a second way to test that leaves no traces there, and about the bill it sends later.</p>
-    <div class="byline"><span>By <b>Andy Schwarz</b></span><span>December 22, 2026</span><span>5 min read</span></div>
+    <div class="byline"><span>By <b>Andy Schwarz</b></span><span>December 10, 2026</span><span>5 min read</span></div>
   </div>
 </section>
 
@@ -230,14 +230,14 @@
   &lt;Version&gt;2.8.15.0&lt;/Version&gt;
 &lt;/SolutionManifest&gt;</code></pre>
 <p>This is shortened, the real file is longer. You edit it as XML and not with find and replace, because the old name can also appear in places that have to stay. The publisher cannot be fixed afterwards this way: if it differs from Core’s in the development environment, Dataverse rejects the import. And Microsoft does not support rewriting a package like this. Whether it holds for your own component types is something to test in an environment you can throw away.</p>
-<p>The import is always an update. Why an upgrade with a partial package is dangerous, and what happens if you go all the way to production like this, is in <a href="../admin-console-5-release-planning/">part 5 of the console series</a>. That post is about the urgent fix that cannot wait until the end of the sprint. Here the fast way ends in test.</p>
+<p>The import is always an update, never an upgrade. An update adds and changes. An upgrade takes the package as the complete target state and deletes whatever is not in it, which for a partial package is almost everything. For the same reason you cannot remove anything the fast way.</p>
 
 <h2>What it cannot separate</h2>
 <p>A solution is a list of components, not a branch. If one work item extends the account form and another is building a section in the same form that is not finished yet, the export of the first also contains the half-built section of the second. The business sees both in test and reports an error that isn’t one.</p>
-<p>You could compare the form XML and take out the other section. The result would be a form that nobody has ever seen in that state. I leave it alone. In test, one sentence to the business about what is not finished is enough. For a release it is not enough, and there is a separate check for that which finds shared components.</p>
+<p>You could compare the form XML and take out the other section. The result would be a form that nobody has ever seen in that state. I leave it alone. In test, one sentence to the business about what is not finished is enough. For a release it is not enough. There you have to know beforehand which components two work items share.</p>
 
 <h2>Measure the price, don’t guess it</h2>
-<p>After a partial package, the next full import of Core takes considerably longer than usual; my explanation for that is in part 5 as well. With this approach it happens at the end of the sprint, in test first. How much it amounts to depends on the solution, and I would not rely on another project’s number. You can measure it in an environment with the same state:</p>
+<p>After a partial package, the next full import of Core takes considerably longer than usual. My explanation is this: Dataverse compares a package with the last import of the same solution and skips whatever has stayed the same. If the last import was a partial package with three components, there is nothing to compare the others with, and they are processed in full again. You pay for that at the end of the sprint, in test. How much it amounts to depends on the solution, and I would not rely on another project’s number. You can measure it in an environment with the same state:</p>
 <ul>
 <li>Import Core in full twice in a row and write down the second run time.</li>
 <li>Import Core in full, then a partial package with a few components, then Core in full again. Once more, the last run counts.</li>
@@ -250,9 +250,11 @@
 <tr><td>The business should see a single change today</td><td>Layer Updater, to test only</td></tr>
 <tr><td>Regular release at the end of the sprint</td><td>Core in full, to test and then to production</td></tr>
 <tr><td>Components should disappear</td><td>Core in full, as an upgrade</td></tr>
-<tr><td>Urgent fix for production</td><td>Exception, <a href="../admin-console-5-release-planning/">see part 5</a></td></tr>
 </tbody></table></div>
 <p>I have no series of measurements of my own yet. Once I do, it will be here as an addendum.</p>
+
+<h2 class="rev">Addendum, December 22: the exception</h2>
+<p>There is now one exception to the rule of stopping in test: the urgent fix that cannot wait for Core. It takes more than a rewritten package, namely planning that records what went where, and a way back into the main solution. Both are described in <a href="../admin-console-5-release-planning/">part 5 of the console series</a>.</p>
 
     </article>
 

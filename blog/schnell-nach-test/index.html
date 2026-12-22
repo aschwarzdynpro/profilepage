@@ -36,7 +36,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta property="article:published_time" content="2026-12-22">
+<meta property="article:published_time" content="2026-12-10">
 <meta property="article:author" content="Andy Schwarz">
 <link rel="preload" href="../../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/plex-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -208,7 +208,7 @@
     <span class="kicker">Architektur · Layer Updater</span>
     <h1>Schnell nach Test, kontrolliert nach Produktion</h1>
     <p class="deck">Der Fachbereich will die Änderung heute sehen, das Release kommt in zwei Wochen. Über einen zweiten Weg nach Test, der dort keine Spuren hinterlässt, und über die Rechnung, die er später stellt.</p>
-    <div class="byline"><span>Von <b>Andy Schwarz</b></span><span>22. Dezember 2026</span><span>5 Minuten Lesezeit</span></div>
+    <div class="byline"><span>Von <b>Andy Schwarz</b></span><span>10. Dezember 2026</span><span>5 Minuten Lesezeit</span></div>
   </div>
 </section>
 
@@ -242,14 +242,14 @@
   &lt;Version&gt;2.8.15.0&lt;/Version&gt;
 &lt;/SolutionManifest&gt;</code></pre>
 <p>Das ist gekürzt, die echte Datei ist länger. Man bearbeitet sie als XML und nicht mit Suchen und Ersetzen, der alte Name kann auch an Stellen stehen, die bleiben müssen. Der Publisher lässt sich auf diesem Weg nicht nachträglich richten: Ist er in der Entwicklungsumgebung ein anderer als bei Core, lehnt Dataverse den Import ab. Und Microsoft unterstützt es nicht, ein Paket so umzuschreiben. Ob es für die eigenen Komponententypen trägt, prüft man in einer Umgebung, die man wegwerfen kann.</p>
-<p>Importiert wird immer als Update. Warum ein Upgrade mit einem Teilpaket gefährlich ist und was passiert, wenn man auf diesem Weg bis nach Produktion geht, steht in <a href="../admin-console-5-release-planning/">Teil 5 der Konsolen-Serie</a>. Dort geht es um die eilige Korrektur, die nicht bis zum Sprintende warten kann. Hier endet der schnelle Weg in Test.</p>
+<p>Importiert wird immer als Update, nie als Upgrade. Ein Update fügt hinzu und ändert. Ein Upgrade nimmt das Paket als vollständigen Sollzustand und löscht, was nicht darin steht, bei einem Teilpaket also fast alles. Aus demselben Grund lässt sich auf dem schnellen Weg nichts entfernen.</p>
 
 <h2>Was er nicht trennen kann</h2>
 <p>Eine Solution ist eine Liste von Komponenten, kein Branch. Erweitert ein Work Item das Account-Formular und baut ein anderes im selben Formular einen Abschnitt, der noch nicht fertig ist, dann enthält der Export des ersten auch den halben Abschnitt des zweiten. Der Fachbereich sieht in Test beides und meldet einen Fehler, der keiner ist.</p>
-<p>Man könnte das Formular-XML vergleichen und den fremden Abschnitt herausrechnen. Das Ergebnis wäre ein Formular, das so nie jemand gesehen hat. Ich lasse es. In Test genügt ein Satz an den Fachbereich, was noch nicht fertig ist. Für ein Release genügt er nicht, dafür gibt es eine eigene Prüfung, die geteilte Komponenten findet.</p>
+<p>Man könnte das Formular-XML vergleichen und den fremden Abschnitt herausrechnen. Das Ergebnis wäre ein Formular, das so nie jemand gesehen hat. Ich lasse es. In Test genügt ein Satz an den Fachbereich, was noch nicht fertig ist. Für ein Release genügt er nicht. Da muss vorher feststehen, welche Komponenten sich zwei Work Items teilen.</p>
 
 <h2>Den Preis messen, nicht schätzen</h2>
-<p>Nach einem Teilpaket dauert der nächste vollständige Import von Core wesentlich länger als sonst, meine Erklärung dafür steht ebenfalls in Teil 5. Auf diesem Weg fällt das am Sprintende an, zuerst in Test. Wie viel es ausmacht, hängt von der Solution ab, und auf die Zahl eines anderen Projekts würde ich mich nicht verlassen. Messen lässt es sich in einer Umgebung mit demselben Stand:</p>
+<p>Nach einem Teilpaket dauert der nächste vollständige Import von Core wesentlich länger als sonst. Ich erkläre mir das so: Dataverse vergleicht ein Paket mit dem letzten Import derselben Solution und spart sich, was gleich geblieben ist. War der letzte Import ein Teilpaket mit drei Komponenten, fehlt für die übrigen der Vergleich, und sie werden wieder ganz verarbeitet. Bezahlt wird das am Sprintende, in Test. Wie viel es ausmacht, hängt von der Solution ab, und auf die Zahl eines anderen Projekts würde ich mich nicht verlassen. Messen lässt es sich in einer Umgebung mit demselben Stand:</p>
 <ul>
 <li>Core zweimal hintereinander vollständig importieren und die zweite Laufzeit notieren.</li>
 <li>Core vollständig importieren, dann ein Teilpaket mit wenigen Komponenten, dann Core noch einmal vollständig. Wieder zählt der letzte Lauf.</li>
@@ -262,9 +262,11 @@
 <tr><td>Der Fachbereich soll eine einzelne Änderung heute sehen</td><td>Layer Updater, nur nach Test</td></tr>
 <tr><td>Reguläres Release am Sprintende</td><td>Core vollständig, nach Test und dann nach Produktion</td></tr>
 <tr><td>Komponenten sollen verschwinden</td><td>Core vollständig, als Upgrade</td></tr>
-<tr><td>Eilige Korrektur für Produktion</td><td>Ausnahme, <a href="../admin-console-5-release-planning/">siehe Teil 5</a></td></tr>
 </tbody></table></div>
 <p>Eine Messreihe von mir gibt es noch nicht. Wenn sie da ist, steht sie hier als Nachtrag.</p>
+
+<h2 class="rev">Nachtrag vom 22. Dezember: die Ausnahme</h2>
+<p>Eine Ausnahme von der Regel, in Test aufzuhören, gibt es inzwischen: die eilige Korrektur, die nicht auf Core warten kann. Dafür braucht es mehr als ein umgeschriebenes Paket, nämlich eine Planung, die festhält, was wohin gegangen ist, und einen Rückweg in die Haupt-Solution. Beides beschreibt <a href="../admin-console-5-release-planning/">Teil 5 der Konsolen-Serie</a>.</p>
 
     </article>
 
