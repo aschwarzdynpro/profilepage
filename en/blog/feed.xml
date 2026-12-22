@@ -7,6 +7,13 @@
   <description>Workshop notes by Andy Schwarz on Dynamics 365 and the Power Platform.</description>
   <language>en-US</language>
   <item>
+    <title>Ten tickets, eight approved: what becomes a release</title>
+    <link>https://dynamicspro.de/en/blog/release-planning-dataverse/</link>
+    <guid isPermaLink="true">https://dynamicspro.de/en/blog/release-planning-dataverse/</guid>
+    <pubDate>Tue, 22 Dec 2026 18:00:00 +0100</pubDate>
+    <description>A solution is not a branch. If you build ten tickets in the same development environment and want to ship eight of them, you have a problem that no export solves. Two ways to test and production, the job of the Layer Updater, and why planning comes before the package.</description>
+  </item>
+  <item>
     <title>An urgent release, and everyone else’s unfinished work comes along</title>
     <link>https://dynamicspro.de/en/blog/admin-console-5-release-planning/</link>
     <guid isPermaLink="true">https://dynamicspro.de/en/blog/admin-console-5-release-planning/</guid>

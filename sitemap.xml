@@ -56,6 +56,11 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
+    <loc>https://dynamicspro.de/blog/release-planning-dataverse/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>https://dynamicspro.de/blog/admin-console-5-release-planning/</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
@@ -148,6 +153,11 @@
   <url>
     <loc>https://dynamicspro.de/en/blog/translation-studio-designer/</loc>
     <lastmod>2026-10-05</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://dynamicspro.de/en/blog/release-planning-dataverse/</loc>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
