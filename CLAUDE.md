@@ -341,8 +341,8 @@ Field Service stehen in den Karten, nicht mehr im Hero (seit Dezember 2026).
   Diese Texte hat Andy so vorgegeben, auch wenn der Leitsatz werblicher ist als der Rest der Site.
   CTAs: „Projekt besprechen" (`#kontakt`) und „Referenzen entdecken" (`#referenzen`); der Health
   Check steht in Kopfleiste und eigenem Abschnitt, nicht mehr im Hero. Verfügbarkeit als leise
-  Zeile unter den Knöpfen („Ab Januar 2027 · Kapazität für neue Mandate", Punkt ohne Pulsieren);
-  die Rahmenbedingungen (3 Tage pro Woche, remote, DACH) stehen im Kontaktblock (`.contact .fine`)
+  Zeile unter den Knöpfen („Nicht verfügbar 2027", grauer Punkt ohne Pulsieren, seit 25.12.2026);
+  Verfügbarkeit und Rahmen (remote, DACH) stehen auch im Kontaktblock (`.contact .fine`)
   und unter dem Werdegang. Sales, Customer Service und Field Service stehen nicht mehr im Hero,
   nur noch in Karten, JSON-LD und Referenzen.
 - Kennzahlen (`.band`): Seit 2007 (Microsoft CRM, Werdegang ab 05/2007), 12 Jahre ALM und DevOps
